@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import curatedJson from '../../../data/curated.json';
+import type { CatalogItem } from '../../lib/catalog';
+import { MAX_RACIKAN, COLLECTIONS, buildCollectionShare, collectionTitle, itemPath } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  const items = curatedJson as unknown as CatalogItem[];
+  return Object.keys(COLLECTIONS)
+    .filter((slug) => items.some((item) => item.collection === slug))
+    .map((slug) => ({ params: { slug }, props: { slug } }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const items = (curatedJson as unknown as CatalogItem[])
+  .filter((item) => item.collection === slug)
+  .sort((a, b) => a.name.localeCompare(b.name, 'id'));
+
+const skills = items.filter((item) => item.kind === 'skill');
+const builderIds = skills.slice(0, MAX_RACIKAN).map((item) => item.id);
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
+const share = buildCollectionShare(slug, items, pageUrl, Astro.site ? new URL(Astro.site).origin : Astro.url.origin);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Base title={`${collectionTitle(slug)} | Katalog Skill Agen`} description={COLLECTIONS[slug]?.note}>
+  <p class="label"><a href="/">Katalog</a> / koleksi</p>
+
+  <h1>{collectionTitle(slug)}</h1>
+  <p class="lede">{COLLECTIONS[slug]?.note}</p>
+
+  <div class="meta">
+    <span>{items.length} item: {skills.length} skill, {items.length - skills.length} pustaka</span>
+    <a href={pageUrl}>{pageUrl}</a>
+  </div>
+
+  <div class="actions">
+    {
+      builderIds.length > 0 && (
+        <a class="btn btn-solid" href={`/?items=${builderIds.join(',')}#racikan`}>
+          Buka racikan di beranda
+        </a>
+      )
+    }
+    <button class="btn" type="button" data-copy="#collection-share" data-label="Salin teks share">
+      Salin teks share koleksi
+    </button>
+  </div>
+  <pre id="collection-share">{share}</pre>
+
+  <section aria-labelledby="isi-title">
+    <h2 id="isi-title">Isi koleksi</h2>
+    <ul class="rows">
+      {
+        items.map((item, index) => (
+          <li class="row" data-kind={item.kind}>
+            <a class="row-link" href={itemPath(item.id)}>
+              <span class="row-num">{pad(index + 1)}</span>
+              <span class="row-main">
+                <span class="row-title">{item.name}</span>
+                <span class="row-sum">{item.summary}</span>
+              </span>
+              <span class="tag" data-kind={item.kind}>{item.kind === 'skill' ? 'skill' : 'pustaka'}</span>
+              <span class="tag" data-status={item.status}>{item.status === 'tested' ? 'diuji' : 'sync'}</span>
+              <span class="row-side">{item.repo}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

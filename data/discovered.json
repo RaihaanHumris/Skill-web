@@ -1,0 +1,413 @@
+[
+  {
+    "id": "aaryan1524-visualize",
+    "repo": "Aaryan1524/Visualize",
+    "name": "Visualize",
+    "summary": "An Agent Skill that turns a one-line request into a step-through visual explanation: a figure checked against a running model, a voice that explains it, and a reader who predicts and practises.",
+    "stars": 1529,
+    "updated_at": "2026-12-10T05:49:08Z",
+    "topics": [
+      "3d",
+      "agent-skill",
+      "agent-skills",
+      "algorithms",
+      "animation",
+      "claude-code",
+      "claude-skills",
+      "codex",
+      "data-structures",
+      "education",
+      "explainer",
+      "explorable-explanations",
+      "interactive-learning",
+      "svg",
+      "text-to-speech",
+      "threejs",
+      "visualization"
+    ],
+    "has_skill_md": true,
+    "readme_excerpt": "<h1 align=\"center\" Visualize</h1 <p align=\"center\" <b Turn a one line prompt into an interactive, voice guided 3D cutaway or tactile explainer you can actually trust.</b <br Volumetric WebGL 3D CAD for physical machines "
+  },
+  {
+    "id": "0sumtx-drip",
+    "repo": "0sumTX/drip",
+    "name": "drip",
+    "summary": "GitHub Action and agent skill for funding Solana devnet wallets in CI via 0tx.io/drip (no account, API key, or captcha)",
+    "stars": 0,
+    "updated_at": "2026-12-10T05:46:03Z",
+    "topics": [
+      "agent-skill",
+      "coding-agents",
+      "devnet",
+      "faucet",
+      "github-action",
+      "solana"
+    ],
+    "has_skill_md": true,
+    "readme_excerpt": "0tx drip · Solana Devnet Faucet Action & Agent Skill Drop in GitHub Action and coding agent skill that funds Solana devnet wallets in CI via 0tx.io/drip — no accounts, no API keys, no captchas, no Solana CLI required . T"
+  },
+  {
+    "id": "edwinbigguy-daily-secretary",
+    "repo": "Edwinbigguy/daily-secretary",
+    "name": "daily-secretary",
+    "summary": "An agent skill that keeps a day-by-day ledger in Excel — plan the day, record what actually happened, and carry the truth forward.",
+    "stars": 1,
+    "updated_at": "2026-12-10T05:21:42Z",
+    "topics": [
+      "agent-skill",
+      "agent-skills",
+      "ai-agent",
+      "daily-planner",
+      "excel",
+      "task-management",
+      "time-management"
+    ],
+    "has_skill_md": true,
+    "readme_excerpt": "<picture <source media=\"(prefers color scheme: dark)\" srcset=\"assets/banner dark.svg\" <img src=\"assets/banner.svg\" alt=\"Daily Secretary — a day by day ledger your agent keeps in Excel\" width=\"100%\" </picture Daily Secret"
+  },
+  {
+    "id": "yanqing797-google-ai-benefits-audit",
+    "repo": "Yanqing797/google-ai-benefits-audit",
+    "name": "google-ai-benefits-audit",
+    "summary": "Dual-tier Agent Skill & CLI for auditing and claiming Google AI Ultra (5x/20x) and Google AI Pro subscription benefits (2026)",
+    "stars": 0,
+    "updated_at": "2026-12-10T05:17:31Z",
+    "topics": [
+      "agent-skill",
+      "antigravity",
+      "gemini",
+      "google-ai-pro",
+      "google-ai-ultra"
+    ],
+    "has_skill_md": true,
+    "readme_excerpt": "google ai benefits audit 中文说明 English 中文说明 一个专为 Google AI Ultra（5x / 20x） 与 Google AI Pro 订阅打造的 AI Agent Skill + 零依赖 Python CLI 工具集，帮助你系统核验、抢领每月会过期作废的高价值权益，并在多账号分工或退订降级前避开常见陷阱。 为什么需要它 截至 2026 年底，Google AI 订阅体系经历了多轮拆分与合并（"
+  },
+  {
+    "id": "baboyeatami-rpo-concept-paper",
+    "repo": "Baboyeatami/rpo-concept-paper",
+    "name": "rpo-concept-paper",
+    "summary": "OpenCode and Codex skill that fills the RPO Form 16.1 Institutional Research Concept Paper with sourced, defensible content.",
+    "stars": 0,
+    "updated_at": "2026-12-10T05:12:32Z",
+    "topics": [
+      "agent-skill",
+      "codex",
+      "cor-jesu-college",
+      "docx",
+      "opencode",
+      "research"
+    ],
+    "has_skill_md": false,
+    "readme_excerpt": "RPO Concept Paper Skill Fill the Cor Jesu College RPO Form 16.1 Institutional Research Concept Paper from a research idea, without rebuilding the form. By Engr. Jamie Eduardo Rosal, MSCpE . Skill version: 1.0.0 . Filled "
+  },
+  {
+    "id": "siliconnomadlucas-connect-my-service",
+    "repo": "SiliconNomadLucas/Connect-My-Service",
+    "name": "Connect-My-Service",
+    "summary": "一句话接管你的阿里云 ECS —— Agent Skill：装插件与 CLI、扫码登录、发现实例、写入锚点、只读体检",
+    "stars": 0,
+    "updated_at": "2026-12-10T05:08:06Z",
+    "topics": [
+      "agent-skill",
+      "aliyun",
+      "aliyun-ecs",
+      "cloud-ops",
+      "dsh",
+      "oauth",
+      "workbench",
+      "workbuddy"
+    ],
+    "has_skill_md": false,
+    "readme_excerpt": "Connect My Service 让 Agent 用一句话接管你的阿里云 ECS —— 装插件、装 CLI、扫码登录、找到机器、体检，全程只有一次「扫一下」。 ![License: MIT](LICENSE) ![Platform]( 兼容性) ![Skill](skills/aliyun ecs onboard/SKILL.md) 这是什么 一个 Agent Skill （技能包），把「从零接上阿里云 ECS」这件事从二十几条命令"
+  },
+  {
+    "id": "jbarrosn-curso-moodle-matematicas",
+    "repo": "jbarrosn/curso-moodle-matematicas",
+    "name": "curso-moodle-matematicas",
+    "summary": "Skill de agente y kit de automatización para montar un curso de matemáticas en Moodle desde un sílabo PDF: lecciones con LaTeX, cronograma semanal y tareas con fechas.",
+    "stars": 0,
+    "updated_at": "2026-12-10T05:00:20Z",
+    "topics": [
+      "agent-skill",
+      "automatizacion",
+      "educacion",
+      "latex",
+      "mathjax",
+      "moodle"
+    ],
+    "has_skill_md": true,
+    "readme_excerpt": "Curso Moodle de matemáticas desde un sílabo De un PDF de sílabo a un curso con 23 lecciones, cronograma y tareas. Sin abrir el editor de Moodle. Skill de agente + kit de automatización para armar un curso de matemáticas "
+  },
+  {
+    "id": "pangucheng-wos-cli",
+    "repo": "PanGucheng/wos-cli",
+    "name": "wos-cli",
+    "summary": "CLI tool for Web of Science Core Collection search, auto-batched Excel export (>1,000), deduplicated merge, and companion Agent Skill",
+    "stars": 0,
+    "updated_at": "2026-12-10T04:55:06Z",
+    "topics": [
+      "agent-skill",
+      "bibliometrics",
+      "cli",
+      "playwright",
+      "web-of-science",
+      "wos"
+    ],
+    "has_skill_md": false,
+    "readme_excerpt": "wos cli 一个用于 Web of Science 核心合集（WoS Core Collection） 的轻量级命令行工具：基于 Playwright + Microsoft Edge 实现高级检索、命中数预查、突破单次 1,000 条限制的自动分批导出与去重合并，以及离线 .xls 合并，输出结构化 JSON，适合科研自动化工作流与 AI Agent 调用。 核心功能 命中数预查（ count only ） ：仅提交检索式并返回命"
+  },
+  {
+    "id": "aspire488-kairo-email-intelligence",
+    "repo": "aspire488/kairo-email-intelligence",
+    "name": "kairo-email-intelligence",
+    "summary": "Know what matters in your Gmail. KAIRO ranks mail P0 to P5, groups GitHub PR and CI notifications, answers questions with citations, and drafts replies you approve. Web app, Android app and agent skill.",
+    "stars": 1,
+    "updated_at": "2026-12-10T04:48:11Z",
+    "topics": [
+      "agent-skill",
+      "ai-assistant",
+      "android",
+      "capacitor",
+      "email",
+      "email-triage",
+      "gemini",
+      "github-notifications",
+      "gmail",
+      "open-source",
+      "productivity",
+      "pwa",
+      "react",
+      "typescript",
+      "vercel"
+    ],
+    "has_skill_md": false,
+    "readme_excerpt": "<! KAIRO · Paper F5F0E8 · Ink 20222B · Vermilion E65038 <div align=\"center\" <img src=\"https://readme typing svg.demolab.com?font=Georgia&weight=700&size=42&duration=3200&pause=900&color=F5F0E8&center=true&vCenter=true&wi"
+  },
+  {
+    "id": "allen642-secondhand-hunter",
+    "repo": "Allen642/secondhand-hunter",
+    "name": "secondhand-hunter",
+    "summary": "只读的闲鱼二手搜索、比价与防骗 Agent Skill（OpenCode / Claude Code）",
+    "stars": 0,
+    "updated_at": "2026-12-10T04:31:02Z",
+    "topics": [
+      "agent-skill",
+      "anti-fraud",
+      "claude-code",
+      "opencode",
+      "patchright",
+      "playwright",
+      "python",
+      "secondhand",
+      "xianyu"
+    ],
+    "has_skill_md": true,
+    "readme_excerpt": "secondhand hunter 一个给 AI Agent 用的 只读 二手平台情报 Skill：在闲鱼搜索、对转转商品详情链接做单条分析，按预算与容量筛选、比价，并用规则清单识别骗局信号。 它只负责\"看\"和\"算\"，不负责\"聊\"和\"买\"。 核心特性 只读采集 ：只打开搜索列表、滚动、读取公开字段（标题 / 价格 / 描述 / 链接），不点购买、不出价、不私聊。 有头 + 拟人节奏 ： patchright 驱动本机真实 Chrome，"
+  },
+  {
+    "id": "code-soup-mad-skills",
+    "repo": "code-soup/mad-skills",
+    "name": "mad-skills",
+    "summary": "Collection of Agent Skills for PHP and. WordPress: language best practices, design patterns, refactoring catalogs, WordPress OOP articles.",
+    "stars": 0,
+    "updated_at": "2026-12-10T04:09:37Z",
+    "topics": [
+      "agent-skill",
+      "agent-skills"
+    ],
+    "has_skill_md": false,
+    "readme_excerpt": "Mad Skills Agent Skills for PHP and WordPress: language practices, design patterns, refactoring catalogs, WordPress OOP articles, a hub skill, and guides for authoring new skills. Skills Skill name Source creating skills"
+  },
+  {
+    "id": "gongyu0918-debug-chinese-official-writing-skill",
+    "repo": "gongyu0918-debug/chinese-official-writing-skill",
+    "name": "chinese-official-writing-skill",
+    "summary": "用于中文公文、工作材料和新闻稿件的起草、改写、压缩、降 AI 味、审校把关及国标 Word 排版，覆盖请示、报告、通知、函、纪要、方案、总结、讲话与新闻评论等。",
+    "stars": 104,
+    "updated_at": "2026-12-09T08:40:45Z",
+    "topics": [
+      "agent-skill",
+      "docx",
+      "gb-t-9704",
+      "gongwen",
+      "official-document"
+    ],
+    "has_skill_md": false,
+    "readme_excerpt": "中文公文写作 Skill ![Version](https://github.com/gongyu0918 debug/chinese official writing skill/releases/tag/2.2.8) ![ClawHub downloads: 13,636](https://clawhub.ai/gongyu0918 debug/skills/chinese official writing) ![SkillHub "
+  },
+  {
+    "id": "dbwls99706-ros2-engineering-skills",
+    "repo": "dbwls99706/ros2-engineering-skills",
+    "name": "ros2-engineering-skills",
+    "summary": "Agent skill for production-grade ROS 2 development. Progressive-disclosure SKILL.md covering workspace, nodes, executors, QoS, ros2_control, Nav2, MoveIt 2, real-time, and deployment. Works with Claude Code, Codex, Cursor, Gemini CLI.",
+    "stars": 264,
+    "updated_at": "2026-12-07T08:27:41Z",
+    "topics": [
+      "agent-skill",
+      "claude",
+      "claude-code",
+      "robotics",
+      "ros2"
+    ],
+    "has_skill_md": true,
+    "readme_excerpt": "ros2 engineering skills ros2 engineering skills cover Source version: 1.11.0 . See release notes and release procedure. ![Test](https://github.com/dbwls99706/ros2 engineering skills/actions/workflows/test.yml) ![License]"
+  },
+  {
+    "id": "luvio-arlan-clearpath",
+    "repo": "luvio-arlan/clearpath",
+    "name": "clearpath",
+    "summary": "澄径 Clearpath — 零 Agent 跨平台网络可观测桌面工具：本机 Wi-Fi 射频诊断、物理网卡真实 RTT、Linux 主机只读内核体检与 IP 信誉观测（macOS & Windows · Tauri v2 + Rust）",
+    "stars": 2,
+    "updated_at": "2026-12-06T10:31:21Z",
+    "topics": [
+      "agent-skill",
+      "ai-native",
+      "bbr",
+      "clearpath",
+      "desktop-app",
+      "linux-tuning",
+      "macos",
+      "network-observability",
+      "network-tuning",
+      "rust",
+      "sysctl",
+      "tauri",
+      "tcp-bbr",
+      "wifi-diagnostics",
+      "wifi-doctor",
+      "windows"
+    ],
+    "has_skill_md": true,
+    "readme_excerpt": "<div align=\"center\" <img src=\"./docs/images/app icon.png\" width=\"96\" height=\"96\" alt=\"澄径 Clearpath\" / <h1 澄径 Clearpath</h1 <p <strong 一眼看清卡在哪一段：本机 Wi Fi、本机网络栈，还是远端 Linux 主机。</strong </p <p 零 Agent 的跨平台网络可观测桌面工具（macOS &am"
+  },
+  {
+    "id": "qubrics-skills",
+    "repo": "qubrics/skills",
+    "name": "skills",
+    "summary": "Qubrics skills for AI coding agents.",
+    "stars": 14,
+    "updated_at": "2026-12-02T07:30:46Z",
+    "topics": [
+      "agent-skill",
+      "agent-skills",
+      "agents",
+      "api",
+      "developer-tools",
+      "qubrics"
+    ],
+    "has_skill_md": false,
+    "readme_excerpt": "<picture <source media=\"(prefers color scheme: dark)\" srcset=\"assets/qubrics logo horizontal dark.svg\" <source media=\"(prefers color scheme: light)\" srcset=\"assets/qubrics logo horizontal light.svg\" <img alt=\"Qubrics\" sr"
+  },
+  {
+    "id": "aryanpatil5-glass-everywhere",
+    "repo": "AryanPatil5/glass-everywhere",
+    "name": "glass-everywhere",
+    "summary": "Apple-style liquid glass for every browser and every stack, plus an audit that checks people can still read it.",
+    "stars": 0,
+    "updated_at": "2026-12-01T19:45:04Z",
+    "topics": [
+      "accessibility",
+      "agent-skill",
+      "backdrop-filter",
+      "claude-code",
+      "flutter",
+      "glassmorphism",
+      "ios-26",
+      "jetpack-compose",
+      "liquid-glass",
+      "react-native",
+      "swiftui",
+      "wcag"
+    ],
+    "has_skill_md": false,
+    "readme_excerpt": "glass everywhere ![npm version](https://www.npmjs.com/package/glass everywhere) ![license](LICENSE) ![CI](https://github.com/AryanPatil5/glass everywhere/actions/workflows/ci.yml) <! Placeholder: replace with the live sk"
+  },
+  {
+    "id": "enderzhou-china-nev-guide",
+    "repo": "EnderZhou/china-nev-guide",
+    "name": "china-nev-guide",
+    "summary": "中国新能源汽车导购专家｜跨品牌选车，核对官方配置、选装、权益及分期",
+    "stars": 2,
+    "updated_at": "2026-12-01T14:08:23Z",
+    "topics": [
+      "agent-skill",
+      "automotive",
+      "leapmotor",
+      "workbuddy"
+    ],
+    "has_skill_md": false,
+    "readme_excerpt": "中国新能源汽车导购专家 面向中国大陆在售新能源汽车的独立导购专家与技能。每次查询重新核对相关车企官网。跨品牌资料按销量榜推进，见车型资料建设。 下载与使用 公开迭代版 v0.7.395。车型覆盖及 WorkBuddy 实答持续验证。含选装的订单优惠须按车辆版型和当期官方条款确认。 当前版本的客户端用例、已验证结果和待核事项见全车型客户端验收。 安装目标 文件 标准 Agent Skill 下载技能 ZIP WorkBuddy 技能 下载"
+  },
+  {
+    "id": "whitebite-stop-ai-slop",
+    "repo": "WhiteBite/stop-ai-slop",
+    "name": "stop-ai-slop",
+    "summary": "Zero-dependency linter and gate that blocks AI-generated comment slop: multi-line narrative comments, changelog markers, step-numbered filler. Write-time plugin for OpenCode, Claude Code hooks, pre-commit, GitHub Action, GitLab CI, MCP server. RU+EN+DE+FR+ES detection.",
+    "stars": 8,
+    "updated_at": "2026-11-27T01:33:01Z",
+    "topics": [
+      "agent-skill",
+      "ai-code",
+      "ai-slop",
+      "claude-code",
+      "code-comments",
+      "code-quality",
+      "code-review",
+      "comment-linter",
+      "comment-policy",
+      "cursor",
+      "git-hooks",
+      "github-action",
+      "linter",
+      "mcp",
+      "mcp-server",
+      "opencode",
+      "pre-commit",
+      "sarif",
+      "static-analysis"
+    ],
+    "has_skill_md": false,
+    "readme_excerpt": "stop ai slop English Русский ![npm version](https://www.npmjs.com/package/stop ai slop) ![license](LICENSE) ![node](package.json) ![zero deps](package.json) <p align=\"center\" <img src=\"./assets/stop ai slop hero.png\" wid"
+  },
+  {
+    "id": "loopyluci-skills",
+    "repo": "LoopyLuci/Skills",
+    "name": "Skills",
+    "summary": "A curated collection of 10,000+ organized AI agent skills for use with any agent as well as a Skill Generator Toolkit for rapid skill production in proper formatting.",
+    "stars": 1,
+    "updated_at": "2026-11-25T09:43:16Z",
+    "topics": [
+      "agent-skill",
+      "agent-skill-repository",
+      "agent-skills",
+      "agent-skills-standard",
+      "agentic",
+      "agentskills",
+      "agentskills-io",
+      "ai",
+      "hermes-agent",
+      "hermes-skill",
+      "skill",
+      "skill-archive",
+      "skills",
+      "skills-library"
+    ],
+    "has_skill_md": false,
+    "readme_excerpt": "LoopyLuci Skills A curated collection of 10,107 AI agent skills built for Hermes Agent and compatible with any agent that supports the agentskills.io open standard. Skills cover every major domain — software development,"
+  },
+  {
+    "id": "kesslerio-fitbit-analytics-skill",
+    "repo": "kesslerio/fitbit-analytics-skill",
+    "name": "fitbit-analytics-skill",
+    "summary": "Pulls Fitbit sleep, activity, and heart-rate data into reports. Needs Fitbit credentials.",
+    "stars": 3,
+    "updated_at": "2026-11-01T20:04:08Z",
+    "topics": [
+      "agent-skill",
+      "fitbit",
+      "health"
+    ],
+    "has_skill_md": true,
+    "readme_excerpt": "Fitbit Analytics Skill for OpenClaw 🦞 ![OpenClaw Community Skill](https://github.com/openclaw/openclaw) ![ClawdHub Listed](https://clawdhub.com/skills/fitbit analytics) Fitbit health and fitness data integration for Ope"
+  }
+]

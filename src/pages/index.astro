@@ -1,16 +1,286 @@
 ---
+import Base from '../layouts/Base.astro';
+import curatedJson from '../../data/curated.json';
+import type { CatalogItem } from '../lib/catalog';
+import { MAX_RACIKAN, COLLECTIONS, collectionTitle, itemPath } from '../lib/catalog';
+
+const items = (curatedJson as unknown as CatalogItem[]).slice().sort((a, b) => a.name.localeCompare(b.name, 'id'));
+const skills = items.filter((item) => item.kind === 'skill');
+const collections = Object.keys(COLLECTIONS).filter((slug) => items.some((item) => item.collection === slug));
+const tested = items.filter((item) => item.status === 'tested').length;
+const libraryCount = items.length - skills.length;
+const example = items.find((item) => item.id === 'whitebite-stop-ai-slop') ?? items[0];
+const pad = (n: number) => String(n).padStart(2, '0');
+const searchText = (item: CatalogItem) =>
+  [item.name, item.repo, item.summary, item.trigger, collectionTitle(item.collection)].join(' ').toLowerCase();
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base title="Katalog Skill Agen">
+  <h1>Katalog skill agen</h1>
+  <p class="lede">
+    Setiap baris menunjuk satu skill atau pustaka dari GitHub, dengan pemicu yang jelas dan contoh hasil sebelum serta
+    sesudah dipakai.
+  </p>
+  <div class="meta">
+    <span>{items.length} item: {skills.length} skill, {libraryCount} pustaka</span>
+    <span>{tested} sudah diuji langsung</span>
+    <span>{collections.length} koleksi</span>
+  </div>
+
+  <section id="daftar" aria-labelledby="daftar-title">
+    <h2 id="daftar-title">Daftar item</h2>
+
+    <div class="filters">
+      <div class="field">
+        <label for="q">Cari</label>
+        <input id="q" type="search" placeholder="nama, repo, atau pemicu" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="f-kind">Jenis</label>
+        <select id="f-kind">
+          <option value="all">Semua</option>
+          <option value="skill">Skill</option>
+          <option value="library">Pustaka</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-status">Status</label>
+        <select id="f-status">
+          <option value="all">Semua</option>
+          <option value="tested">Sudah diuji</option>
+          <option value="auto">Dari sync</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-collection">Koleksi</label>
+        <select id="f-collection">
+          <option value="all">Semua</option>
+          {collections.map((slug) => <option value={slug}>{collectionTitle(slug)}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <p class="count" id="count" aria-live="polite">{items.length} dari {items.length} item</p>
+
+    <ul class="rows" id="rows">
+      {
+        items.map((item, index) => (
+          <li
+            class="row"
+            data-kind={item.kind}
+            data-status={item.status}
+            data-collection={item.collection}
+            data-text={searchText(item)}
+          >
+            <a class="row-link" href={itemPath(item.id)}>
+              <span class="row-num">{pad(index + 1)}</span>
+              <span class="row-main">
+                <span class="row-title">{item.name}</span>
+                <span class="row-sum">{item.summary}</span>
+              </span>
+              <span class="tag" data-kind={item.kind}>{item.kind === 'skill' ? 'skill' : 'pustaka'}</span>
+              <span class="tag" data-status={item.status}>{item.status === 'tested' ? 'diuji' : 'sync'}</span>
+              <span class="row-side">{collectionTitle(item.collection)}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="empty" id="empty" hidden>
+      Tidak ada item yang cocok dengan filter ini. Longgarkan kata kunci atau pilih jenis lain.
+    </p>
+  </section>
+
+  <section aria-labelledby="contoh-title">
+    <h2 id="contoh-title">Contoh singkat</h2>
+    <p class="lede">
+      Satu contoh dari <a href={itemPath(example.id)}>{example.name}</a>: permintaan awal, lalu hasil setelah skill
+      dipasang.
+    </p>
+    <div class="pair">
+      <div>
+        <p class="label">Sebelum</p>
+        <p class="quote">{example.before}</p>
+      </div>
+      <div>
+        <p class="label">Sesudah</p>
+        <p class="quote">{example.after}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="racikan" aria-labelledby="racikan-title">
+    <h2 id="racikan-title">Racikan prompt</h2>
+    <p class="lede">
+      Pilih maksimal {MAX_RACIKAN} skill. Skill dengan grup bentrok yang sama akan diberi peringatan, karena
+      menjalankannya bersamaan membuat instruksinya saling menimpa.
+    </p>
+
+    <div class="builder">
+      <ul class="picker">
+        {
+          skills.map((item) => (
+            <li>
+              <label>
+                <input
+                  type="checkbox"
+                  value={item.id}
+                  data-id={item.id}
+                  data-name={item.name}
+                  data-repo={item.repo}
+                  data-trigger={item.trigger}
+                  data-group={item.conflict_group ?? ''}
+                />
+                <span class="row-main">
+                  <span class="row-title">{item.name}</span>
+                  <span class="row-sum">{item.trigger}</span>
+                </span>
+                {item.conflict_group && <span class="tag">{item.conflict_group}</span>}
+              </label>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="builder-body">
+        <p class="count" id="builder-count">0 dari {MAX_RACIKAN} dipilih</p>
+        <p class="warn" id="builder-note" role="status" hidden></p>
+        <pre id="prompt-out">Belum ada skill dipilih.</pre>
+        <p class="sr-only" id="link-out"></p>
+        <div class="actions">
+          <button class="btn btn-solid" type="button" data-copy="#prompt-out" data-label="Salin Prompt" disabled>
+            Salin Prompt
+          </button>
+          <button class="btn" type="button" data-copy="#link-out" data-label="Salin Link Racikan" disabled>
+            Salin Link Racikan
+          </button>
+          <button class="btn" type="button" id="clear-picks" disabled>Kosongkan pilihan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { MAX_RACIKAN, buildPrompt, conflictGroups } from '../lib/catalog';
+    import type { PromptItem } from '../lib/catalog';
+
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('#rows .row'));
+    const query = document.querySelector<HTMLInputElement>('#q');
+    const kind = document.querySelector<HTMLSelectElement>('#f-kind');
+    const status = document.querySelector<HTMLSelectElement>('#f-status');
+    const collection = document.querySelector<HTMLSelectElement>('#f-collection');
+    const count = document.querySelector<HTMLElement>('#count');
+    const empty = document.querySelector<HTMLElement>('#empty');
+
+    function applyFilters() {
+      const needle = (query?.value ?? '').trim().toLowerCase();
+      let shown = 0;
+
+      for (const row of rows) {
+        const matches =
+          (!needle || (row.dataset.text ?? '').includes(needle)) &&
+          (kind?.value === 'all' || row.dataset.kind === kind?.value) &&
+          (status?.value === 'all' || row.dataset.status === status?.value) &&
+          (collection?.value === 'all' || row.dataset.collection === collection?.value);
+
+        row.hidden = !matches;
+        if (matches) shown += 1;
+      }
+
+      if (count) count.textContent = `${shown} dari ${rows.length} item`;
+      if (empty) empty.hidden = shown > 0;
+    }
+
+    for (const control of [query, kind, status, collection]) {
+      control?.addEventListener('input', applyFilters);
+      control?.addEventListener('change', applyFilters);
+    }
+    applyFilters();
+
+    const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('.picker input[type="checkbox"]'));
+    const builderCount = document.querySelector<HTMLElement>('#builder-count');
+    const builderNote = document.querySelector<HTMLElement>('#builder-note');
+    const promptOut = document.querySelector<HTMLElement>('#prompt-out');
+    const linkOut = document.querySelector<HTMLElement>('#link-out');
+    const copyPrompt = document.querySelector<HTMLButtonElement>('[data-copy="#prompt-out"]');
+    const copyLink = document.querySelector<HTMLButtonElement>('[data-copy="#link-out"]');
+    const clearPicks = document.querySelector<HTMLButtonElement>('#clear-picks');
+
+    const toItem = (box: HTMLInputElement): PromptItem => ({
+      name: box.dataset.name ?? '',
+      repo: box.dataset.repo ?? '',
+      kind: 'skill',
+      trigger: box.dataset.trigger ?? '',
+      conflict_group: box.dataset.group || undefined,
+    });
+
+    function selectedBoxes() {
+      return boxes.filter((box) => box.checked);
+    }
+
+    function showNote(text: string) {
+      if (!builderNote) return;
+      builderNote.textContent = text;
+      builderNote.hidden = text === '';
+    }
+
+    function update() {
+      const picked = selectedBoxes();
+      const items = picked.map(toItem);
+      const prompt = buildPrompt(items);
+      const link = items.length
+        ? `${location.origin}${location.pathname}?items=${picked.map((box) => box.dataset.id).join(',')}#racikan`
+        : '';
+
+      if (builderCount) builderCount.textContent = `${picked.length} dari ${MAX_RACIKAN} dipilih`;
+      if (promptOut) promptOut.textContent = prompt || 'Belum ada skill dipilih.';
+      if (linkOut) linkOut.textContent = link;
+
+      const groups = conflictGroups(items);
+      if (groups.length > 0) {
+        const names = items.filter((item) => groups.includes(item.conflict_group ?? '')).map((item) => item.name);
+        showNote(`Bentrok ${groups.join(', ')}: ${names.join(' dan ')} saling menimpa. Jalankan satu per satu.`);
+      } else {
+        showNote('');
+      }
+
+      if (copyPrompt) copyPrompt.disabled = picked.length === 0;
+      if (copyLink) copyLink.disabled = picked.length === 0;
+      if (clearPicks) clearPicks.disabled = picked.length === 0;
+    }
+
+    for (const box of boxes) {
+      box.addEventListener('change', () => {
+        if (selectedBoxes().length > MAX_RACIKAN) {
+          box.checked = false;
+          showNote(`Maksimal ${MAX_RACIKAN} skill per racikan. Lepas satu dulu.`);
+          return;
+        }
+        update();
+      });
+    }
+
+    clearPicks?.addEventListener('click', () => {
+      for (const box of boxes) box.checked = false;
+      update();
+    });
+
+    const requested = new URLSearchParams(location.search).get('items');
+    if (requested) {
+      const wanted = new Set(requested.split(',').map((id) => id.trim()).filter(Boolean));
+      let taken = 0;
+      for (const box of boxes) {
+        if (!wanted.has(box.dataset.id ?? '')) continue;
+        if (taken >= MAX_RACIKAN) break;
+        box.checked = true;
+        taken += 1;
+      }
+      if (taken > 0 && location.hash !== '#racikan') {
+        document.getElementById('racikan')?.scrollIntoView({ block: 'start' });
+      }
+    }
+
+    update();
+  </script>
+</Base>
