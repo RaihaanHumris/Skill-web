@@ -18,43 +18,42 @@ const items = (curatedJson as unknown as CatalogItem[])
 
 const skills = items.filter((item) => item.kind === 'skill');
 const builderIds = skills.slice(0, MAX_RACIKAN).map((item) => item.id);
-const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
-const share = buildCollectionShare(slug, items, pageUrl, Astro.site ? new URL(Astro.site).origin : Astro.url.origin);
+const share = buildCollectionShare(slug, items, `/koleksi/${slug}/`);
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <Base title={`${collectionTitle(slug)} | Katalog Skill Agen`} description={COLLECTIONS[slug]?.note}>
-  <p class="label"><a href="/">Katalog</a> / koleksi</p>
-
-  <h1>{collectionTitle(slug)}</h1>
-  <p class="lede">{COLLECTIONS[slug]?.note}</p>
-
-  <div class="meta">
-    <span>{items.length} item: {skills.length} skill, {items.length - skills.length} pustaka</span>
-    <a href={pageUrl}>{pageUrl}</a>
+  <div class="collection-header">
+    <div class="collection-heading">
+      <p class="label"><a href="/">Katalog</a> / koleksi</p>
+      <h1>{collectionTitle(slug)}</h1>
+      <p class="lede">{COLLECTIONS[slug]?.note}</p>
+    </div>
+    <div class="collection-actions">
+      <p class="collection-count">{items.length} item <span>{skills.length} skill · {items.length - skills.length} pustaka</span></p>
+      <div class="actions">
+        {
+          builderIds.length > 0 && (
+            <a class="btn btn-solid" href={`/katalog?items=${builderIds.join(',')}#racikan`}>
+              Buka racikan di katalog
+            </a>
+          )
+        }
+        <button class="btn" type="button" data-copy="#collection-share" data-label="Salin teks share">
+          Salin teks share
+        </button>
+      </div>
+    </div>
   </div>
+  <pre id="collection-share" data-path={`/koleksi/${slug}/`}>{share}</pre>
 
-  <div class="actions">
-    {
-      builderIds.length > 0 && (
-        <a class="btn btn-solid" href={`/?items=${builderIds.join(',')}#racikan`}>
-          Buka racikan di beranda
-        </a>
-      )
-    }
-    <button class="btn" type="button" data-copy="#collection-share" data-label="Salin teks share">
-      Salin teks share koleksi
-    </button>
-  </div>
-  <pre id="collection-share">{share}</pre>
-
-  <section aria-labelledby="isi-title">
+  <section class="collection-content" aria-labelledby="isi-title">
     <h2 id="isi-title">Isi koleksi</h2>
-    <ul class="rows">
+    <ul class="rows collection-rows">
       {
         items.map((item, index) => (
           <li class="row" data-kind={item.kind}>
-            <a class="row-link" href={itemPath(item.id)}>
+            <a class="row-link collection-row-link" href={itemPath(item.id)}>
               <span class="row-num">{pad(index + 1)}</span>
               <span class="row-main">
                 <span class="row-title">{item.name}</span>
@@ -62,11 +61,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
               </span>
               <span class="tag" data-kind={item.kind}>{item.kind === 'skill' ? 'skill' : 'pustaka'}</span>
               <span class="tag" data-status={item.status}>{item.status === 'tested' ? 'diuji' : 'sync'}</span>
-              <span class="row-side">{item.repo}</span>
+              <span class="row-side collection-repo">{item.repo}</span>
             </a>
           </li>
         ))
       }
     </ul>
   </section>
+
+  <script define:vars={{ slug }}>
+    const share = document.querySelector('#collection-share');
+    if (share) {
+      const origin = location.origin;
+      const path = `/koleksi/${slug}/`;
+      share.textContent = (share.textContent ?? '')
+        .replaceAll(path, `${origin}${path}`)
+        .replaceAll('/katalog?items=', `${origin}/katalog?items=`);
+    }
+  </script>
 </Base>

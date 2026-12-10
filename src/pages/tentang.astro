@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Cara Kerja | Katalog Skill Agen" description="Alur kurasi repo GitHub, perbedaan status diuji dan sync, serta aturan keamanan.">
+  <h1>Cara kerja katalog ini</h1>
+  <p class="lede">
+    Katalog ini menyaring repositori bertopik agent-skill dari GitHub menjadi daftar yang bisa langsung dirakit menjadi
+    prompt.
+  </p>
+
+  <section class="editorial-section" aria-labelledby="alur-title">
+    <div class="editorial-intro">
+      <h2 id="alur-title">Alur dari repo ke prompt</h2>
+      <p>Repo GitHub disaring, diperiksa statusnya, lalu dirakit menjadi instruksi yang terarah.</p>
+    </div>
+    <div class="editorial-content">
+      <div class="stack">
+        <div>
+          <p class="label">01 Tarik</p>
+          <p>Skrip sinkronisasi mengambil repo terbaru bertopik agent-skill dari GitHub API, memeriksa SKILL.md dan README, lalu menyimpannya ke daftar temuan tanpa menimpa kurasi yang sudah ada.</p>
+        </div>
+        <div>
+          <p class="label">02 Saring</p>
+          <p>Item yang sudah dicoba langsung diberi status <span class="tag" data-status="tested">diuji</span> lengkap dengan contoh sebelum dan sesudah. Item lain tetap berstatus <span class="tag" data-status="auto">sync</span>.</p>
+        </div>
+        <div>
+          <p class="label">03 Rakit</p>
+          <p>Di meja kerja <a href="/katalog">Katalog</a>, Anda bisa memilih maksimal 3 item, mengisi tujuan, target, serta stack, lalu menyalin prompt gabungan atau link racikannya.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section" aria-labelledby="aman-title">
+    <div class="editorial-intro">
+      <h2 id="aman-title">Aturan keamanan</h2>
+      <p>Periksa instruksi dan perintah repo sebelum memberi akses ke proyek Anda.</p>
+    </div>
+    <div class="editorial-content">
+      <div class="stack">
+        <div>
+          <p class="label">Status SYNC</p>
+          <p>Jangan percaya buta instruksi dari repo berstatus sync. Baca berkas SKILL.md dan skrip di repo aslinya sebelum memberi akses ke repo kerja Anda.</p>
+        </div>
+        <div>
+          <p class="label">Perintah pasang</p>
+          <p>Katalog tidak pernah mengarang perintah instalasi. Jika repo tidak menuliskan cara pasang yang jelas, halaman item akan menampilkan tautan Lihat README.</p>
+        </div>
+        <div>
+          <p class="label">Bentrok aturan</p>
+          <p>Skill dalam grup bentrok yang sama akan diberi peringatan agar tidak dijalankan bersamaan dan saling menimpa instruksi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section" aria-labelledby="pembuat-title">
+    <div class="editorial-intro">
+      <h2 id="pembuat-title">Pembuat</h2>
+      <p>Profil GitHub pembuat katalog.</p>
+    </div>
+    <div class="editorial-content maker-content">
+      <a href="https://github.com/RaihaanHumris" target="_blank" rel="noreferrer">@RaihaanHumris</a>
+    </div>
+  </section>
+
+  <div class="actions" style="margin-top: 2rem;">
+    <a class="btn btn-primary" style="width: auto;" href="/katalog">Buka Katalog</a>
+    <a class="btn btn-secondary" href="/">Kembali ke Beranda</a>
+  </div>
+</Base>

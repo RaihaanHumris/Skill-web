@@ -102,6 +102,35 @@ export function buildCollectionShare(
 ): string {
   const builderIds = items.filter((item) => item.kind === 'skill').slice(0, MAX_RACIKAN).map((item) => item.id);
   const list = items.map((item) => `- ${item.name} (${item.kind}): ${item.summary}`);
-  const builder = builderIds.length > 0 ? `\nRacikan siap dibuka: ${origin}/?items=${builderIds.join(',')}` : '';
+  const builder = builderIds.length > 0 ? `\nRacikan siap dibuka: ${origin}/katalog?items=${builderIds.join(',')}` : '';
   return [`Koleksi ${collectionTitle(slug)}, ${items.length} item:`, ...list].join('\n') + builder + `\n\n${pageUrl}`;
+}
+
+export interface PromptOptions {
+  goal?: string;
+  target?: string;
+  stack?: string;
+}
+
+export function buildSkillBlock(items: PromptItem[]): string {
+  if (items.length === 0) return '';
+  const lines = items.map((item, index) => {
+    return `${index + 1}. ${item.name} (${item.kind}, ${item.repo})\n   Picu kalau: ${item.trigger}`;
+  });
+  const groups = conflictGroups(items);
+  const conflict =
+    groups.length > 0
+      ? `\n\nCatatan: ${groups.join(', ')} dipakai lebih dari satu skill di racikan ini. Jalankan satu per satu, jangan bersamaan.`
+      : '';
+  return ['Pakai skill agen berikut, satu sebagai pemandu utama:', ...lines].join('\n') + conflict;
+}
+
+export function buildCombinedPrompt(items: PromptItem[], opts: PromptOptions = {}): string {
+  const block = buildSkillBlock(items);
+  if (!block) return '';
+  const meta: string[] = [];
+  if (opts.goal?.trim()) meta.push(`Tujuan: ${opts.goal.trim()}`);
+  if (opts.target?.trim()) meta.push(`Target: ${opts.target.trim()}`);
+  if (opts.stack?.trim()) meta.push(`Stack: ${opts.stack.trim()}`);
+  return meta.length > 0 ? `${meta.join('\n')}\n\n${block}` : block;
 }

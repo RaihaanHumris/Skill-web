@@ -36,6 +36,10 @@ const updated = item.updated_at
     <a href={collectionPath(item.collection)}>{collectionTitle(item.collection)}</a>
   </div>
 
+  <div class="actions">
+    <a class="btn btn-solid" href={`/katalog?items=${item.id}#racikan`}>Rakit prompt dengan item ini</a>
+  </div>
+
   <section aria-labelledby="pakai-title">
     <h2 id="pakai-title">Perintah pakai</h2>
     {

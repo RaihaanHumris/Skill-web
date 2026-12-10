@@ -14,7 +14,9 @@
     "sync": "node scripts/sync.mjs"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "gray-matter": "^4.0.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
