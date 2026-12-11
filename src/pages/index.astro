@@ -1,14 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectBuilder from '../components/ProjectBuilder.astro';
+import BlueprintModal from '../components/BlueprintModal';
+import type { BlueprintRecipe } from '../components/BlueprintModal';
 import curatedJson from '../../data/curated.json';
 import discoveredJson from '../../data/discovered.json';
 import type { CatalogItem } from '../lib/catalog';
-import { COLLECTIONS, MAX_RACIKAN, buildCombinedPrompt, collectionTitle, itemPath } from '../lib/catalog';
+import { COLLECTIONS, MAX_RACIKAN, buildCombinedPrompt, collectionTitle, getAllItems, itemPath } from '../lib/catalog';
 
 interface Recipe {
   id: string;
   name: string;
+  description: string;
+  why_this_stack: string;
+  default_goal: string;
+  default_audience: string;
+  default_stack: string;
   item_ids: string[];
 }
 
@@ -55,6 +61,28 @@ const previews = choices
   .filter((choice) => choice.items.length > 0);
 
 const initialPreview = previews[0];
+
+const allItems = getAllItems();
+const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
+  id: recipe.id,
+  name: recipe.name,
+  description: recipe.description,
+  why_this_stack: recipe.why_this_stack,
+  default_goal: recipe.default_goal,
+  default_audience: recipe.default_audience,
+  default_stack: recipe.default_stack,
+  items: recipe.item_ids
+    .map((id) => allItems.find((item) => item.id === id))
+    .filter((item): item is CatalogItem => Boolean(item))
+    .map((item) => ({
+      id: item.id,
+      name: item.name,
+      kind: item.kind,
+      repo: item.repo,
+      trigger: item.trigger,
+      conflict_group: item.conflict_group,
+    })),
+}));
 ---
 
 <Base title="Katalog Skill Agen">
@@ -66,7 +94,7 @@ const initialPreview = previews[0];
         <p class="lede home-intro">Pilih aturan kerja yang sesuai, cek bentrok, lalu salin prompt untuk agen coding Anda.</p>
         <div class="actions">
           <a class="btn btn-primary" style="width: auto;" href="/katalog">Buka Katalog</a>
-          <ProjectBuilder />
+          <BlueprintModal client:load recipes={blueprintRecipes} />
           <a class="btn btn-secondary" href="/tentang">Lihat Cara Kerja</a>
         </div>
       </div>
@@ -165,6 +193,9 @@ const initialPreview = previews[0];
         return line;
       }));
       editLink.href = preview.href;
+      panel?.classList.remove('is-swap');
+      void panel?.offsetWidth;
+      panel?.classList.add('is-swap');
       if (itemCount) itemCount.textContent = `${preview.items.length} item`;
       panel.setAttribute('aria-labelledby', `preview-tab-${index}`);
       tabs.forEach((tab, tabIndex) => {
@@ -252,6 +283,21 @@ const initialPreview = previews[0];
     .home-page .specimen-rules { margin: 0.8rem 0 0; padding-left: 1.15rem; }
     .home-page .specimen-rules li { margin-top: 0.3rem; line-height: 1.5; }
     .home-page .comparison-detail { display: inline-flex; margin-top: 0.9rem; }
+    @keyframes home-rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes panel-swap {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: none; }
+    }
+    .home-page .home-hero > * { animation: home-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .home-page .home-hero .home-preview { animation-delay: 40ms; }
+    .home-page .hero-prompt-panel.is-swap { animation: panel-swap 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .home-page .home-hero > *,
+      .home-page .hero-prompt-panel.is-swap { animation: none; }
+    }
     @media (max-width: 1023px) {
       .home-page .home-copy,
       .home-page .home-preview { grid-column: 1 / -1; }

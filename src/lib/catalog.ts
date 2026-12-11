@@ -1,3 +1,6 @@
+import curatedJson from '../../data/curated.json';
+import discoveredJson from '../../data/discovered.json';
+
 export type Kind = 'skill' | 'library';
 export type Status = 'tested' | 'auto';
 
@@ -22,6 +25,21 @@ export interface CatalogItem {
 }
 
 export const MAX_RACIKAN = 3;
+
+/**
+ * Semua item katalog (kurasi + temuan) dengan bentuk yang seragam.
+ * Sebagian item temuan tidak menuliskan `kind`; item seperti itu dianggap skill
+ * supaya resep tetap menemukan nama aslinya dan tidak tampil sebagai id mentah.
+ */
+export function getAllItems(): CatalogItem[] {
+  const curated = curatedJson as unknown as CatalogItem[];
+  const discovered = discoveredJson as unknown as (Omit<CatalogItem, 'kind'> & { kind?: Kind })[];
+  return [
+    ...curated,
+    ...discovered.map((item) => ({ ...item, kind: item.kind === 'library' ? 'library' : 'skill' }) as CatalogItem),
+  ];
+}
+
 
 export const COLLECTIONS: Record<string, { title: string; note: string }> = {
   'ui-anti-ai-slop': {

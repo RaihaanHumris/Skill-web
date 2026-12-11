@@ -1,14 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectBuilder from '../components/ProjectBuilder.astro';
+import BlueprintModal from '../components/BlueprintModal';
+import CatalogWorkbench from '../components/CatalogWorkbench';
+import type { WorkbenchItem } from '../components/CatalogWorkbench';
+import type { BlueprintRecipe } from '../components/BlueprintModal';
 import curatedJson from '../../data/curated.json';
 import discoveredJson from '../../data/discovered.json';
 import type { CatalogItem } from '../lib/catalog';
-import { MAX_RACIKAN, COLLECTIONS, collectionPath, collectionTitle, itemPath, repoUrl, TAG_VOCAB } from '../lib/catalog';
+import { COLLECTIONS, collectionTitle, getAllItems, TAG_VOCAB } from '../lib/catalog';
 
 interface Recipe {
   id: string;
   name: string;
+  description: string;
+  why_this_stack: string;
+  default_goal: string;
+  default_audience: string;
+  default_stack: string;
   item_ids: string[];
 }
 
@@ -20,13 +28,6 @@ const items = ([...curatedJson, ...discoveredItems.filter((item) => item.kind ==
 const skills = items.filter((item) => item.kind === 'skill');
 const collections = Object.keys(COLLECTIONS).filter((slug) => items.some((item) => item.collection === slug));
 const tested = items.filter((item) => item.status === 'tested').length;
-const pad = (n: number) => String(n).padStart(2, '0');
-const searchText = (item: CatalogItem) =>
-  [item.name, item.repo, item.summary, item.trigger, collectionTitle(item.collection), ...(item.tags ?? [])]
-    .join(' ')
-    .toLowerCase();
-
-const PAGE = 24;
 const vocab = TAG_VOCAB as readonly string[];
 const counts = new Map<string, number>();
 for (const item of items) for (const tag of item.tags ?? []) counts.set(tag, (counts.get(tag) ?? 0) + 1);
@@ -37,10 +38,33 @@ const rank = (tag: string) => {
 const tags = [...counts]
   .sort((a, b) => rank(a[0]) - rank(b[0]) || b[1] - a[1])
   .map(([tag, count]) => ({ tag, count }));
+
+const catalogItems = items as unknown as WorkbenchItem[];
+const allItems = getAllItems();
+const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
+  id: recipe.id,
+  name: recipe.name,
+  description: recipe.description,
+  why_this_stack: recipe.why_this_stack,
+  default_goal: recipe.default_goal,
+  default_audience: recipe.default_audience,
+  default_stack: recipe.default_stack,
+  items: recipe.item_ids
+    .map((id) => allItems.find((item) => item.id === id))
+    .filter((item): item is CatalogItem => Boolean(item))
+    .map((item) => ({
+      id: item.id,
+      name: item.name,
+      kind: item.kind,
+      repo: item.repo,
+      trigger: item.trigger,
+      conflict_group: item.conflict_group,
+    })),
+}));
 ---
 
 <Base title="Katalog Skill Agen">
-  <ProjectBuilder />
+  <BlueprintModal client:load recipes={blueprintRecipes} />
   <h1 class="catalog-title">Skill dan pustaka untuk agen coding</h1>
   <div class="meta">
     <span>{items.length} item: {skills.length} skill, {items.length - skills.length} pustaka</span>
@@ -62,568 +86,6 @@ const tags = [...counts]
     )
   }
 
-  <div class="workspace catalog-page">
-    <section id="daftar" aria-labelledby="daftar-title">
-      <h2 id="daftar-title" class="sr-only">Daftar item</h2>
+  <CatalogWorkbench client:load items={catalogItems} />
 
-      <div class="filters">
-        <div class="field">
-          <label for="q">Cari</label>
-          <div class="search-wrap">
-            <input id="q" type="search" placeholder="nama, repo, pemicu, atau tag" autocomplete="off" />
-            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-kind">Jenis</label>
-          <select id="f-kind">
-            <option value="all">Semua</option>
-            <option value="skill">Skill</option>
-            <option value="library">Library</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-status">Status</label>
-          <select id="f-status">
-            <option value="all">Semua</option>
-            <option value="tested">DIUJI</option>
-            <option value="auto">SYNC</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-collection">Koleksi</label>
-          <select id="f-collection">
-            <option value="all">Semua</option>
-            {collections.map((slug) => <option value={slug}>{collectionTitle(slug)}</option>)}
-          </select>
-        </div>
-      </div>
-
-      <div class="filters" id="tag-filter" aria-label="Saring menurut tag">
-        <a class="tag" href="/katalog" data-tag="all" aria-current="true">semua tag</a>
-        {tags.map(({ tag, count }) => (
-          <a class="tag" href={`/katalog?tag=${tag}`} data-tag={tag}>
-            {tag} <span class="muted">{count}</span>
-          </a>
-        ))}
-      </div>
-
-      <p class="count" id="count" aria-live="polite">{items.length} dari {items.length} item</p>
-
-      <ul class="rows" id="rows" data-page={PAGE}>
-        {
-          items.map((item, index) => {
-            const hasExample = Boolean(item.before && item.after);
-            const itemTags = item.tags ?? [];
-            return (
-              <li
-                class="row"
-                data-id={item.id}
-                data-kind={item.kind}
-                data-status={item.status}
-                data-collection={item.collection}
-                data-tags={itemTags.join(' ')}
-                data-text={searchText(item)}
-                data-picked="false"
-              >
-                <div class="item-row">
-                  <label class="pick-control">
-                    <input
-                      class="item-check"
-                      type="checkbox"
-                      aria-label={`Pilih ${item.name} ke Prompt Gabungan`}
-                      value={item.id}
-                      data-id={item.id}
-                      data-name={item.name}
-                      data-kind={item.kind}
-                      data-repo={item.repo}
-                      data-trigger={item.trigger}
-                      data-group={item.conflict_group ?? ''}
-                      data-install={item.install ?? ''}
-                      data-prompt-rules={JSON.stringify((item as (CatalogItem & { prompt_rules?: string[] })).prompt_rules ?? [])}
-                      data-avoid-rules={JSON.stringify((item as (CatalogItem & { avoid_rules?: string[] })).avoid_rules ?? [])}
-                    />
-                    <span class="pick-label">Pilih item</span>
-                  </label>
-                  <span class="row-num">{pad(index + 1)}</span>
-                  <div class="row-main">
-                    <div class="item-head">
-                      <a class="row-title" href={itemPath(item.id)}>{item.name}</a>
-                      <span class="tag" data-kind={item.kind}>{item.kind === 'skill' ? 'skill' : 'pustaka'}</span>
-                      <span class="tag" data-status={item.status}>{item.status === 'tested' ? 'diuji' : 'sync'}</span>
-                      {item.conflict_group && <span class="tag">{item.conflict_group}</span>}
-                    </div>
-                    <p class="row-sum">{item.summary}</p>
-                    {hasExample ? (
-                      <div class="diff-stack">
-                        <div class="diff-block diff-before">
-                          <span class="diff-badge" aria-hidden="true">-</span>
-                          <p>{item.before}</p>
-                        </div>
-                        <div class="diff-block diff-after">
-                          <span class="diff-badge" aria-hidden="true">+</span>
-                          <p>{item.after}</p>
-                        </div>
-                      </div>
-                    ) : (
-                      <p class="item-example muted">Belum ada contoh uji</p>
-                    )}
-                    <div class="item-links">
-                      <button class="btn-text preview-open" type="button" data-preview={item.id} aria-label={`Pratinjau ${item.name}`}>Pratinjau</button>
-                      <a href={itemPath(item.id)}>Detail</a>
-                      <a href={repoUrl(item.repo)}>GitHub ↗</a>
-                      <a class="chip-link" href={collectionPath(item.collection)}>{collectionTitle(item.collection)}</a>
-                      {itemTags.slice(0, 4).map((tag) => (
-                        <a class="tag" href={`/katalog?tag=${tag}`} data-tag={tag}>
-                          {tag}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </li>
-            );
-          })
-        }
-      </ul>
-
-      <div class="actions" id="rows-actions">
-        <button class="btn" type="button" id="load-more" hidden>Muat lebih banyak</button>
-      </div>
-
-      <p class="empty" id="empty" hidden>
-        Tidak ada item yang cocok dengan filter ini. Longgarkan kata kunci atau pilih jenis lain.
-      </p>
-    </section>
-
-    <dialog class="quick-preview" id="quick-preview" aria-labelledby="preview-title">
-      <article class="preview-drawer">
-        <button class="preview-close" type="button" aria-label="Tutup pratinjau">×</button>
-        <p class="label">Pratinjau item</p><h2 id="preview-title"></h2><p data-preview-summary></p>
-        <section><h3>Prompt rules</h3><ul data-prompt-rules></ul></section>
-        <section><h3>Avoid rules</h3><ul data-avoid-rules></ul></section>
-        <section><h3>Install / setup</h3><pre data-preview-install></pre><button class="btn btn-secondary" type="button" data-install-copy aria-label="Salin perintah install">Salin perintah</button></section>
-        <section><h3>Sebelum → Sesudah</h3><div class="preview-before"><b>Sebelum</b><p data-preview-before></p></div><div class="preview-after"><b>Sesudah</b><p data-preview-after></p></div></section>
-        <div class="actions"><button class="btn btn-primary" type="button" data-preview-pick>Tambahkan ke Racikan</button><a class="btn btn-secondary" data-full-page href="/katalog">Buka Halaman Penuh →</a></div>
-      </article>
-    </dialog>
-
-    <aside id="racikan" class="panel-sticky" aria-labelledby="racikan-title">
-      <h2 id="racikan-title" style="margin-top: 0;">Prompt Gabungan</h2>
-      <p class="row-sum" style="margin-top: 0.3rem;">
-        Pilih maksimal {MAX_RACIKAN} item dari daftar. Skill dengan grup bentrok yang sama akan diberi peringatan.
-      </p>
-
-      <div class="workbench-chips" id="workbench-chips" aria-label="Item terpilih"></div>
-
-      <div class="panel-fields">
-        <div class="field">
-          <label for="p-goal">Tujuan</label>
-          <input id="p-goal" type="text" placeholder="mis. rapikan komponen form checkout" />
-        </div>
-        <div class="field">
-          <label for="p-target">Target</label>
-          <input id="p-target" type="text" placeholder="mis. pemilik warung, tim ops" />
-        </div>
-        <div class="field">
-          <label for="p-stack">Stack</label>
-          <input id="p-stack" type="text" placeholder="mis. Astro, TypeScript" />
-        </div>
-      </div>
-
-      <div class="builder-bar">
-        <div class="slots-grid" id="slots-grid" aria-label="Slot skill terpilih">
-          <div class="slot slot-empty">Slot 1</div>
-          <div class="slot slot-empty">Slot 2</div>
-          <div class="slot slot-empty">Slot 3</div>
-        </div>
-        <div id="quick-pick-wrap">
-          <button class="btn-text quick-pick-link" type="button" id="quick-pick-tested">Pilih 1 item diuji</button>
-        </div>
-        <button class="btn-text" type="button" id="clear-picks" disabled>Kosongkan</button>
-      </div>
-      <p class="warn" id="builder-note" role="status" hidden></p>
-      <div class="terminal-box">
-        <div class="terminal-head">OUTPUT WORKBENCH</div>
-        <div class="output-tabs" role="tablist" aria-label="Format output">
-          <button type="button" role="tab" aria-controls="prompt-out" aria-selected="true" data-output-tab="chat">Prompt Chat</button>
-          <button type="button" role="tab" aria-controls="prompt-out" aria-selected="false" data-output-tab="rules">Rules / SKILL.md</button>
-          <button type="button" role="tab" aria-controls="prompt-out" aria-selected="false" data-output-tab="install">Perintah Install</button>
-        </div>
-        <pre id="prompt-out" class="prompt-empty">Contoh struktur:
-Tujuan: ...
-Target: ...
-Stack: ...
-
-Pakai skill agen berikut, satu sebagai pemandu utama:
-1. nama-skill (skill, owner/repo)
-   Picu kalau: ...</pre>
-      </div>
-      <pre id="block-out" class="sr-only"></pre>
-      <p class="sr-only" id="link-out"></p>
-      <div class="catalog-toast" id="catalog-toast" role="status" aria-live="polite"></div>
-
-      <div style="margin-top: 0.85rem;">
-        <button class="btn btn-primary" type="button" data-copy="#prompt-out" data-label="Salin Prompt" disabled>
-          Salin Prompt
-        </button>
-        <div class="actions-grid">
-          <button class="btn btn-secondary" type="button" data-copy="#block-out" data-label="Salin Blok Instruksi Skill" disabled>
-            Salin Blok Instruksi Skill
-          </button>
-          <button class="btn btn-secondary" type="button" data-copy="#link-out" data-label="Salin Link Racikan" disabled>
-            Salin Link Racikan
-          </button>
-        </div>
-      </div>
-    </aside>
-  </div>
-
-  <script>
-    import { MAX_RACIKAN, buildCombinedPrompt, buildSkillBlock, conflictGroups } from '../lib/catalog';
-    import type { Kind, PromptItem } from '../lib/catalog';
-
-    const rows = Array.from(document.querySelectorAll<HTMLElement>('#rows .row'));
-    const rowsList = document.querySelector<HTMLElement>('#rows');
-    const pageSize = Number(rowsList?.dataset.page ?? 24) || 24;
-    let limit = pageSize;
-
-    const query = document.querySelector<HTMLInputElement>('#q');
-    const kind = document.querySelector<HTMLSelectElement>('#f-kind');
-    const status = document.querySelector<HTMLSelectElement>('#f-status');
-    const collection = document.querySelector<HTMLSelectElement>('#f-collection');
-    const count = document.querySelector<HTMLElement>('#count');
-    const empty = document.querySelector<HTMLElement>('#empty');
-    const loadMore = document.querySelector<HTMLButtonElement>('#load-more');
-    const tagLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-tag]'));
-    const tagChips = Array.from(document.querySelectorAll<HTMLAnchorElement>('#tag-filter a[data-tag]'));
-
-    const params = new URLSearchParams(location.search);
-    const requestedType = params.get('type');
-    if (kind && (requestedType === 'skill' || requestedType === 'library')) kind.value = requestedType;
-    let activeTag = params.get('tag') ?? 'all';
-
-    function matches(row: HTMLElement, needle: string) {
-      const tags = (row.dataset.tags ?? '').split(' ');
-      return (
-        (!needle || (row.dataset.text ?? '').includes(needle)) &&
-        (kind?.value === 'all' || row.dataset.kind === kind?.value) &&
-        (status?.value === 'all' || row.dataset.status === status?.value) &&
-        (collection?.value === 'all' || row.dataset.collection === collection?.value) &&
-        (activeTag === 'all' || tags.includes(activeTag))
-      );
-    }
-
-    function syncUrl() {
-      const next = new URL(location.href);
-      if (activeTag === 'all') next.searchParams.delete('tag');
-      else next.searchParams.set('tag', activeTag);
-      const type = document.querySelector<HTMLSelectElement>('#f-kind')?.value ?? 'all';
-      if (type === 'skill' || type === 'library') next.searchParams.set('type', type);
-      else next.searchParams.delete('type');
-      const queryFields: [string, HTMLInputElement | null][] = [['goal', goal], ['audience', target], ['stack', stack]];
-      for (const [key, field] of queryFields) {
-        const value = field?.value.trim() ?? '';
-        if (value) next.searchParams.set(key, value); else next.searchParams.delete(key);
-      }
-      const chosen = boxes.filter((box) => box.checked).map((box) => box.dataset.id).filter(Boolean);
-      if (chosen.length) next.searchParams.set('items', chosen.join(','));
-      else next.searchParams.delete('items');
-      history.replaceState(null, '', `${next.pathname}${next.search}${next.hash}`);
-    }
-
-    function paintTags() {
-      for (const link of tagChips) {
-        const on = (link.dataset.tag ?? 'all') === activeTag;
-        if (on) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      }
-    }
-
-    function applyFilters(reset = true) {
-      const needle = (query?.value ?? '').trim().toLowerCase();
-      if (reset) limit = pageSize;
-      let shown = 0;
-
-      for (const row of rows) {
-        if (!matches(row, needle)) {
-          row.hidden = true;
-          continue;
-        }
-        row.hidden = shown >= limit;
-        shown += 1;
-      }
-
-      const visible = Math.min(shown, limit);
-      if (count) count.textContent = `${visible} dari ${shown} item`;
-      if (empty) empty.hidden = shown > 0;
-      if (loadMore) {
-        const left = shown - limit;
-        loadMore.hidden = left <= 0;
-        loadMore.textContent = `Muat lebih banyak (${Math.min(left, pageSize)} dari ${left} sisa)`;
-      }
-      paintTags();
-    }
-
-    for (const control of [query, kind, status, collection]) {
-      control?.addEventListener('input', () => {
-        applyFilters();
-        syncUrl();
-      });
-      control?.addEventListener('change', () => {
-        applyFilters();
-        syncUrl();
-      });
-    }
-
-    for (const link of tagLinks) {
-      link.addEventListener('click', (event) => {
-        event.preventDefault();
-        activeTag = link.dataset.tag ?? 'all';
-        applyFilters();
-        syncUrl();
-        document.querySelector('#daftar')?.scrollIntoView({ block: 'start' });
-      });
-    }
-
-    loadMore?.addEventListener('click', () => {
-      limit += pageSize;
-      applyFilters(false);
-    });
-
-    applyFilters();
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
-      const active = document.activeElement;
-      if (active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement || active instanceof HTMLSelectElement) return;
-      event.preventDefault();
-      query?.focus();
-    });
-
-    const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('.item-check'));
-    const goal = document.querySelector<HTMLInputElement>('#p-goal');
-    const target = document.querySelector<HTMLInputElement>('#p-target');
-    const stack = document.querySelector<HTMLInputElement>('#p-stack');
-    const slotsGrid = document.querySelector<HTMLElement>('#slots-grid');
-    const builderNote = document.querySelector<HTMLElement>('#builder-note');
-    const promptOut = document.querySelector<HTMLElement>('#prompt-out');
-    const blockOut = document.querySelector<HTMLElement>('#block-out');
-    const linkOut = document.querySelector<HTMLElement>('#link-out');
-    const copyPrompt = document.querySelector<HTMLButtonElement>('[data-copy="#prompt-out"]');
-    const copyBlock = document.querySelector<HTMLButtonElement>('[data-copy="#block-out"]');
-    const copyLink = document.querySelector<HTMLButtonElement>('[data-copy="#link-out"]');
-    const clearPicks = document.querySelector<HTMLButtonElement>('#clear-picks');
-    const chips = document.querySelector<HTMLElement>('#workbench-chips');
-    const outputTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-output-tab]'));
-    const previewDialog = document.querySelector<HTMLDialogElement>('#quick-preview');
-    const toast = document.querySelector<HTMLElement>('#catalog-toast');
-    let outputMode = 'chat';
-    let toastTimer = 0;
-    function showToast(message: string) {
-      if (!toast) return;
-      toast.textContent = message; toast.classList.add('is-visible');
-      window.clearTimeout(toastTimer); toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2000);
-    }
-    document.addEventListener('catalog:toast', (event) => showToast((event as CustomEvent<string>).detail));
-
-    const toItem = (box: HTMLInputElement): PromptItem => ({
-      name: box.dataset.name ?? '',
-      repo: box.dataset.repo ?? '',
-      kind: (box.dataset.kind as Kind) ?? 'skill',
-      trigger: box.dataset.trigger ?? '',
-      conflict_group: box.dataset.group || undefined,
-    });
-
-    function selectedBoxes() {
-      return boxes.filter((box) => box.checked);
-    }
-
-    function showNote(text: string) {
-      if (!builderNote) return;
-      builderNote.textContent = text;
-      builderNote.hidden = text === '';
-    }
-
-    function update() {
-      for (const box of boxes) {
-        const row = box.closest<HTMLElement>('.row');
-        if (row) {
-          row.dataset.picked = box.checked ? 'true' : 'false';
-          const pickLabel = row.querySelector<HTMLElement>('.pick-label');
-          if (pickLabel) pickLabel.textContent = box.checked ? 'Batal pilih' : 'Pilih item';
-        }
-      }
-
-      const picked = selectedBoxes();
-      const items = picked.map(toItem);
-      const block = buildSkillBlock(items);
-      const chatPrompt = buildCombinedPrompt(items, {
-        goal: goal?.value,
-        target: target?.value,
-        stack: stack?.value,
-      });
-      const prompt = outputMode === 'chat' ? chatPrompt : outputMode === 'rules'
-        ? items.length ? [`# Project Rules`, ...picked.flatMap((box) => {
-            let rules: string[] = [];
-            try { rules = JSON.parse(box.dataset.promptRules ?? '[]'); } catch {}
-            return [`\n## ${box.dataset.name}`, ...(rules.length ? rules.map((rule) => `- ${rule}`) : [`- ${box.dataset.trigger}`])];
-          }), ...picked.flatMap((box) => { let avoid: string[]=[]; try { avoid=JSON.parse(box.dataset.avoidRules ?? '[]'); } catch {} return avoid.length ? [`\n### Hindari`, ...avoid.map((rule)=>`- ${rule}`)] : []; })].join('\n') : ''
-        : picked.map((box) => box.dataset.install?.trim()).filter((install) => install && install !== 'Lihat README').join('\n') || 'Item terpilih tidak menyediakan perintah install eksplisit. Buka README repositori untuk petunjuk setup.';
-      const link = items.length
-        ? `${location.origin}${location.pathname}?items=${picked.map((box) => box.dataset.id).join(',')}#racikan`
-        : '';
-
-      const emptyTemplate = `Contoh struktur:\nTujuan: ...\nTarget: ...\nStack: ...\n\nPakai skill agen berikut, satu sebagai pemandu utama:\n1. nama-skill (skill, owner/repo)\n   Picu kalau: ...`;
-      if (slotsGrid) {
-        slotsGrid.innerHTML = '';
-        for (let i = 0; i < MAX_RACIKAN; i += 1) {
-          const box = picked[i];
-          const slot = document.createElement('div');
-          if (box) {
-            slot.className = 'slot slot-filled';
-            const label = document.createElement('span');
-            label.className = 'slot-name';
-            label.textContent = box.dataset.name ?? box.dataset.id ?? '';
-            const removeBtn = document.createElement('button');
-            removeBtn.type = 'button';
-            removeBtn.className = 'slot-remove';
-            removeBtn.setAttribute('aria-label', `Hapus ${label.textContent}`);
-            removeBtn.textContent = '×';
-            removeBtn.addEventListener('click', () => {
-              box.checked = false;
-              update();
-            });
-            slot.append(label, removeBtn);
-          } else {
-            slot.className = 'slot slot-empty';
-            slot.textContent = `Slot ${i + 1}`;
-          }
-          slotsGrid.append(slot);
-        }
-      }
-      if (promptOut) {
-        promptOut.textContent = prompt || emptyTemplate;
-        promptOut.classList.toggle('prompt-empty', picked.length === 0);
-      }
-      const quickWrap = document.querySelector<HTMLElement>('#quick-pick-wrap');
-      if (quickWrap) quickWrap.hidden = picked.length > 0;
-      if (blockOut) blockOut.textContent = block;
-      if (linkOut) linkOut.textContent = link;
-      if (chips) {
-        chips.replaceChildren(...picked.map((box) => {
-          const chip = document.createElement('span'); chip.className = 'workbench-chip';
-          const name = document.createElement('span'); name.textContent = box.dataset.name ?? '';
-          const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', `Hapus ${name.textContent} dari racikan`);
-          remove.addEventListener('click', () => { box.checked = false; update(); showToast('Item dihapus'); }); chip.append(name, remove); return chip;
-        }));
-      }
-
-      const groups = conflictGroups(items);
-      if (groups.length > 0) {
-        const names = items.filter((item) => groups.includes(item.conflict_group ?? '')).map((item) => item.name);
-        showNote(`Bentrok ${groups.join(', ')}: ${names.join(' dan ')} saling menimpa. Jalankan satu per satu.`);
-      } else {
-        showNote('');
-      }
-
-      const emptyPick = picked.length === 0;
-      if (copyPrompt) copyPrompt.disabled = emptyPick;
-      if (copyBlock) copyBlock.disabled = emptyPick;
-      if (copyLink) copyLink.disabled = emptyPick;
-      if (clearPicks) clearPicks.disabled = emptyPick;
-    }
-
-    for (const box of boxes) {
-      box.addEventListener('change', () => {
-        if (selectedBoxes().length > MAX_RACIKAN) {
-          box.checked = false;
-          showNote(`Maksimal ${MAX_RACIKAN} item per racikan. Lepas satu dulu.`);
-          return;
-        }
-        update();
-        showToast(box.checked ? 'Item ditambahkan' : 'Item dihapus');
-      });
-    }
-
-    for (const field of [goal, target, stack]) {
-      field?.addEventListener('input', update);
-    }
-
-    document.querySelector('#quick-pick-tested')?.addEventListener('click', () => {
-      const firstTested = boxes.find((b) => b.closest('.row')?.getAttribute('data-status') === 'tested') ?? boxes[0];
-      if (firstTested) {
-        firstTested.checked = true;
-        update();
-      }
-    });
-
-    clearPicks?.addEventListener('click', () => {
-      for (const box of boxes) box.checked = false;
-      update();
-    });
-
-    outputTabs.forEach((tab) => tab.addEventListener('click', () => {
-      outputMode = tab.dataset.outputTab ?? 'chat';
-      outputTabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
-      update();
-    }));
-    outputTabs.forEach((tab, index) => tab.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-      event.preventDefault();
-      const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + outputTabs.length) % outputTabs.length;
-      outputTabs[next].focus(); outputTabs[next].click();
-    }));
-
-    let previewBox: HTMLInputElement | null = null;
-    function paintList(selector: string, values: string[]) {
-      const list = previewDialog?.querySelector<HTMLElement>(selector); if (!list) return;
-      list.replaceChildren(...(values.length ? values : ['Belum ada aturan yang dicantumkan.']).map((value) => { const li = document.createElement('li'); li.textContent = value; return li; }));
-    }
-    document.querySelectorAll<HTMLButtonElement>('[data-preview]').forEach((button) => button.addEventListener('click', () => {
-      const row = button.closest<HTMLElement>('.row'); previewBox = row?.querySelector<HTMLInputElement>('.item-check') ?? null;
-      if (!row || !previewBox || !previewDialog) return;
-      previewDialog.querySelector('#preview-title')!.textContent = previewBox.dataset.name ?? '';
-      previewDialog.querySelector<HTMLElement>('[data-preview-summary]')!.textContent = row.querySelector('.row-sum')?.textContent ?? '';
-      const parse = (value: string | undefined) => { try { return JSON.parse(value ?? '[]') as string[]; } catch { return []; } };
-      paintList('[data-prompt-rules]', parse(previewBox.dataset.promptRules));
-      paintList('[data-avoid-rules]', parse(previewBox.dataset.avoidRules));
-      previewDialog.querySelector<HTMLElement>('[data-preview-install]')!.textContent = previewBox.dataset.install || 'Lihat README';
-      previewDialog.querySelector<HTMLElement>('[data-preview-before]')!.textContent = row.querySelector('.diff-before p')?.textContent ?? 'Belum ada contoh.';
-      previewDialog.querySelector<HTMLElement>('[data-preview-after]')!.textContent = row.querySelector('.diff-after p')?.textContent ?? 'Belum ada contoh.';
-      previewDialog.querySelector<HTMLAnchorElement>('[data-full-page]')!.href = `/item/${previewBox.dataset.id}/`;
-      const pick = previewDialog.querySelector<HTMLButtonElement>('[data-preview-pick]')!;
-      const paintPick = () => { pick.textContent = previewBox?.checked ? 'Hapus dari Racikan' : 'Tambahkan ke Racikan'; };
-      paintPick(); previewDialog.showModal();
-    }));
-    previewDialog?.querySelector('.preview-close')?.addEventListener('click', () => previewDialog.close());
-    previewDialog?.addEventListener('click', (event) => { if (event.target === previewDialog) previewDialog.close(); });
-    previewDialog?.querySelector('[data-preview-pick]')?.addEventListener('click', () => {
-      if (!previewBox) return;
-      if (!previewBox.checked && selectedBoxes().length >= MAX_RACIKAN) { showNote(`Maksimal ${MAX_RACIKAN} item per racikan.`); return; }
-      previewBox.checked = !previewBox.checked; update(); showToast(previewBox.checked ? 'Item ditambahkan' : 'Item dihapus');
-      const pick = previewDialog.querySelector<HTMLButtonElement>('[data-preview-pick]'); if (pick) pick.textContent = previewBox.checked ? 'Hapus dari Racikan' : 'Tambahkan ke Racikan';
-    });
-    previewDialog?.querySelector('[data-install-copy]')?.addEventListener('click', async () => {
-      const text = previewDialog.querySelector('[data-preview-install]')?.textContent ?? '';
-      try { await navigator.clipboard.writeText(text); showToast('Perintah install disalin'); } catch { showToast('Clipboard tidak tersedia'); }
-    });
-
-    if (goal) goal.value = params.get('goal') ?? '';
-    if (target) target.value = params.get('audience') ?? '';
-    if (stack) stack.value = params.get('stack') ?? '';
-    const requested = params.get('items');
-    if (requested) {
-      const wanted = new Set(requested.split(',').map((id) => id.trim()).filter(Boolean));
-      let taken = 0;
-      for (const box of boxes) {
-        if (!wanted.has(box.dataset.id ?? '')) continue;
-        if (taken >= MAX_RACIKAN) break;
-        box.checked = true;
-        taken += 1;
-      }
-    }
-
-    update();
-  </script>
 </Base>
