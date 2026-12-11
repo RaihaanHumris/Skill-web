@@ -3,6 +3,7 @@
 // Jalankan: node scripts/sync.mjs   (opsional: GITHUB_TOKEN=... untuk kuota lebih besar)
 
 import { readFile, writeFile } from 'node:fs/promises';
+import { excerpt, platformsFor, tagsFor } from './lib/enrich.mjs';
 
 const SEARCH = 'https://api.github.com/search/repositories?q=topic:agent-skill&sort=updated&order=desc&per_page=20';
 const curatedUrl = new URL('../data/curated.json', import.meta.url);
@@ -31,17 +32,6 @@ async function api(path) {
   return res.json();
 }
 
-function excerpt(markdown) {
-  return markdown
-    .replace(/^---[\s\S]*?---/, '')
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[#>*_`|-]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 220);
-}
-
 const curated = await readArray(curatedUrl);
 const curatedRepos = new Set(curated.map((item) => item.repo));
 const seen = new Set(await readArray(seenUrl));
@@ -54,6 +44,9 @@ for (const repo of found.items ?? []) {
   seen.add(repo.full_name);
   if (curatedRepos.has(repo.full_name)) continue;
 
+  const platforms = platformsFor({ text: `${repo.name} ${repo.description ?? ''} ${(repo.topics ?? []).join(' ')}` });
+  const tags = tagsFor({ kind: 'skill', text: repo.description ?? '', topics: repo.topics ?? [], platforms });
+
   const entry = {
     id: slug(repo.full_name),
     repo: repo.full_name,
@@ -62,6 +55,9 @@ for (const repo of found.items ?? []) {
     stars: repo.stargazers_count,
     updated_at: repo.updated_at,
     topics: repo.topics ?? [],
+    language: repo.language ?? '',
+    platforms,
+    tags,
     has_skill_md: false,
     readme_excerpt: '',
   };

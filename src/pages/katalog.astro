@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import curatedJson from '../../data/curated.json';
 import type { CatalogItem } from '../lib/catalog';
-import { MAX_RACIKAN, COLLECTIONS, collectionPath, collectionTitle, itemPath, repoUrl } from '../lib/catalog';
+import { MAX_RACIKAN, COLLECTIONS, collectionPath, collectionTitle, itemPath, repoUrl, TAG_VOCAB } from '../lib/catalog';
 
 interface Recipe {
   id: string;
@@ -19,7 +19,21 @@ const collections = Object.keys(COLLECTIONS).filter((slug) => items.some((item) 
 const tested = items.filter((item) => item.status === 'tested').length;
 const pad = (n: number) => String(n).padStart(2, '0');
 const searchText = (item: CatalogItem) =>
-  [item.name, item.repo, item.summary, item.trigger, collectionTitle(item.collection)].join(' ').toLowerCase();
+  [item.name, item.repo, item.summary, item.trigger, collectionTitle(item.collection), ...(item.tags ?? [])]
+    .join(' ')
+    .toLowerCase();
+
+const PAGE = 24;
+const vocab = TAG_VOCAB as readonly string[];
+const counts = new Map<string, number>();
+for (const item of items) for (const tag of item.tags ?? []) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+const rank = (tag: string) => {
+  const index = vocab.indexOf(tag);
+  return index === -1 ? vocab.length : index;
+};
+const tags = [...counts]
+  .sort((a, b) => rank(a[0]) - rank(b[0]) || b[1] - a[1])
+  .map(([tag, count]) => ({ tag, count }));
 ---
 
 <Base title="Katalog Skill Agen">
@@ -28,6 +42,7 @@ const searchText = (item: CatalogItem) =>
     <span>{items.length} item: {skills.length} skill, {items.length - skills.length} pustaka</span>
     <span>{tested} sudah diuji langsung</span>
     <span>{collections.length} koleksi</span>
+    <span>{tags.length} tag</span>
   </div>
 
   {
@@ -51,7 +66,7 @@ const searchText = (item: CatalogItem) =>
         <div class="field">
           <label for="q">Cari</label>
           <div class="search-wrap">
-            <input id="q" type="search" placeholder="nama, repo, atau pemicu" autocomplete="off" />
+            <input id="q" type="search" placeholder="nama, repo, pemicu, atau tag" autocomplete="off" />
             <kbd class="kbd-hint" aria-hidden="true">/</kbd>
           </div>
         </div>
@@ -80,12 +95,22 @@ const searchText = (item: CatalogItem) =>
         </div>
       </div>
 
+      <div class="filters" id="tag-filter" aria-label="Saring menurut tag">
+        <a class="tag" href="/katalog" data-tag="all" aria-current="true">semua tag</a>
+        {tags.map(({ tag, count }) => (
+          <a class="tag" href={`/katalog?tag=${tag}`} data-tag={tag}>
+            {tag} <span class="muted">{count}</span>
+          </a>
+        ))}
+      </div>
+
       <p class="count" id="count" aria-live="polite">{items.length} dari {items.length} item</p>
 
-      <ul class="rows" id="rows">
+      <ul class="rows" id="rows" data-page={PAGE}>
         {
           items.map((item, index) => {
             const hasExample = Boolean(item.before && item.after);
+            const itemTags = item.tags ?? [];
             return (
               <li
                 class="row"
@@ -93,6 +118,7 @@ const searchText = (item: CatalogItem) =>
                 data-kind={item.kind}
                 data-status={item.status}
                 data-collection={item.collection}
+                data-tags={itemTags.join(' ')}
                 data-text={searchText(item)}
                 data-picked="false"
               >
@@ -139,6 +165,11 @@ const searchText = (item: CatalogItem) =>
                       <a href={itemPath(item.id)}>Detail</a>
                       <a href={repoUrl(item.repo)}>GitHub ↗</a>
                       <a class="chip-link" href={collectionPath(item.collection)}>{collectionTitle(item.collection)}</a>
+                      {itemTags.slice(0, 4).map((tag) => (
+                        <a class="tag" href={`/katalog?tag=${tag}`} data-tag={tag}>
+                          {tag}
+                        </a>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -147,6 +178,10 @@ const searchText = (item: CatalogItem) =>
           })
         }
       </ul>
+
+      <div class="actions" id="rows-actions">
+        <button class="btn" type="button" id="load-more" hidden>Muat lebih banyak</button>
+      </div>
 
       <p class="empty" id="empty" hidden>
         Tidak ada item yang cocok dengan filter ini. Longgarkan kata kunci atau pilih jenis lain.
@@ -221,39 +256,105 @@ Pakai skill agen berikut, satu sebagai pemandu utama:
     import type { Kind, PromptItem } from '../lib/catalog';
 
     const rows = Array.from(document.querySelectorAll<HTMLElement>('#rows .row'));
+    const rowsList = document.querySelector<HTMLElement>('#rows');
+    const pageSize = Number(rowsList?.dataset.page ?? 24) || 24;
+    let limit = pageSize;
+
     const query = document.querySelector<HTMLInputElement>('#q');
     const kind = document.querySelector<HTMLSelectElement>('#f-kind');
-    const params = new URLSearchParams(location.search);
-    const requestedType = params.get('type');
-    if (kind && (requestedType === 'skill' || requestedType === 'library')) kind.value = requestedType;
     const status = document.querySelector<HTMLSelectElement>('#f-status');
     const collection = document.querySelector<HTMLSelectElement>('#f-collection');
     const count = document.querySelector<HTMLElement>('#count');
     const empty = document.querySelector<HTMLElement>('#empty');
+    const loadMore = document.querySelector<HTMLButtonElement>('#load-more');
+    const tagLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-tag]'));
+    const tagChips = Array.from(document.querySelectorAll<HTMLAnchorElement>('#tag-filter a[data-tag]'));
 
-    function applyFilters() {
+    const params = new URLSearchParams(location.search);
+    const requestedType = params.get('type');
+    if (kind && (requestedType === 'skill' || requestedType === 'library')) kind.value = requestedType;
+    let activeTag = params.get('tag') ?? 'all';
+
+    function matches(row: HTMLElement, needle: string) {
+      const tags = (row.dataset.tags ?? '').split(' ');
+      return (
+        (!needle || (row.dataset.text ?? '').includes(needle)) &&
+        (kind?.value === 'all' || row.dataset.kind === kind?.value) &&
+        (status?.value === 'all' || row.dataset.status === status?.value) &&
+        (collection?.value === 'all' || row.dataset.collection === collection?.value) &&
+        (activeTag === 'all' || tags.includes(activeTag))
+      );
+    }
+
+    function syncUrl() {
+      const next = new URL(location.href);
+      if (activeTag === 'all') next.searchParams.delete('tag');
+      else next.searchParams.set('tag', activeTag);
+      const type = document.querySelector<HTMLSelectElement>('#f-kind')?.value ?? 'all';
+      if (type === 'skill' || type === 'library') next.searchParams.set('type', type);
+      else next.searchParams.delete('type');
+      history.replaceState(null, '', `${next.pathname}${next.search}${next.hash}`);
+    }
+
+    function paintTags() {
+      for (const link of tagChips) {
+        const on = (link.dataset.tag ?? 'all') === activeTag;
+        if (on) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    function applyFilters(reset = true) {
       const needle = (query?.value ?? '').trim().toLowerCase();
+      if (reset) limit = pageSize;
       let shown = 0;
 
       for (const row of rows) {
-        const matches =
-          (!needle || (row.dataset.text ?? '').includes(needle)) &&
-          (kind?.value === 'all' || row.dataset.kind === kind?.value) &&
-          (status?.value === 'all' || row.dataset.status === status?.value) &&
-          (collection?.value === 'all' || row.dataset.collection === collection?.value);
-
-        row.hidden = !matches;
-        if (matches) shown += 1;
+        if (!matches(row, needle)) {
+          row.hidden = true;
+          continue;
+        }
+        row.hidden = shown >= limit;
+        shown += 1;
       }
 
-      if (count) count.textContent = `${shown} dari ${rows.length} item`;
+      const visible = Math.min(shown, limit);
+      if (count) count.textContent = `${visible} dari ${rows.length} item`;
       if (empty) empty.hidden = shown > 0;
+      if (loadMore) {
+        const left = shown - limit;
+        loadMore.hidden = left <= 0;
+        loadMore.textContent = `Muat lebih banyak (${Math.min(left, pageSize)} dari ${left} sisa)`;
+      }
+      paintTags();
     }
 
     for (const control of [query, kind, status, collection]) {
-      control?.addEventListener('input', applyFilters);
-      control?.addEventListener('change', applyFilters);
+      control?.addEventListener('input', () => {
+        applyFilters();
+        syncUrl();
+      });
+      control?.addEventListener('change', () => {
+        applyFilters();
+        syncUrl();
+      });
     }
+
+    for (const link of tagLinks) {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        activeTag = link.dataset.tag ?? 'all';
+        applyFilters();
+        syncUrl();
+        document.querySelector('#daftar')?.scrollIntoView({ block: 'start' });
+      });
+    }
+
+    loadMore?.addEventListener('click', () => {
+      limit += pageSize;
+      applyFilters(false);
+    });
+
     applyFilters();
 
     document.addEventListener('keydown', (event) => {

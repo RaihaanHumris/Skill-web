@@ -27,3 +27,19 @@ export const catalogItemSchema = z.object({
 export const catalogSchema = z.array(catalogItemSchema);
 
 export type ParsedItem = z.infer<typeof catalogItemSchema>;
+
+export const recipeSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/, 'id resep harus slug'),
+  name: z.string().min(1),
+  platform: platformSchema,
+  description: z.string().min(1),
+  why_this_stack: z.string().min(1),
+  item_ids: z.array(z.string().min(1)).min(1).max(5),
+  default_goal: z.string().min(1),
+  default_audience: z.string().min(1),
+  default_stack: z.string().min(1),
+});
+
+export const recipesSchema = z.array(recipeSchema).min(5);
+
+export type RecipeBlueprint = z.infer<typeof recipeSchema>;

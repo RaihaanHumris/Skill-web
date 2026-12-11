@@ -3,7 +3,7 @@
 
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const MOBILE = /react-native|reactnative|expo|flutter|dart|android|ios|swiftui|kotlin|mobile|ionic|capacitor|cordova/;
+const MOBILE = /react[ -]?native|expo|flutter|dart|android|ios|swiftui|kotlin|mobile|ionic|capacitor|cordova/i;
 
 const SIGNALS = [
   ['ui', /(^|[-_ ])ui([-_ ]|$)|component|design-system|design system|widget|kit|library of components/],

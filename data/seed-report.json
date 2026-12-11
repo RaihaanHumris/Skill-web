@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-11T02:12:41.780Z",
+  "total": 166,
+  "kind": {
+    "library": 100,
+    "skill": 66
+  },
+  "status": {
+    "auto": 162,
+    "tested": 4
+  },
+  "collections": {
+    "web-frontend": 72,
+    "devtools-ai": 39,
+    "copy-produk": 21,
+    "komponen-aksesibel": 20,
+    "mobile-app": 9,
+    "perlu-dicek": 3,
+    "ui-anti-ai-slop": 2
+  },
+  "tags": {
+    "docs": 104,
+    "ui": 67,
+    "styling": 67,
+    "web": 66,
+    "testing": 60,
+    "copy": 57,
+    "build": 57,
+    "forms": 47,
+    "animation": 42,
+    "charts": 39,
+    "agent-skill": 38,
+    "state": 37,
+    "a11y": 27,
+    "layout": 20,
+    "icons": 16,
+    "mobile": 3
+  },
+  "added": {
+    "library": 0,
+    "skill": 58
+  },
+  "skipped": [],
+  "api_calls": 64,
+  "rate_limited_stop": true
+}

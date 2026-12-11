@@ -10,6 +10,7 @@ import {
   parseItemsParam,
   repoUrl,
 } from '../src/lib/catalog.ts';
+import { catalogSchema } from '../src/lib/schemas.ts';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 const readJson = async (path) => JSON.parse(await read(path));
@@ -40,6 +41,13 @@ for (const path of sources) {
   assert.ok(!text.includes('github.com{'), `${path}: ada link GitHub tanpa garis miring`);
 }
 
+const parsed = catalogSchema.safeParse(curated);
+assert.ok(parsed.success, `curated.json gagal validasi zod: ${parsed.success ? '' : parsed.error.issues[0]?.message}`);
+for (const item of curated) {
+  for (const tag of item.tags ?? []) assert.match(tag, /^[a-z0-9-]+$/, `${item.id}: tag ${tag} tidak baku`);
+  for (const platform of item.platforms ?? []) assert.ok(['web', 'mobile'].includes(platform), `${item.id}: platform ${platform}`);
+}
+
 assert.equal(repoUrl('owner/name'), 'https://github.com/owner/name');
 assert.deepEqual(parseItemsParam('a, b,a, '), ['a', 'b']);
 assert.deepEqual(parseItemsParam(null), []);
@@ -52,7 +60,7 @@ assert.ok(prompt.includes('slop-gate'), 'prompt harus menyebut grup bentrok');
 assert.ok(buildPrompt([]) === '');
 
 const share = buildCollectionShare('ui-anti-ai-slop', pair, 'https://contoh.test/koleksi/ui-anti-ai-slop/', 'https://contoh.test');
-assert.ok(share.includes('https://contoh.test/?items='), 'share koleksi harus membawa link racikan');
+assert.ok(share.includes('https://contoh.test/katalog?items='), 'share koleksi harus membawa link racikan');
 assert.ok(share.split('skill').length > 1);
 assert.equal(MAX_RACIKAN, 3);
 assert.ok(buildItemShare(curated[0], 'https://contoh.test/item/x/').includes(repoUrl(curated[0].repo)));

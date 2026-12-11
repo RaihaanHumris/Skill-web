@@ -1,0 +1,4098 @@
+{
+  "repos": {
+    "tailwindlabs/tailwindcss": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "tailwindcss",
+        "description": "A utility-first CSS framework for rapid UI development.",
+        "topics": [
+          "css",
+          "css-framework",
+          "functional-css",
+          "postcss",
+          "responsive",
+          "tailwindcss",
+          "utility-classes"
+        ],
+        "language": "TypeScript",
+        "stars": 99241,
+        "updated_at": "2026-12-11T00:06:55Z",
+        "archived": false,
+        "full_name": "tailwindlabs/tailwindcss"
+      }
+    },
+    "tailwindlabs/headlessui": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "headlessui",
+        "description": "Completely unstyled, fully accessible UI components, designed to integrate beautifully with Tailwind CSS.",
+        "topics": [
+          "a11y",
+          "accessibility",
+          "components",
+          "headless-ui",
+          "headlessui",
+          "react",
+          "tailwindcss",
+          "vue"
+        ],
+        "language": "TypeScript",
+        "stars": 28860,
+        "updated_at": "2026-12-10T10:11:35Z",
+        "archived": false,
+        "full_name": "tailwindlabs/headlessui"
+      }
+    },
+    "radix-ui/primitives": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "primitives",
+        "description": "Radix Primitives is an open-source UI component library for building high-quality, accessible design systems and web apps. Maintained by @workos.",
+        "topics": [
+          "accessibility",
+          "colors",
+          "component-library",
+          "design-systems",
+          "radix-ui",
+          "react",
+          "ui",
+          "ui-components",
+          "ui-kit"
+        ],
+        "language": "TypeScript",
+        "stars": 19839,
+        "updated_at": "2026-12-11T00:06:55Z",
+        "archived": false,
+        "full_name": "radix-ui/primitives"
+      }
+    },
+    "shadcn-ui/ui": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "ui",
+        "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+        "topics": [
+          "ai",
+          "base-ui",
+          "components",
+          "gen-ui",
+          "generative-ai",
+          "generative-ui",
+          "laravel",
+          "nextjs",
+          "radix-ui",
+          "react",
+          "react-aria",
+          "react-aria-components",
+          "shadcn",
+          "tailwindcss",
+          "tanstack",
+          "ui",
+          "vite"
+        ],
+        "language": "TypeScript",
+        "stars": 130443,
+        "updated_at": "2026-12-11T00:53:14Z",
+        "archived": false,
+        "full_name": "shadcn-ui/ui"
+      }
+    },
+    "chakra-ui/chakra-ui": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "chakra-ui",
+        "description": "Chakra UI is a component system for building SaaS products with speed ⚡️",
+        "topics": [
+          "a11y",
+          "accessible",
+          "ark-ui",
+          "chakra-ui",
+          "component",
+          "css-in-js",
+          "dark-mode",
+          "design-system",
+          "react",
+          "react-components",
+          "reactjs",
+          "styled",
+          "ui-components",
+          "ui-library",
+          "uikit",
+          "wai-aria"
+        ],
+        "language": "TypeScript",
+        "stars": 40793,
+        "updated_at": "2026-12-10T21:47:58Z",
+        "archived": false,
+        "full_name": "chakra-ui/chakra-ui"
+      }
+    },
+    "mui/material-ui": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "material-ui",
+        "description": "Material UI: Comprehensive React component library that implements Google's Material Design. Free forever.",
+        "topics": [
+          "design-system",
+          "material-design",
+          "material-ui",
+          "react",
+          "react-components"
+        ],
+        "language": "JavaScript",
+        "stars": 99474,
+        "updated_at": "2026-12-10T16:41:11Z",
+        "archived": false,
+        "full_name": "mui/material-ui"
+      }
+    },
+    "ant-design/ant-design": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "ant-design",
+        "description": "An enterprise-class UI design language and React UI library",
+        "topics": [
+          "ant-design",
+          "antd",
+          "design-systems",
+          "react",
+          "typescript",
+          "ui-kit",
+          "ui-library"
+        ],
+        "language": "TypeScript",
+        "stars": 100542,
+        "updated_at": "2026-12-10T21:11:21Z",
+        "archived": false,
+        "full_name": "ant-design/ant-design"
+      }
+    },
+    "mantinedev/mantine": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "mantine",
+        "description": "A fully featured React components library",
+        "topics": [
+          "dark-mode",
+          "dark-theme",
+          "hooks",
+          "react",
+          "typescript",
+          "uikit"
+        ],
+        "language": "TypeScript",
+        "stars": 32098,
+        "updated_at": "2026-12-10T21:10:44Z",
+        "archived": false,
+        "full_name": "mantinedev/mantine"
+      }
+    },
+    "grommet/grommet": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "grommet",
+        "description": "a react-based framework that provides accessibility, modularity, responsiveness, and theming in a tidy package",
+        "topics": [
+          "a11y",
+          "babel",
+          "design-system",
+          "grommet",
+          "javascript",
+          "react",
+          "ux-framework"
+        ],
+        "language": "JavaScript",
+        "stars": 8351,
+        "updated_at": "2026-12-10T17:46:08Z",
+        "archived": false,
+        "full_name": "grommet/grommet"
+      }
+    },
+    "primer/react": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "react",
+        "description": "An implementation of GitHub's Primer Design System using React",
+        "topics": [
+          "component-library",
+          "design-system",
+          "primer",
+          "react"
+        ],
+        "language": "TypeScript",
+        "stars": 3952,
+        "updated_at": "2026-12-10T09:07:12Z",
+        "archived": false,
+        "full_name": "primer/react"
+      }
+    },
+    "carbon-design-system/carbon": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "carbon",
+        "description": "A design system built by IBM",
+        "topics": [
+          "design-system",
+          "hacktoberfest",
+          "javascript",
+          "react",
+          "scss"
+        ],
+        "language": "TypeScript",
+        "stars": 9684,
+        "updated_at": "2026-12-10T09:55:57Z",
+        "archived": false,
+        "full_name": "carbon-design-system/carbon"
+      }
+    },
+    "adobe/react-spectrum": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "react-spectrum",
+        "description": "A collection of libraries and tools that help you build adaptive, accessible, and robust user experiences.",
+        "topics": [
+          "accessibility",
+          "design-systems",
+          "react",
+          "react-components",
+          "ui-components",
+          "wai-aria"
+        ],
+        "language": "TypeScript",
+        "stars": 16125,
+        "updated_at": "2026-12-10T19:31:52Z",
+        "archived": false,
+        "full_name": "adobe/react-spectrum"
+      }
+    },
+    "nextui-org/nextui": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "heroui",
+        "description": "🚀 Beautiful, fast and modern React UI library. (Previously NextUI)",
+        "topics": [
+          "component-library",
+          "components",
+          "library",
+          "reactjs"
+        ],
+        "language": "TypeScript",
+        "stars": 31401,
+        "updated_at": "2026-12-10T18:52:27Z",
+        "archived": false,
+        "full_name": "heroui-inc/heroui"
+      }
+    },
+    "saadeghi/daisyui": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "daisyui",
+        "description": "🌼 🌼 🌼 🌼 🌼  The most popular, free and open-source Tailwind CSS component library",
+        "topics": [
+          "component",
+          "component-library",
+          "components",
+          "css",
+          "css-components",
+          "css-framework",
+          "daisyui",
+          "design-system",
+          "design-systems",
+          "front-end",
+          "postcss",
+          "svelte",
+          "tailwind",
+          "tailwind-css",
+          "tailwindcss",
+          "ui-design",
+          "ui-framework",
+          "ui-kit",
+          "ui-library",
+          "ui-pattern"
+        ],
+        "language": "JavaScript",
+        "stars": 43163,
+        "updated_at": "2026-12-11T00:15:34Z",
+        "archived": false,
+        "full_name": "saadeghi/daisyui"
+      }
+    },
+    "themesberg/flowbite": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "flowbite",
+        "description": "Open-source UI component library and front-end development framework based on Tailwind CSS",
+        "topics": [
+          "components",
+          "css",
+          "design-system",
+          "eslint",
+          "figma",
+          "flowbite",
+          "html",
+          "hugo",
+          "javascript",
+          "prettier",
+          "tailwind",
+          "tailwindcss",
+          "typescript",
+          "ui-components",
+          "ui-framework",
+          "ui-library",
+          "webpack"
+        ],
+        "language": "HTML",
+        "stars": 9413,
+        "updated_at": "2026-12-10T18:39:54Z",
+        "archived": false,
+        "full_name": "themesberg/flowbite"
+      }
+    },
+    "tremorlabs/tremor": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "tremor",
+        "description": "Copy & Paste React components to build modern web applications. ",
+        "topics": [
+          "components",
+          "dashboard",
+          "radix-ui",
+          "react",
+          "tailwindcss",
+          "typescript",
+          "ui"
+        ],
+        "language": "TypeScript",
+        "stars": 3779,
+        "updated_at": "2026-12-10T10:23:59Z",
+        "archived": false,
+        "full_name": "tremorlabs/tremor"
+      }
+    },
+    "argyleink/open-props": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "open-props",
+        "description": "CSS custom properties to help accelerate adaptive and consistent design.",
+        "topics": [
+          "css",
+          "css-colors",
+          "css-custom-media-queries",
+          "css-custom-properties",
+          "css-easing-functions",
+          "css-gradients",
+          "css-normalise",
+          "css-utilites"
+        ],
+        "language": "HTML",
+        "stars": 5602,
+        "updated_at": "2026-12-10T18:15:50Z",
+        "archived": false,
+        "full_name": "argyleink/open-props"
+      }
+    },
+    "twbs/bootstrap": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "bootstrap",
+        "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+        "topics": [
+          "bootstrap",
+          "css",
+          "css-framework",
+          "html",
+          "javascript",
+          "sass",
+          "scss"
+        ],
+        "language": "JavaScript",
+        "stars": 175185,
+        "updated_at": "2026-12-11T01:10:22Z",
+        "archived": false,
+        "full_name": "twbs/bootstrap"
+      }
+    },
+    "jgthms/bulma": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "bulma",
+        "description": "Modern CSS framework based on Flexbox",
+        "topics": [
+          "css",
+          "css-framework",
+          "design",
+          "flexbox",
+          "html"
+        ],
+        "language": "CSS",
+        "stars": 50019,
+        "updated_at": "2026-12-10T16:37:00Z",
+        "archived": false,
+        "full_name": "jgthms/bulma"
+      }
+    },
+    "picocss/pico": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "pico",
+        "description": "Minimal CSS Framework for semantic HTML",
+        "topics": [
+          "css",
+          "css-framework",
+          "dark-mode",
+          "dark-theme",
+          "lightweight",
+          "minimal",
+          "minimalist",
+          "minimalistic",
+          "native-html",
+          "scss",
+          "scss-framework",
+          "semantic"
+        ],
+        "language": "CSS",
+        "stars": 16788,
+        "updated_at": "2026-12-10T18:28:21Z",
+        "archived": true,
+        "full_name": "picocss/pico"
+      }
+    },
+    "animate-css/animate.css": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "animate.css",
+        "description": "🍿 A cross-browser library of CSS animations. As easy to use as an easy thing.",
+        "topics": [
+          "animation",
+          "css",
+          "css-animations",
+          "stylesheets"
+        ],
+        "language": "CSS",
+        "stars": 83128,
+        "updated_at": "2026-12-10T12:06:17Z",
+        "archived": false,
+        "full_name": "animate-css/animate.css"
+      }
+    },
+    "IanLunn/Hover": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "Hover",
+        "description": "A collection of CSS3 powered hover effects to be applied to links, buttons, logos, SVG, featured images and so on. Easily apply to your own elements, modify or just use for inspiration. Available in CSS, Sass, and LESS.",
+        "topics": [
+          "css",
+          "css-effects",
+          "sass"
+        ],
+        "language": "SCSS",
+        "stars": 29412,
+        "updated_at": "2026-12-10T09:09:02Z",
+        "archived": false,
+        "full_name": "IanLunn/Hover"
+      }
+    },
+    "emotion-js/emotion": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "emotion",
+        "description": "👩‍🎤 CSS-in-JS library designed for high performance style composition",
+        "topics": [
+          "babel-plugin",
+          "css",
+          "css-in-js",
+          "emotion",
+          "react",
+          "reactjs"
+        ],
+        "language": "JavaScript",
+        "stars": 18043,
+        "updated_at": "2026-12-10T19:42:36Z",
+        "archived": false,
+        "full_name": "emotion-js/emotion"
+      }
+    },
+    "styled-components/styled-components": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "styled-components",
+        "description": "Fast, expressive styling for React. Server components, client components, streaming SSR, React Native—one API.",
+        "topics": [
+          "css",
+          "css-in-js",
+          "react",
+          "reactnative",
+          "rsc",
+          "styled-components"
+        ],
+        "language": "TypeScript",
+        "stars": 41043,
+        "updated_at": "2026-12-10T11:51:27Z",
+        "archived": false,
+        "full_name": "styled-components/styled-components"
+      }
+    },
+    "postcss/postcss": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "postcss",
+        "description": "Transforming styles with JS plugins",
+        "topics": [
+          "ast",
+          "css",
+          "framework",
+          "parser",
+          "postcss"
+        ],
+        "language": "TypeScript",
+        "stars": 28976,
+        "updated_at": "2026-12-10T16:24:54Z",
+        "archived": false,
+        "full_name": "postcss/postcss"
+      }
+    },
+    "sass/dart-sass": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "dart-sass",
+        "description": "The reference implementation of Sass, written in Dart.",
+        "topics": [
+          "css-preprocessor",
+          "dart",
+          "dart-sass",
+          "sass"
+        ],
+        "language": "Dart",
+        "stars": 4243,
+        "updated_at": "2026-12-09T09:32:42Z",
+        "archived": false,
+        "full_name": "sass/dart-sass"
+      }
+    },
+    "ariakit/ariakit": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "ariakit",
+        "description": "Toolkit with accessible components, styles, and examples for your next web app",
+        "topics": [
+          "a11y",
+          "accessibility",
+          "accessible",
+          "aria",
+          "ariakit",
+          "components",
+          "css",
+          "react",
+          "reactjs",
+          "tailwindcss",
+          "wai-aria"
+        ],
+        "language": "TypeScript",
+        "stars": 8681,
+        "updated_at": "2026-12-10T19:55:58Z",
+        "archived": false,
+        "full_name": "ariakit/ariakit"
+      }
+    },
+    "downshift-js/downshift": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "downshift",
+        "description": "🏎 A set of primitives to build simple, flexible, WAI-ARIA compliant React autocomplete, combobox or select dropdown components.",
+        "topics": [
+          "accessible",
+          "autocomplete",
+          "autosuggest",
+          "combobox",
+          "dropdown",
+          "multiselect",
+          "react",
+          "select",
+          "taggroup",
+          "tags",
+          "wai-aria"
+        ],
+        "language": "JavaScript",
+        "stars": 12304,
+        "updated_at": "2026-12-09T23:41:53Z",
+        "archived": false,
+        "full_name": "downshift-js/downshift"
+      }
+    },
+    "focus-trap/focus-trap": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "focus-trap",
+        "description": "Trap focus within a DOM node.",
+        "topics": [
+          "dependabot"
+        ],
+        "language": "JavaScript",
+        "stars": 1563,
+        "updated_at": "2026-12-06T10:58:58Z",
+        "archived": false,
+        "full_name": "focus-trap/focus-trap"
+      }
+    },
+    "dequelabs/axe-core": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "axe-core",
+        "description": "Accessibility engine for automated Web UI testing",
+        "topics": [
+          "a11y",
+          "accessibility",
+          "axe"
+        ],
+        "language": "HTML",
+        "stars": 8005,
+        "updated_at": "2026-12-11T01:01:31Z",
+        "archived": false,
+        "full_name": "dequelabs/axe-core"
+      }
+    },
+    "jsx-eslint/eslint-plugin-jsx-a11y": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "eslint-plugin-jsx-a11y",
+        "description": "Static AST checker for a11y rules on JSX elements.",
+        "topics": [
+          "a11y",
+          "accessibility",
+          "aria",
+          "eslint",
+          "hacktoberfest",
+          "jsx",
+          "react"
+        ],
+        "language": "JavaScript",
+        "stars": 3632,
+        "updated_at": "2026-12-07T01:28:52Z",
+        "archived": false,
+        "full_name": "jsx-eslint/eslint-plugin-jsx-a11y"
+      }
+    },
+    "pa11y/pa11y": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "pa11y",
+        "description": "Pa11y is your automated accessibility testing pal",
+        "topics": [
+          "a11y",
+          "accessibility",
+          "accessibility-testing",
+          "automated-testing",
+          "axe",
+          "html-codesniffer",
+          "javascript",
+          "pa11y",
+          "testing"
+        ],
+        "language": "JavaScript",
+        "stars": 4611,
+        "updated_at": "2026-12-08T01:38:27Z",
+        "archived": false,
+        "full_name": "pa11y/pa11y"
+      }
+    },
+    "alphagov/accessible-autocomplete": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "accessible-autocomplete",
+        "description": "An autocomplete component, built to be accessible.",
+        "topics": [
+          "accessibility",
+          "autocomplete",
+          "design-system",
+          "govuk-design-system-team",
+          "javascript",
+          "portfolio",
+          "typeahead"
+        ],
+        "language": "JavaScript",
+        "stars": 962,
+        "updated_at": "2026-11-19T20:18:33Z",
+        "archived": false,
+        "full_name": "alphagov/accessible-autocomplete"
+      }
+    },
+    "alphagov/govuk-frontend": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "govuk-frontend",
+        "description": "GOV.UK Frontend contains the code you need to start building a user interface for government platforms and services.",
+        "topics": [
+          "govuk-design-system",
+          "govuk-design-system-team",
+          "govuk-frontend"
+        ],
+        "language": "JavaScript",
+        "stars": 1487,
+        "updated_at": "2026-12-10T09:07:18Z",
+        "archived": false,
+        "full_name": "alphagov/govuk-frontend"
+      }
+    },
+    "uswds/uswds": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "uswds",
+        "description": "The U.S. Web Design System helps the federal government build fast, accessible, mobile-friendly websites.",
+        "topics": [
+          "design",
+          "design-systems",
+          "government",
+          "uswds"
+        ],
+        "language": "JavaScript",
+        "stars": 7260,
+        "updated_at": "2026-12-10T09:07:16Z",
+        "archived": false,
+        "full_name": "uswds/uswds"
+      }
+    },
+    "lucide-icons/lucide": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "lucide",
+        "description": "Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects. ",
+        "topics": [
+          "feather-icons",
+          "figma",
+          "icons",
+          "react",
+          "svg",
+          "svg-icons",
+          "svgs",
+          "ui-components",
+          "ui-design",
+          "vue"
+        ],
+        "language": "TypeScript",
+        "stars": 26432,
+        "updated_at": "2026-12-11T01:01:26Z",
+        "archived": false,
+        "full_name": "lucide-icons/lucide"
+      }
+    },
+    "tabler/tabler-icons": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "tabler-icons",
+        "description": "A set of over 6500 free MIT-licensed high-quality SVG icons for you to use in your web projects.",
+        "topics": [
+          "bootstrap-icons",
+          "components",
+          "css",
+          "icon",
+          "icon-pack",
+          "icons",
+          "icons-pack",
+          "iconset",
+          "quality-svg-icons",
+          "react",
+          "svelte",
+          "svg",
+          "svg-icons",
+          "tabler-icons"
+        ],
+        "language": "JavaScript",
+        "stars": 22995,
+        "updated_at": "2026-12-11T00:52:12Z",
+        "archived": false,
+        "full_name": "tabler/tabler-icons"
+      }
+    },
+    "feathericons/feather": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "feather",
+        "description": "Simply beautiful open-source icons",
+        "topics": [
+          "icons",
+          "javascript",
+          "svg"
+        ],
+        "language": "JavaScript",
+        "stars": 26047,
+        "updated_at": "2026-12-10T09:40:31Z",
+        "archived": false,
+        "full_name": "feathericons/feather"
+      }
+    },
+    "FortAwesome/Font-Awesome": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "Font-Awesome",
+        "description": "The iconic SVG, font, and CSS toolkit",
+        "topics": [
+          "css",
+          "font",
+          "fontawesome",
+          "icons",
+          "svg-icons",
+          "svg-sprites",
+          "webfont"
+        ],
+        "language": "JavaScript",
+        "stars": 77075,
+        "updated_at": "2026-12-11T00:54:20Z",
+        "archived": false,
+        "full_name": "FortAwesome/Font-Awesome"
+      }
+    },
+    "remixicon/remixicon": {
+      "ok": false,
+      "status": 404,
+      "via": "repos-api"
+    },
+    "simple-icons/simple-icons": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "simple-icons",
+        "description": "SVG icons for popular brands",
+        "topics": [
+          "brand",
+          "brand-assets",
+          "brand-colors",
+          "branding",
+          "branding-assets",
+          "brands",
+          "company-brands",
+          "design",
+          "design-assets",
+          "icon-pack",
+          "icon-packs",
+          "icons",
+          "iconset",
+          "logo",
+          "logos",
+          "svg",
+          "svg-files",
+          "svg-icons",
+          "svg-images"
+        ],
+        "language": "JavaScript",
+        "stars": 26358,
+        "updated_at": "2026-12-11T01:12:45Z",
+        "archived": false,
+        "full_name": "simple-icons/simple-icons"
+      }
+    },
+    "tailwindlabs/heroicons": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "heroicons",
+        "description": "A set of free MIT-licensed high-quality SVG icons for UI development.",
+        "topics": [],
+        "language": "JavaScript",
+        "stars": 23937,
+        "updated_at": "2026-12-10T12:19:46Z",
+        "archived": false,
+        "full_name": "tailwindlabs/heroicons"
+      }
+    },
+    "ionic-team/ionicons": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "ionicons",
+        "description": "Premium hand-crafted icons built by Ionic, for Ionic apps and web apps everywhere 🌎",
+        "topics": [
+          "icon-pack",
+          "icons",
+          "iconset",
+          "ionic",
+          "ionicons",
+          "stenciljs",
+          "webcomponents"
+        ],
+        "language": "TypeScript",
+        "stars": 18288,
+        "updated_at": "2026-12-10T15:34:54Z",
+        "archived": false,
+        "full_name": "ionic-team/ionicons"
+      }
+    },
+    "phosphor-icons/web": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "web",
+        "description": "A flexible icon family for the web",
+        "topics": [
+          "icon-font",
+          "icon-pack",
+          "icons",
+          "svg",
+          "svg-icons"
+        ],
+        "language": "CSS",
+        "stars": 535,
+        "updated_at": "2026-12-09T10:32:53Z",
+        "archived": false,
+        "full_name": "phosphor-icons/web"
+      }
+    },
+    "chartjs/Chart.js": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "Chart.js",
+        "description": "Simple HTML5 Charts using the <canvas> tag",
+        "topics": [
+          "canvas",
+          "chart",
+          "graph",
+          "html5",
+          "html5-charts",
+          "javascript"
+        ],
+        "language": "JavaScript",
+        "stars": 67867,
+        "updated_at": "2026-12-10T17:37:48Z",
+        "archived": false,
+        "full_name": "chartjs/Chart.js"
+      }
+    },
+    "recharts/recharts": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "recharts",
+        "description": "Redefined chart library built with React and D3",
+        "topics": [
+          "chart",
+          "charting-library",
+          "components",
+          "d3",
+          "data-visualisation",
+          "javascript",
+          "react",
+          "recharts",
+          "typescript",
+          "ui"
+        ],
+        "language": "TypeScript",
+        "stars": 27911,
+        "updated_at": "2026-12-11T00:06:56Z",
+        "archived": false,
+        "full_name": "recharts/recharts"
+      }
+    },
+    "d3/d3": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "d3",
+        "description": "Bring data to life with SVG, Canvas and HTML. :bar_chart::chart_with_upwards_trend::tada:",
+        "topics": [
+          "chart",
+          "charts",
+          "d3",
+          "data-visualization",
+          "svg",
+          "visualization"
+        ],
+        "language": "Shell",
+        "stars": 114117,
+        "updated_at": "2026-12-11T01:23:32Z",
+        "archived": false,
+        "full_name": "d3/d3"
+      }
+    },
+    "apache/echarts": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "echarts",
+        "description": "Apache ECharts is a powerful, interactive charting and data visualization library for browser",
+        "topics": [
+          "apache",
+          "canvas",
+          "charting-library",
+          "charts",
+          "data-visualization",
+          "data-viz",
+          "echarts",
+          "svg",
+          "visualization"
+        ],
+        "language": "TypeScript",
+        "stars": 67926,
+        "updated_at": "2026-12-11T00:33:40Z",
+        "archived": false,
+        "full_name": "apache/echarts"
+      }
+    },
+    "plotly/plotly.js": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "plotly.js",
+        "description": "Open-source JavaScript charting library behind Plotly and Dash",
+        "topics": [
+          "charting-library",
+          "charts",
+          "d3",
+          "data-visualization",
+          "plotly",
+          "plotly-dash",
+          "regl",
+          "visualization",
+          "webgl"
+        ],
+        "language": "JavaScript",
+        "stars": 18407,
+        "updated_at": "2026-12-10T17:52:57Z",
+        "archived": false,
+        "full_name": "plotly/plotly.js"
+      }
+    },
+    "highcharts/highcharts": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "highcharts",
+        "description": "Highcharts JS, the JavaScript charting framework",
+        "topics": [],
+        "language": "TypeScript",
+        "stars": 12508,
+        "updated_at": "2026-12-10T18:10:05Z",
+        "archived": false,
+        "full_name": "highcharts/highcharts"
+      }
+    },
+    "airbnb/visx": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "visx",
+        "description": "🐯 visx | visualization components",
+        "topics": [
+          "chart",
+          "d3",
+          "data-visualization",
+          "react",
+          "svg",
+          "visualization",
+          "visx",
+          "vx"
+        ],
+        "language": "TypeScript",
+        "stars": 21138,
+        "updated_at": "2026-12-10T22:06:05Z",
+        "archived": false,
+        "full_name": "airbnb/visx"
+      }
+    },
+    "plouc/nivo": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "nivo",
+        "description": "nivo provides a rich set of dataviz components, built on top of the awesome d3 and React libraries",
+        "topics": [
+          "canvas",
+          "charts",
+          "components",
+          "d3js",
+          "dataviz",
+          "isomorphic",
+          "react",
+          "svg"
+        ],
+        "language": "TypeScript",
+        "stars": 14149,
+        "updated_at": "2026-12-10T12:11:55Z",
+        "archived": false,
+        "full_name": "plouc/nivo"
+      }
+    },
+    "leeoniya/uPlot": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "uPlot",
+        "description": "📈 A small, fast chart for time series, lines, areas, ohlc & bars",
+        "topics": [
+          "analytics",
+          "chart",
+          "charts",
+          "data-visualization",
+          "graph",
+          "graphs",
+          "lightweight",
+          "line-chart",
+          "ohlc",
+          "performance",
+          "plot",
+          "plotting",
+          "streaming",
+          "time-series",
+          "timeseries",
+          "trend-analysis"
+        ],
+        "language": "JavaScript",
+        "stars": 10713,
+        "updated_at": "2026-12-10T18:47:09Z",
+        "archived": false,
+        "full_name": "leeoniya/uPlot"
+      }
+    },
+    "observablehq/plot": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "plot",
+        "description": "A concise API for exploratory data visualization implementing a layered grammar of graphics",
+        "topics": [
+          "charts",
+          "d3",
+          "data-visualization",
+          "svg",
+          "visualization"
+        ],
+        "language": "HTML",
+        "stars": 5456,
+        "updated_at": "2026-12-10T02:39:07Z",
+        "archived": false,
+        "full_name": "observablehq/plot"
+      }
+    },
+    "apexcharts/apexcharts.js": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "apexcharts.js",
+        "description": "📊 Interactive JavaScript Charts built on SVG",
+        "topics": [
+          "charts",
+          "data-visualization",
+          "graphs",
+          "interactive",
+          "javascript",
+          "svg",
+          "visualization"
+        ],
+        "language": "JavaScript",
+        "stars": 15201,
+        "updated_at": "2026-12-10T09:20:47Z",
+        "archived": false,
+        "full_name": "apexcharts/apexcharts.js"
+      }
+    },
+    "motiondivision/motion": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "motion",
+        "description": "A modern animation library for React and JavaScript",
+        "topics": [
+          "animation",
+          "animation-js",
+          "motion",
+          "react",
+          "reactanimations",
+          "spring"
+        ],
+        "language": "TypeScript",
+        "stars": 36261,
+        "updated_at": "2026-12-11T00:26:48Z",
+        "archived": false,
+        "full_name": "motiondivision/motion"
+      }
+    },
+    "greensock/GSAP": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "GSAP",
+        "description": "GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.",
+        "topics": [
+          "animation",
+          "canvas",
+          "gsap",
+          "javascript",
+          "javascript-library",
+          "react",
+          "scroll",
+          "scrolltrigger",
+          "spring",
+          "svg",
+          "web-animations"
+        ],
+        "language": "JavaScript",
+        "stars": 32117,
+        "updated_at": "2026-12-11T01:50:09Z",
+        "archived": false,
+        "full_name": "greensock/GSAP"
+      }
+    },
+    "juliangarnier/anime": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "anime",
+        "description": "JavaScript animation engine",
+        "topics": [
+          "animation",
+          "anime",
+          "canvas",
+          "css",
+          "javascript",
+          "javascript-library",
+          "svg"
+        ],
+        "language": "JavaScript",
+        "stars": 75646,
+        "updated_at": "2026-12-11T01:49:06Z",
+        "archived": false,
+        "full_name": "juliangarnier/anime"
+      }
+    },
+    "airbnb/lottie-web": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "lottie-web",
+        "description": "Render After Effects animations natively on Web, Android and iOS, and React Native. http://airbnb.io/lottie/",
+        "topics": [],
+        "language": "JavaScript",
+        "stars": 32865,
+        "updated_at": "2026-12-11T01:43:06Z",
+        "archived": false,
+        "full_name": "airbnb/lottie-web"
+      }
+    },
+    "mojs/mojs": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "mojs",
+        "description": "The motion graphics toolbelt for the web",
+        "topics": [
+          "animation",
+          "burst",
+          "design",
+          "es6",
+          "graphics",
+          "javascript",
+          "library",
+          "mo-js",
+          "modern",
+          "mojs",
+          "motion",
+          "motion-graphics",
+          "shape",
+          "svg",
+          "swirl",
+          "timeline",
+          "toolbelt",
+          "web",
+          "webpack"
+        ],
+        "language": "CoffeeScript",
+        "stars": 18982,
+        "updated_at": "2026-12-10T14:49:52Z",
+        "archived": false,
+        "full_name": "mojs/mojs"
+      }
+    },
+    "mrdoob/three.js": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "three.js",
+        "description": "JavaScript 3D Library.",
+        "topics": [
+          "3d",
+          "augmented-reality",
+          "canvas",
+          "html5",
+          "javascript",
+          "svg",
+          "virtual-reality",
+          "webaudio",
+          "webgl",
+          "webgl2",
+          "webgpu",
+          "webxr"
+        ],
+        "language": "JavaScript",
+        "stars": 120843,
+        "updated_at": "2026-12-11T01:17:00Z",
+        "archived": false,
+        "full_name": "mrdoob/three.js"
+      }
+    },
+    "pmndrs/react-three-fiber": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "react-three-fiber",
+        "description": "🇨🇭 A React renderer for Three.js",
+        "topics": [
+          "3d",
+          "animation",
+          "fiber",
+          "react",
+          "renderer",
+          "threejs"
+        ],
+        "language": "TypeScript",
+        "stars": 34265,
+        "updated_at": "2026-12-10T19:02:11Z",
+        "archived": false,
+        "full_name": "pmndrs/react-three-fiber"
+      }
+    },
+    "pmndrs/drei": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "drei",
+        "description": "🥉 useful helpers for react-three-fiber",
+        "topics": [
+          "helpers",
+          "hooks",
+          "react",
+          "react-three-fiber",
+          "threejs"
+        ],
+        "language": "JavaScript",
+        "stars": 10252,
+        "updated_at": "2026-12-10T17:23:12Z",
+        "archived": false,
+        "full_name": "pmndrs/drei"
+      }
+    },
+    "pmndrs/zustand": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "zustand",
+        "description": "🐻 Bear necessities for state management in React",
+        "topics": [
+          "hacktoberfest",
+          "hooks",
+          "react",
+          "react-context",
+          "reactjs",
+          "redux",
+          "state-management"
+        ],
+        "language": "TypeScript",
+        "stars": 59265,
+        "updated_at": "2026-12-11T01:46:35Z",
+        "archived": false,
+        "full_name": "pmndrs/zustand"
+      }
+    },
+    "reduxjs/redux-toolkit": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "redux-toolkit",
+        "description": "The official, opinionated, batteries-included toolset for efficient Redux development",
+        "topics": [],
+        "language": "TypeScript",
+        "stars": 11249,
+        "updated_at": "2026-12-10T14:27:31Z",
+        "archived": false,
+        "full_name": "reduxjs/redux-toolkit"
+      }
+    },
+    "mobxjs/mobx": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "mobx",
+        "description": "Simple, scalable state management.",
+        "topics": [
+          "javascript",
+          "mobx",
+          "react",
+          "reactive-programming",
+          "typescript"
+        ],
+        "language": "TypeScript",
+        "stars": 28205,
+        "updated_at": "2026-12-10T14:31:07Z",
+        "archived": false,
+        "full_name": "mobxjs/mobx"
+      }
+    },
+    "pmndrs/jotai": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "jotai",
+        "description": "👻 Primitive and flexible state management for React",
+        "topics": [
+          "atomic",
+          "hacktoberfest",
+          "management",
+          "react",
+          "state"
+        ],
+        "language": "TypeScript",
+        "stars": 21475,
+        "updated_at": "2026-12-10T13:45:03Z",
+        "archived": false,
+        "full_name": "pmndrs/jotai"
+      }
+    },
+    "statelyai/xstate": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "xstate",
+        "description": "State machines, statecharts, and actors for complex logic",
+        "topics": [
+          "actor-model",
+          "background-jobs",
+          "finite-state-machine",
+          "fsm",
+          "interpreter",
+          "javascript",
+          "orchestration",
+          "reactive",
+          "scxml",
+          "state",
+          "state-machine",
+          "state-machines",
+          "state-management",
+          "statechart",
+          "statecharts",
+          "typescript",
+          "visualizer",
+          "workflow",
+          "xstate"
+        ],
+        "language": "TypeScript",
+        "stars": 30632,
+        "updated_at": "2026-12-10T21:50:29Z",
+        "archived": false,
+        "full_name": "statelyai/xstate"
+      }
+    },
+    "TanStack/query": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "query",
+        "description": "🤖 Powerful asynchronous state management, server-state utilities and data fetching for the web. TS/JS, React Query, Solid Query, Svelte Query and Vue Query.",
+        "topics": [
+          "async",
+          "cache",
+          "data",
+          "fetch",
+          "graphql",
+          "hooks",
+          "query",
+          "react",
+          "rest",
+          "solid",
+          "stale",
+          "stale-while-revalidate",
+          "svelte",
+          "typescript",
+          "update",
+          "vue"
+        ],
+        "language": "TypeScript",
+        "stars": 50903,
+        "updated_at": "2026-12-11T01:46:33Z",
+        "archived": false,
+        "full_name": "TanStack/query"
+      }
+    },
+    "TanStack/table": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "table",
+        "description": "🤖 Headless UI for building powerful tables & datagrids for TS/JS -  React-Table, Vue-Table, Solid-Table, Svelte-Table",
+        "topics": [
+          "datagrid",
+          "datagrids",
+          "datatable",
+          "filtering",
+          "grid",
+          "grouping",
+          "hooks",
+          "javascript",
+          "pagination",
+          "react",
+          "reactjs",
+          "solid",
+          "solidjs",
+          "sorting",
+          "svelte",
+          "sveltejs",
+          "table",
+          "typescript",
+          "vue"
+        ],
+        "language": "TypeScript",
+        "stars": 28782,
+        "updated_at": "2026-12-10T19:02:09Z",
+        "archived": false,
+        "full_name": "TanStack/table"
+      }
+    },
+    "immerjs/immer": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "immer",
+        "description": "Create the next immutable state by mutating the current one",
+        "topics": [
+          "immutable",
+          "immutables",
+          "reducer",
+          "redux",
+          "state-tree"
+        ],
+        "language": "JavaScript",
+        "stars": 28999,
+        "updated_at": "2026-12-10T15:30:25Z",
+        "archived": false,
+        "full_name": "immerjs/immer"
+      }
+    },
+    "nanostores/nanostores": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "nanostores",
+        "description": "A tiny (340 bytes) state manager for React/RN/Preact/Vue/Svelte with many atomic tree-shakable stores",
+        "topics": [],
+        "language": "TypeScript",
+        "stars": 7808,
+        "updated_at": "2026-12-10T19:11:16Z",
+        "archived": false,
+        "full_name": "nanostores/nanostores"
+      }
+    },
+    "preactjs/signals": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "signals",
+        "description": "Manage state with style in every framework",
+        "topics": [
+          "preact",
+          "react",
+          "reactivity",
+          "signals",
+          "state-management"
+        ],
+        "language": "TypeScript",
+        "stars": 4508,
+        "updated_at": "2026-12-08T20:19:26Z",
+        "archived": false,
+        "full_name": "preactjs/signals"
+      }
+    },
+    "effector/effector": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "effector",
+        "description": "Business logic with ease ☄️",
+        "topics": [
+          "business-logic",
+          "effector",
+          "event-driven",
+          "reactive",
+          "state",
+          "state-management",
+          "state-manager"
+        ],
+        "language": "TypeScript",
+        "stars": 4853,
+        "updated_at": "2026-12-06T12:24:52Z",
+        "archived": false,
+        "full_name": "effector/effector"
+      }
+    },
+    "react-hook-form/react-hook-form": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "react-hook-form",
+        "description": "📋 React Hooks for form state management and validation (Web + React Native)",
+        "topics": [
+          "dx",
+          "form-builder",
+          "forms",
+          "react-hooks",
+          "react-native",
+          "reactjs",
+          "typescript",
+          "ux",
+          "validation"
+        ],
+        "language": "TypeScript",
+        "stars": 44938,
+        "updated_at": "2026-12-10T18:12:10Z",
+        "archived": false,
+        "full_name": "react-hook-form/react-hook-form"
+      }
+    },
+    "jaredpalmer/formik": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "formik",
+        "description": "Build forms in React, without the tears 😭 ",
+        "topics": [
+          "form",
+          "formik",
+          "forms",
+          "higher-order-component",
+          "hooks",
+          "react",
+          "react-hooks",
+          "react-native",
+          "render-props"
+        ],
+        "language": "TypeScript",
+        "stars": 34297,
+        "updated_at": "2026-12-10T12:11:59Z",
+        "archived": false,
+        "full_name": "jaredpalmer/formik"
+      }
+    },
+    "colinhacks/zod": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "zod",
+        "description": "TypeScript-first schema validation with static type inference",
+        "topics": [
+          "runtime-validation",
+          "schema-validation",
+          "static-types",
+          "type-inference",
+          "typescript"
+        ],
+        "language": "TypeScript",
+        "stars": 44680,
+        "updated_at": "2026-12-11T01:46:38Z",
+        "archived": false,
+        "full_name": "colinhacks/zod"
+      }
+    },
+    "jquense/yup": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "yup",
+        "description": "Dead simple Object schema validation",
+        "topics": [],
+        "language": "TypeScript",
+        "stars": 23647,
+        "updated_at": "2026-12-10T15:43:22Z",
+        "archived": false,
+        "full_name": "jquense/yup"
+      }
+    },
+    "fabian-hiller/valibot": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "valibot",
+        "description": "The modular and type safe schema library for validating structural data 🤖",
+        "topics": [
+          "bundle-size",
+          "form-validation",
+          "modular",
+          "parsing",
+          "runtime",
+          "runtime-validation",
+          "schema",
+          "schema-validation",
+          "standard-schema",
+          "type-inference",
+          "type-safe",
+          "typescript",
+          "validation",
+          "validator"
+        ],
+        "language": "TypeScript",
+        "stars": 9224,
+        "updated_at": "2026-12-11T01:46:37Z",
+        "archived": false,
+        "full_name": "open-circle/valibot"
+      }
+    },
+    "facebook/react": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "react",
+        "description": "The library for web and native user interfaces.",
+        "topics": [
+          "declarative",
+          "frontend",
+          "javascript",
+          "library",
+          "react",
+          "ui"
+        ],
+        "language": "JavaScript",
+        "stars": 252512,
+        "updated_at": "2026-12-11T01:18:30Z",
+        "archived": false,
+        "full_name": "react/react"
+      }
+    },
+    "vuejs/core": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "core",
+        "description": "🖖 Vue.js is a progressive, incrementally-adoptable JavaScript framework for building UI on the web.",
+        "topics": [],
+        "language": "TypeScript",
+        "stars": 55223,
+        "updated_at": "2026-12-11T00:59:48Z",
+        "archived": false,
+        "full_name": "vuejs/core"
+      }
+    },
+    "sveltejs/svelte": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "svelte",
+        "description": "web development for the rest of us",
+        "topics": [
+          "compiler",
+          "template",
+          "ui"
+        ],
+        "language": "JavaScript",
+        "stars": 90285,
+        "updated_at": "2026-12-10T23:44:07Z",
+        "archived": false,
+        "full_name": "sveltejs/svelte"
+      }
+    },
+    "solidjs/solid": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "solid",
+        "description": "A declarative, efficient, and flexible JavaScript library for building user interfaces.",
+        "topics": [
+          "declarative",
+          "fine-grained",
+          "javascript",
+          "jsx",
+          "performance",
+          "proxies",
+          "reactive",
+          "solid"
+        ],
+        "language": "TypeScript",
+        "stars": 37133,
+        "updated_at": "2026-12-10T19:08:16Z",
+        "archived": false,
+        "full_name": "solidjs/solid"
+      }
+    },
+    "withastro/astro": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "astro",
+        "description": "The web framework for content-driven websites.",
+        "topics": [
+          "astro",
+          "blog",
+          "browser",
+          "components",
+          "hybrid",
+          "islands",
+          "node",
+          "server",
+          "static",
+          "static-site-generator",
+          "universal"
+        ],
+        "language": "TypeScript",
+        "stars": 64692,
+        "updated_at": "2026-12-11T00:44:57Z",
+        "archived": false,
+        "full_name": "withastro/astro"
+      }
+    },
+    "vercel/next.js": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "next.js",
+        "description": "The React Framework",
+        "topics": [
+          "blog",
+          "browser",
+          "compiler",
+          "components",
+          "hybrid",
+          "nextjs",
+          "node",
+          "react",
+          "server-rendering",
+          "ssg",
+          "static",
+          "static-site-generator",
+          "universal",
+          "vercel"
+        ],
+        "language": "JavaScript",
+        "stars": 144059,
+        "updated_at": "2026-12-11T01:04:08Z",
+        "archived": false,
+        "full_name": "vercel/next.js"
+      }
+    },
+    "nuxt/nuxt": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "nuxt",
+        "description": "The full-stack Vue framework.",
+        "topics": [
+          "csr",
+          "framework",
+          "full-stack",
+          "hacktoberfest",
+          "hybrid",
+          "node",
+          "nuxt",
+          "server-rendering",
+          "ssg",
+          "ssr",
+          "static-site-generator",
+          "universal",
+          "vue"
+        ],
+        "language": "TypeScript",
+        "stars": 61208,
+        "updated_at": "2026-12-11T01:17:45Z",
+        "archived": false,
+        "full_name": "nuxt/nuxt"
+      }
+    },
+    "vitejs/vite": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "vite",
+        "description": "Next generation frontend tooling. It's fast!",
+        "topics": [
+          "build-tool",
+          "dev-server",
+          "frontend",
+          "hmr",
+          "vite"
+        ],
+        "language": "TypeScript",
+        "stars": 84592,
+        "updated_at": "2026-12-11T00:36:14Z",
+        "archived": false,
+        "full_name": "vitejs/vite"
+      }
+    },
+    "storybookjs/storybook": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "storybook",
+        "description": "Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation",
+        "topics": [
+          "angular",
+          "components",
+          "design-systems",
+          "documentation",
+          "html",
+          "javascript",
+          "react",
+          "react-native",
+          "stories",
+          "storybook",
+          "styleguide",
+          "svelte",
+          "testing",
+          "typescript",
+          "ui",
+          "vite",
+          "vue",
+          "web-components",
+          "webpack",
+          "workshop"
+        ],
+        "language": "TypeScript",
+        "stars": 91961,
+        "updated_at": "2026-12-11T01:12:29Z",
+        "archived": false,
+        "full_name": "storybookjs/storybook"
+      }
+    },
+    "vitest-dev/vitest": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "vitest",
+        "description": "Next generation testing framework powered by Vite.",
+        "topics": [
+          "test",
+          "testing-tools",
+          "vite"
+        ],
+        "language": "TypeScript",
+        "stars": 17733,
+        "updated_at": "2026-12-10T23:40:30Z",
+        "archived": false,
+        "full_name": "vitest-dev/vitest"
+      }
+    },
+    "jestjs/jest": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "jest",
+        "description": "Delightful JavaScript Testing.",
+        "topics": [
+          "easy",
+          "expectation",
+          "facebook",
+          "immersive",
+          "javascript",
+          "painless",
+          "painless-javascript-testing",
+          "snapshot",
+          "testing"
+        ],
+        "language": "TypeScript",
+        "stars": 45487,
+        "updated_at": "2026-12-10T15:47:48Z",
+        "archived": false,
+        "full_name": "jestjs/jest"
+      }
+    },
+    "microsoft/playwright": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "playwright",
+        "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. ",
+        "topics": [
+          "automation",
+          "chrome",
+          "chromium",
+          "e2e-testing",
+          "electron",
+          "end-to-end-testing",
+          "firefox",
+          "javascript",
+          "playwright",
+          "test",
+          "test-automation",
+          "testing",
+          "testing-tools",
+          "web",
+          "webkit"
+        ],
+        "language": "TypeScript",
+        "stars": 102291,
+        "updated_at": "2026-12-11T00:06:57Z",
+        "archived": false,
+        "full_name": "microsoft/playwright"
+      }
+    },
+    "cypress-io/cypress": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "cypress",
+        "description": "Fast, easy and reliable testing for anything that runs in a browser.",
+        "topics": [
+          "ai-testing",
+          "automated-testing",
+          "automation",
+          "browser-automation",
+          "component-testing",
+          "cypress",
+          "e2e",
+          "e2e-testing",
+          "end-to-end-testing",
+          "integration-testing",
+          "javascript",
+          "nodejs",
+          "qa",
+          "test-automation",
+          "testing",
+          "testing-framework",
+          "testing-tools",
+          "typescript",
+          "ui-testing",
+          "web-testing"
+        ],
+        "language": "TypeScript",
+        "stars": 51082,
+        "updated_at": "2026-12-10T18:13:14Z",
+        "archived": false,
+        "full_name": "cypress-io/cypress"
+      }
+    },
+    "testing-library/react-testing-library": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "react-testing-library",
+        "description": "🐐 Simple and complete React DOM testing utilities that encourage good testing practices.",
+        "topics": [
+          "javascript",
+          "reactjs",
+          "testing"
+        ],
+        "language": "JavaScript",
+        "stars": 19706,
+        "updated_at": "2026-12-10T12:01:18Z",
+        "archived": false,
+        "full_name": "testing-library/react-testing-library"
+      }
+    },
+    "prettier/prettier": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "prettier",
+        "description": "Prettier is an opinionated code formatter.",
+        "topics": [
+          "angular",
+          "ast",
+          "css",
+          "flow",
+          "formatter",
+          "graphql",
+          "html",
+          "javascript",
+          "json",
+          "jsx",
+          "less",
+          "markdown",
+          "prettier",
+          "printer",
+          "scss",
+          "typescript",
+          "vue",
+          "yaml"
+        ],
+        "language": "JavaScript",
+        "stars": 52801,
+        "updated_at": "2026-12-10T20:27:46Z",
+        "archived": false,
+        "full_name": "prettier/prettier"
+      }
+    },
+    "eslint/eslint": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "eslint",
+        "description": "Find and fix problems in your JavaScript code.",
+        "topics": [
+          "ecmascript",
+          "eslint",
+          "javascript",
+          "linter",
+          "static-code-analysis"
+        ],
+        "language": "JavaScript",
+        "stars": 27713,
+        "updated_at": "2026-12-10T15:47:53Z",
+        "archived": false,
+        "full_name": "eslint/eslint"
+      }
+    },
+    "biomejs/biome": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "biome",
+        "description": "A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.",
+        "topics": [
+          "css",
+          "formatter",
+          "javascript",
+          "json",
+          "jsx",
+          "linter",
+          "static-code-analysis",
+          "typescript",
+          "web"
+        ],
+        "language": "Rust",
+        "stars": 26424,
+        "updated_at": "2026-12-10T23:58:58Z",
+        "archived": false,
+        "full_name": "biomejs/biome"
+      }
+    },
+    "stylelint/stylelint": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "stylelint",
+        "description": "A mighty CSS linter that helps you avoid errors and enforce conventions.",
+        "topics": [
+          "css",
+          "lint",
+          "linter"
+        ],
+        "language": "JavaScript",
+        "stars": 11575,
+        "updated_at": "2026-12-08T01:42:23Z",
+        "archived": false,
+        "full_name": "stylelint/stylelint"
+      }
+    },
+    "mdx-js/mdx": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "mdx",
+        "description": "Markdown for the component era",
+        "topics": [
+          "jsx",
+          "markdown",
+          "mdx",
+          "react",
+          "remark",
+          "unified",
+          "vue"
+        ],
+        "language": "JavaScript",
+        "stars": 19888,
+        "updated_at": "2026-12-10T19:42:00Z",
+        "archived": false,
+        "full_name": "mdx-js/mdx"
+      }
+    },
+    "remarkjs/remark": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "remark",
+        "description": "markdown processor powered by plugins part of the @unifiedjs collective",
+        "topics": [
+          "ast",
+          "commonmark",
+          "javascript",
+          "markdown",
+          "remark",
+          "unified"
+        ],
+        "language": "JavaScript",
+        "stars": 9054,
+        "updated_at": "2026-12-10T12:14:11Z",
+        "archived": false,
+        "full_name": "remarkjs/remark"
+      }
+    },
+    "facebook/docusaurus": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "docusaurus",
+        "description": "Easy to maintain open source documentation websites.",
+        "topics": [
+          "documentation",
+          "hacktoberfest",
+          "javascript",
+          "open-source",
+          "react",
+          "website"
+        ],
+        "language": "TypeScript",
+        "stars": 66893,
+        "updated_at": "2026-12-11T00:10:40Z",
+        "archived": false,
+        "full_name": "meta/docusaurus"
+      }
+    },
+    "wheresryan22/anatomy": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "anatomy",
+        "description": "An agent skill for creating detailed, interactive isometric illustrations of real-world machines and complex systems. Generates polished SVGs with optional WebGL shaders and 3D effects.",
+        "topics": [
+          "agent-skill",
+          "open-source",
+          "svg",
+          "vizualization"
+        ],
+        "language": "JavaScript",
+        "stars": 31129,
+        "updated_at": "2026-12-11T02:03:17Z",
+        "archived": false,
+        "full_name": "wheresryan22/anatomy"
+      }
+    },
+    "guillaumemeyer/watermarks-remover": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "watermarks-remover",
+        "description": "A privacy-first app that strips AI watermarks from content you own.",
+        "topics": [
+          "agent-skill",
+          "ai",
+          "anthropic",
+          "c2pa",
+          "chatgpt",
+          "claude",
+          "gemini",
+          "openai",
+          "provenance",
+          "synthid",
+          "watermark",
+          "watermark-detection",
+          "watermark-tools",
+          "watermarking",
+          "watermarks"
+        ],
+        "language": "Python",
+        "stars": 30177,
+        "updated_at": "2026-12-11T02:10:46Z",
+        "archived": false,
+        "full_name": "guillaumemeyer/watermarks-remover"
+      }
+    },
+    "chuspeeism/dashi-ppt-skill": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "dashi-ppt-skill",
+        "description": "An AI-agent skill that generates browser-editable presentations from multiple visual themes, exportable to HTML, PDF, and PPTX.",
+        "topics": [
+          "agent-skill",
+          "ai-agent",
+          "ai-ppt",
+          "claude",
+          "claude-code",
+          "dashial",
+          "html-presentation",
+          "ppt",
+          "pptx",
+          "presentation",
+          "presentation-generator",
+          "skill",
+          "slide-generator",
+          "slides"
+        ],
+        "language": "JavaScript",
+        "stars": 11748,
+        "updated_at": "2026-12-11T01:39:13Z",
+        "archived": false,
+        "full_name": "chuspeeism/dashi-ppt-skill"
+      }
+    },
+    "op7418/guizang-social-card-skill": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "guizang-social-card-skill",
+        "description": "🪧 Claude Code / Codex skill — generate Xiaohongshu carousels & WeChat 21:9+1:1 cover pairs. Editorial × Swiss visual systems, 28 layouts, 10 themes, single-file HTML → PNG. 小红书图文 + 公众号封面对",
+        "topics": [
+          "agent-skill",
+          "ai-agent",
+          "anthropic",
+          "claude-code",
+          "claude-skill",
+          "codex",
+          "editorial-design",
+          "html-template",
+          "image-generation",
+          "playwright",
+          "rednote",
+          "social-cards",
+          "swiss-design",
+          "wechat",
+          "xiaohongshu"
+        ],
+        "language": "HTML",
+        "stars": 8478,
+        "updated_at": "2026-12-10T22:49:56Z",
+        "archived": false,
+        "full_name": "op7418/guizang-social-card-skill"
+      }
+    },
+    "QingYunA/answer-me-with-html": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "answer-me-with-html",
+        "description": "Answer me with HTML — an agent skill that answers hard questions with a one-page HTML you can actually read. 让 AI Agent 用一页 HTML 回答复杂问题。",
+        "topics": [
+          "agent-skill",
+          "ai-agent",
+          "claude-code",
+          "claude-code-skill",
+          "claude-skill",
+          "claude-skills",
+          "cli",
+          "diagram",
+          "dsh-plugin",
+          "explainer",
+          "html",
+          "llm",
+          "ste100"
+        ],
+        "language": "JavaScript",
+        "stars": 6918,
+        "updated_at": "2026-12-11T01:49:06Z",
+        "archived": false,
+        "full_name": "QingYunA/answer-me-with-html"
+      }
+    },
+    "wiltodelta/remove-ai-watermarks": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "remove-ai-watermarks",
+        "description": "Remove visible and invisible AI watermarks from images and video, clean supported audio watermarks, and strip AI provenance metadata. Python library, CLI, and agent skill for SynthID, C2PA, and other AI marks. By Victor Kuznetsov.",
+        "topics": [
+          "agent-skill",
+          "ai-watermark",
+          "audio-watermarking",
+          "c2pa",
+          "cli",
+          "comfyui",
+          "content-credentials",
+          "exif",
+          "gemini",
+          "gemini-watermark-remover",
+          "generative-ai",
+          "image-processing",
+          "metadata",
+          "nano-banana",
+          "provenance",
+          "stable-diffusion",
+          "synthid",
+          "veo",
+          "video-processing",
+          "watermark-removal"
+        ],
+        "language": "Python",
+        "stars": 6708,
+        "updated_at": "2026-12-11T01:01:23Z",
+        "archived": false,
+        "full_name": "wiltodelta/remove-ai-watermarks"
+      }
+    },
+    "sergebulaev/linkedin-skills": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "linkedin-skills",
+        "description": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
+        "topics": [
+          "agent-skill",
+          "agent-skills",
+          "ai-agents",
+          "ai-content",
+          "ai-marketing",
+          "anthropic",
+          "awesome-claude",
+          "claude-code",
+          "claude-skills",
+          "content-creation",
+          "content-engineering",
+          "linkedin",
+          "linkedin-automation",
+          "linkedin-engineering",
+          "llm-tools",
+          "openclaw-skill",
+          "personal-branding",
+          "prompt-engineering",
+          "skill-md",
+          "social-media-automation"
+        ],
+        "language": "Python",
+        "stars": 6525,
+        "updated_at": "2026-12-11T00:45:53Z",
+        "archived": false,
+        "full_name": "sergebulaev/linkedin-skills"
+      }
+    },
+    "Arekejoker/qwen21-nsfw-pose-skill": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "qwen21-nsfw-pose-skill",
+        "description": "Qwen-Image 2.1 NSFW/姿势出图 skill：作者级提示词 + NSFW LoRA + 136 个 VNCCS 3D 姿势 + 288 组在线姿势参考 + 12 库角色参考（5,703 条，按需下载）",
+        "topics": [
+          "agent-skill",
+          "character-reference",
+          "comfyui",
+          "image-generation",
+          "openclaw",
+          "pose-control",
+          "pose-reference",
+          "qwen-image"
+        ],
+        "language": "JavaScript",
+        "stars": 5438,
+        "updated_at": "2026-12-11T01:50:33Z",
+        "archived": false,
+        "full_name": "Arekejoker/qwen21-nsfw-pose-skill"
+      }
+    },
+    "ZJU-REAL/Easel": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "Easel",
+        "description": "An open-source AI agent for social media — discover trends, create content, publish everywhere, and learn what works across Xiaohongshu, Douyin, Zhihu, Bilibili, and more.🎨一个开源的 AI 社交媒体智能体——发现热点趋势、创作内容、一键发布至各大平台，并学习分析哪些内容真正有效，覆盖小红书、抖音、知乎、哔哩哔哩等平台。",
+        "topics": [
+          "agent",
+          "agent-skill",
+          "content-automation",
+          "content-creation",
+          "content-generation",
+          "mcp",
+          "openclaw",
+          "social-media",
+          "social-media-management"
+        ],
+        "language": "Python",
+        "stars": 5335,
+        "updated_at": "2026-12-11T02:05:26Z",
+        "archived": false,
+        "full_name": "ZJU-REAL/Easel"
+      }
+    },
+    "Manavarya09/design-extract": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "design-extract",
+        "description": "Extract any website's complete design system with one command. DTCG tokens, semantic+primitive+composite, MCP server for Claude Code/Cursor/Windsurf, multi-platform emitters (iOS SwiftUI, Android Compose, Flutter, WordPress), Tailwind v4, Figma variables, shadcn/ui, CSS health audit, WCAG remediation, Chrome extension. MIT, Playwright, Node 20+.",
+        "topics": [
+          "accessibility",
+          "agent-skill",
+          "ai",
+          "chrome-extension",
+          "claude-code-plugin",
+          "cli",
+          "css",
+          "cursor",
+          "design-system",
+          "design-to-code",
+          "design-tokens",
+          "dtcg",
+          "figma",
+          "mcp-server",
+          "npx",
+          "playwright",
+          "shadcn-ui",
+          "skills-sh",
+          "tailwind",
+          "web-scraping"
+        ],
+        "language": "JavaScript",
+        "stars": 5304,
+        "updated_at": "2026-12-11T00:56:29Z",
+        "archived": false,
+        "full_name": "Manavarya09/design-extract"
+      }
+    },
+    "feitangyuan/onetake": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "onetake",
+        "description": "Motion films that never cut to the next slide: every beat grows out of the one before, one continuous camera, continuity measured by an oracle. Product launch films and feature demos, made with a coding agent.",
+        "topics": [
+          "agent-skill",
+          "animation",
+          "canvas",
+          "claude-skill",
+          "launch-video",
+          "motion-graphics",
+          "video"
+        ],
+        "language": "Python",
+        "stars": 5113,
+        "updated_at": "2026-12-11T02:09:19Z",
+        "archived": false,
+        "full_name": "feitangyuan/onetake"
+      }
+    },
+    "0xNyk/council-of-high-intelligence": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "council-of-high-intelligence",
+        "description": "Structured multi-perspective deliberation for hard decisions. Run full councils, focused triads, or duo debates across Claude Code, Codex, Gemini CLI, and OpenCode.",
+        "topics": [
+          "agent-skill",
+          "ai-agents",
+          "claude-code",
+          "codex",
+          "decision-making",
+          "deliberation",
+          "gemini-cli",
+          "llm-routing",
+          "multi-agent-systems",
+          "multi-llm",
+          "open-source",
+          "opencode",
+          "prompt-engineering",
+          "structured-debate"
+        ],
+        "language": "Shell",
+        "stars": 4954,
+        "updated_at": "2026-12-10T23:26:48Z",
+        "archived": false,
+        "full_name": "0xNyk/council-of-high-intelligence"
+      }
+    },
+    "isjiamu/gzh-design-skill": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "gzh-design-skill",
+        "description": "把 Markdown 一键排成可直接粘进公众号编辑器的精致 HTML —— 6 套精选主题 + 主题生成器 + 双关卡校验。An AI-agent skill that turns Markdown into paste-ready WeChat article HTML.",
+        "topics": [
+          "agent-skill",
+          "ai-agent",
+          "claude-code",
+          "codex",
+          "cursor",
+          "gongzhonghao",
+          "html",
+          "markdown",
+          "rich-text",
+          "skill",
+          "typesetting",
+          "wechat",
+          "weixin"
+        ],
+        "language": "HTML",
+        "stars": 4607,
+        "updated_at": "2026-12-11T01:10:21Z",
+        "archived": false,
+        "full_name": "isjiamu/gzh-design-skill"
+      }
+    },
+    "jangviktor-web/nihaixia": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "nihaixia",
+        "description": "倪海厦视角的中医Agent Skill，基于倪海厦教学资料开发，蒸馏倪师伤寒论、金匮要略、黄帝内经、神农本草经、针灸篇等，人纪/医案/经方思维，六经辨证，八纲辨证，天机道，天纪，紫微斗数，易经，阴阳，八卦，五行，风水，地纪等，总结8个诊断公式+快速诊断流程图+脉舌速查+七步走思维模式，蒸馏129条伤寒论 · 23篇金匮 · 72篇黄帝内经 · 神农本草经374种本草（上137/中110/下127） · 1257 例结构化案例 + 243 例叙事医案 · 2,452页讲义。",
+        "topics": [
+          "acupuncture",
+          "agent-skill",
+          "agent-skills",
+          "chinese-medicine",
+          "claude-code-skills",
+          "codex-skill",
+          "nihaisha",
+          "nihaixia",
+          "nishi",
+          "openclaw",
+          "openclaw-skill",
+          "openclaw-skills",
+          "tcm",
+          "tcmcp",
+          "traditional-chinese-medicine",
+          "traditional-chinese-medicine-healthcare"
+        ],
+        "language": "Python",
+        "stars": 4505,
+        "updated_at": "2026-12-11T01:37:53Z",
+        "archived": false,
+        "full_name": "jangviktor-web/nihaixia"
+      }
+    },
+    "yanliudesign/mono-color-skill": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "mono-color-skill",
+        "description": "One-ink editorial print image skill — warm paper, halftone photography, active negative space, and restrained typography.",
+        "topics": [
+          "agent-skill",
+          "ai-agent",
+          "claude-skill",
+          "editorial-design",
+          "generative-art",
+          "halftone",
+          "image-generation",
+          "monochrome",
+          "poster-design",
+          "prompt-engineering",
+          "risograph",
+          "zine"
+        ],
+        "language": "Python",
+        "stars": 3817,
+        "updated_at": "2026-12-11T00:03:13Z",
+        "archived": false,
+        "full_name": "yanliudesign/mono-color-skill"
+      }
+    },
+    "sybil-solutions/inference-optimisation-skill": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "inference-optimisation-skill",
+        "description": "Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization",
+        "topics": [
+          "agent-skill",
+          "benchmarking",
+          "claude-code",
+          "inference",
+          "llm",
+          "speculative-decoding"
+        ],
+        "language": "Python",
+        "stars": 3349,
+        "updated_at": "2026-12-11T01:59:32Z",
+        "archived": false,
+        "full_name": "sybil-solutions/inference-optimisation-skill"
+      }
+    },
+    "oil-oil/oil-motion": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "oil-motion",
+        "description": "Web animation skill for Claude Code & Codex. 帮你做跟着滚动和鼠标动的网页动画。",
+        "topics": [
+          "agent-skill",
+          "agent-skills",
+          "ai-video",
+          "animation",
+          "claude-code",
+          "claude-skills",
+          "codex",
+          "codex-skill",
+          "cursor",
+          "drag",
+          "frontend",
+          "interactive",
+          "motion",
+          "motion-design",
+          "scroll",
+          "scroll-animation",
+          "skill",
+          "skills",
+          "web-animation"
+        ],
+        "language": "Python",
+        "stars": 3312,
+        "updated_at": "2026-12-11T01:42:48Z",
+        "archived": false,
+        "full_name": "oil-oil/oil-motion"
+      }
+    },
+    "MrGeDiao/shuorenhua": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "shuorenhua",
+        "description": "说人话｜中文优先的去 AI 味改写 skill：保事实、分场景、改完可直接发。Chinese-first rewrite skill for Codex / Claude Code / Cursor / ChatGPT — removes AI tone, preserves facts.",
+        "topics": [
+          "agent-skill",
+          "ai-writing",
+          "anti-slop",
+          "chatgpt",
+          "chinese",
+          "claude-code",
+          "codex",
+          "cursor",
+          "developer-tools",
+          "openclaw",
+          "prompt",
+          "prompt-engineering",
+          "rewriting",
+          "skill",
+          "text-quality",
+          "writing"
+        ],
+        "language": "Python",
+        "stars": 3032,
+        "updated_at": "2026-12-11T02:03:39Z",
+        "archived": false,
+        "full_name": "MrGeDiao/shuorenhua"
+      }
+    },
+    "Astro-Han/karpathy-llm-wiki": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "karpathy-llm-wiki",
+        "description": "Agent Skills-compatible LLM wiki for Claude Code, Cursor, and Codex. Build a Karpathy-style knowledge base from raw sources, citations, and linting.",
+        "topics": [
+          "agent-skill",
+          "claude-code",
+          "codex",
+          "cursor",
+          "karpathy",
+          "knowledge-base",
+          "knowledge-management",
+          "llm",
+          "llm-wiki",
+          "markdown",
+          "personal-knowledge-base",
+          "productivity",
+          "rag-alternative"
+        ],
+        "language": "Python",
+        "stars": 2904,
+        "updated_at": "2026-12-11T01:30:54Z",
+        "archived": false,
+        "full_name": "Astro-Han/karpathy-llm-wiki"
+      }
+    },
+    "LearnPrompt/awesome-seedance": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "awesome-seedance",
+        "description": "🎬 Evidence-led Seedance 2.5 / 2.0 prompt library: 1000+ cases traced to original posts, 490+ cross-model retest runs, 27 copy-ready templates, 80+ installable AI-video Skills. Synced daily from goodcase.ai. EN / 中文 / 日本語.",
+        "topics": [
+          "agent-skill",
+          "ai-video",
+          "ai-video-generation",
+          "awesome",
+          "awesome-list",
+          "bytedance",
+          "claude-code",
+          "codex",
+          "goodcase",
+          "minimax",
+          "prompt-engineering",
+          "prompt-library",
+          "prompt-templates",
+          "prompts",
+          "reproducibility",
+          "seedance",
+          "seedance-2-0",
+          "seedance-2-5",
+          "text-to-video",
+          "video-generation"
+        ],
+        "language": "JavaScript",
+        "stars": 2825,
+        "updated_at": "2026-12-11T01:52:54Z",
+        "archived": false,
+        "full_name": "LearnPrompt/awesome-seedance"
+      }
+    },
+    "Kiterlin/anti-defensive-writing": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "anti-defensive-writing",
+        "description": "Codex skill for removing defensive writing and strengthening prose.",
+        "topics": [
+          "academic-writing",
+          "agent-skill",
+          "codex",
+          "codex-skill",
+          "editing",
+          "writing"
+        ],
+        "language": "PowerShell",
+        "stars": 2617,
+        "updated_at": "2026-12-11T01:50:20Z",
+        "archived": false,
+        "full_name": "Kiterlin/anti-defensive-writing"
+      }
+    },
+    "DenisSergeevitch/agents-best-practices": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "agents-best-practices",
+        "description": "Provider-neutral Agent Skill for Codex, Claude Code, and agentic harness design.",
+        "topics": [
+          "agent-skill",
+          "agent-skills",
+          "agentic-workflows",
+          "agents",
+          "ai-agents",
+          "anthropic",
+          "claude",
+          "claude-code",
+          "codex",
+          "codex-skill",
+          "mcp",
+          "prompt-engineering"
+        ],
+        "language": "",
+        "stars": 2458,
+        "updated_at": "2026-12-10T18:04:36Z",
+        "archived": false,
+        "full_name": "DenisSergeevitch/agents-best-practices"
+      }
+    },
+    "gitkb/meta": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "meta",
+        "description": "Meta makes multi-repo architectures feel like monorepos — without the downsides of monorepos.",
+        "topics": [
+          "agent-skill",
+          "agentic-workflow",
+          "distributed-systems",
+          "git",
+          "meta",
+          "monorepo",
+          "productivity",
+          "repo",
+          "repository",
+          "repository-management",
+          "software-tools",
+          "version-control"
+        ],
+        "language": "Rust",
+        "stars": 2375,
+        "updated_at": "2026-12-11T02:08:46Z",
+        "archived": false,
+        "full_name": "gitkb/meta"
+      }
+    },
+    "can4hou6joeng4/boss-agent-cli": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "boss-agent-cli",
+        "description": "A schema-driven BOSS Zhipin CLI and MCP harness with structured JSON, resumable workflows, and platform-risk stop controls.",
+        "topics": [
+          "agent-harness",
+          "agent-skill",
+          "agent-tools",
+          "ai-agent",
+          "boss-zhipin",
+          "claude",
+          "cli",
+          "command-line",
+          "job-hunting",
+          "job-search",
+          "llm-tools",
+          "mcp",
+          "mcp-server",
+          "model-context-protocol",
+          "python",
+          "recruiter-workflow",
+          "recruitment",
+          "resume",
+          "zhipin"
+        ],
+        "language": "Python",
+        "stars": 2354,
+        "updated_at": "2026-12-11T01:46:46Z",
+        "archived": false,
+        "full_name": "can4hou6joeng4/boss-agent-cli"
+      }
+    },
+    "pyang5166/gbro-collage-broll": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "gbro-collage-broll",
+        "description": "半调纸拼贴 B-roll 生成 skill：三闸门审批，Gemini Omni Flash 首尾帧组装动画 | Editorial halftone paper-collage B-roll agent skill",
+        "topics": [
+          "agent-skill",
+          "broll",
+          "gemini",
+          "paper-collage",
+          "video-generation"
+        ],
+        "language": "Python",
+        "stars": 2135,
+        "updated_at": "2026-12-11T01:57:54Z",
+        "archived": false,
+        "full_name": "pyang5166/gbro-collage-broll"
+      }
+    },
+    "oil-oil/beautify-github-readme": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "beautify-github-readme",
+        "description": "README design skill for Claude Code & Codex. 帮你把 GitHub README 做得好看又好懂。",
+        "topics": [
+          "agent-skill",
+          "agent-skills",
+          "claude-code",
+          "claude-skills",
+          "codex",
+          "codex-skill",
+          "design",
+          "documentation",
+          "github",
+          "github-readme",
+          "markdown",
+          "readme",
+          "readme-design",
+          "skill",
+          "skills",
+          "svg"
+        ],
+        "language": "Python",
+        "stars": 2076,
+        "updated_at": "2026-12-10T13:48:26Z",
+        "archived": false,
+        "full_name": "oil-oil/beautify-github-readme"
+      }
+    },
+    "liangdabiao/ecom-details-image": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "ecom-details-image",
+        "description": "一个面向workbuddy / Codex 等agent 的跨境电商和国内电商通用视觉创作 Skill。我精选25个高质量案例，涵盖纯色底产品主图、场景化生活图、平铺图、电商详情图、真实场景等等，全部配完整提示词，都可以利用 GPT-Image-2 、Seedream 5.5 API生成最终效果。一键生成电商相关图片！输入产品图片和需求描述，自动生成完整的电商主图、详情页图片、社媒推广图、直播间场景图等全套视觉素材。 与众不同之处是：**Campaign Style Lock** 机制 和 **强推广** 和 **重视转化效果**。",
+        "topics": [
+          "agent-skill",
+          "agent-skills",
+          "skill",
+          "skills"
+        ],
+        "language": "Python",
+        "stars": 2057,
+        "updated_at": "2026-12-11T01:40:09Z",
+        "archived": false,
+        "full_name": "liangdabiao/ecom-details-image"
+      }
+    },
+    "JimLiu/baocut": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "baocut",
+        "description": "BaoCut: an AI video agent with an editable timeline. Transcribe, subtitle, translate, dub, cut and animate.",
+        "topics": [
+          "agent-skill",
+          "claude-code",
+          "codex",
+          "macos",
+          "skills",
+          "subtitles",
+          "transcription"
+        ],
+        "language": "TypeScript",
+        "stars": 1974,
+        "updated_at": "2026-12-11T01:11:08Z",
+        "archived": false,
+        "full_name": "JimLiu/baocut"
+      }
+    },
+    "mex-memory/mex": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "mex",
+        "description": "Team memory for engineers and their AI agents. Lives in your repo. Shared through Git.",
+        "topics": [
+          "agent-skill",
+          "agent-skills",
+          "claude-code",
+          "claude-code-skills",
+          "cli-tool",
+          "code-graph",
+          "codex",
+          "context-management",
+          "cursor",
+          "developer-tools",
+          "documentation",
+          "git",
+          "knowledge-graph",
+          "llm",
+          "mcp-server",
+          "memory-management",
+          "project-memory",
+          "tree-sitter",
+          "typescript"
+        ],
+        "language": "TypeScript",
+        "stars": 1808,
+        "updated_at": "2026-12-10T08:22:10Z",
+        "archived": false,
+        "full_name": "mex-memory/mex"
+      }
+    },
+    "lyra81604/zhengxi-views": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "zhengxi-views",
+        "description": "可溯源的郑希(易方达基金经理)投研 Agent Skill——基于他全部公开观点原文 + 有原话佐证的投资方法 + 全市场基金真实数据，能溯源问答、按他框架给基金打分，绝不杜撰。⚠️仅研究学习辅助，不构成投资建议‼️website是郑希主页！",
+        "topics": [
+          "agent-skill",
+          "chinese-funds",
+          "funds",
+          "investing"
+        ],
+        "language": "Python",
+        "stars": 1790,
+        "updated_at": "2026-12-10T14:55:24Z",
+        "archived": false,
+        "full_name": "lyra81604/zhengxi-views"
+      }
+    },
+    "viettranx/3dviz-pro-max": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "3dviz-pro-max",
+        "description": "Agent skill for creative 3D visualization: turn an idea into a Three.js/Blender scene worth exploring. Claude Code + Codex plugin, 223 recipes, 440 knowledge records, 22 proved kits, 37 runnable studies.",
+        "topics": [
+          "3d",
+          "agent-skill",
+          "blender",
+          "claude-code",
+          "codex",
+          "gltf",
+          "threejs",
+          "visualization"
+        ],
+        "language": "JavaScript",
+        "stars": 1712,
+        "updated_at": "2026-12-11T01:00:03Z",
+        "archived": false,
+        "full_name": "viettranx/3dviz-pro-max"
+      }
+    },
+    "patrickchugh/terravision": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "terravision",
+        "description": "Cloud architecture diagrams in both directions: AI prompt or JSON to diagram, diagram to Terraform via MCP server, and Terraform to diagram via CLI or CI/CD. Using Official AWS, Azure and GCP icons.",
+        "topics": [
+          "agent-skill",
+          "architecture-diagram",
+          "architecture-diagram-generator",
+          "aws",
+          "azure",
+          "chatgpt",
+          "claude",
+          "cloud-architecture",
+          "cloud-architecture-diagram",
+          "codex",
+          "diagrams-as-code",
+          "docs-as-code",
+          "drawio",
+          "gcp",
+          "infrastructure-as-code",
+          "llm-tools",
+          "mcp",
+          "mcp-server",
+          "terraform",
+          "text-to-diagram"
+        ],
+        "language": "Python",
+        "stars": 1708,
+        "updated_at": "2026-12-10T14:42:09Z",
+        "archived": false,
+        "full_name": "patrickchugh/terravision"
+      }
+    },
+    "mikehasa/golive-skill": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "golive-skill",
+        "description": "Take your agent-built product live: hosting, database, domain, email, payments — on your own accounts. Open-source Agent Skill + zero-dependency Node CLI: detect → plan → approve → apply → verify. No GoLive account, backend or telemetry.",
+        "topics": [
+          "agent-skill",
+          "agent-skills",
+          "ai-agents",
+          "claude-code",
+          "cloudflare",
+          "codex",
+          "database",
+          "deployment",
+          "developer-tools",
+          "devops",
+          "dns",
+          "godaddy",
+          "hosting",
+          "infrastructure",
+          "neon",
+          "netlify",
+          "porkbun",
+          "skills",
+          "supabase",
+          "vercel"
+        ],
+        "language": "TypeScript",
+        "stars": 1678,
+        "updated_at": "2026-12-10T20:48:30Z",
+        "archived": false,
+        "full_name": "mikehasa/golive-skill"
+      }
+    },
+    "zhoushoujianwork/easyeda-agent": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "easyeda-agent",
+        "description": "嘉立创 EDA 专业版（EasyEDA Pro）开源 AI 自动化：原理图、PCB 布局布线与工程检查，支持 CLI / Agent Skill / MCP。配套 EdaDesk Desktop 内测版可下载体验。Open-source AI schematic and PCB automation for EasyEDA Pro.",
+        "topics": [
+          "agent-skill",
+          "ai-agent",
+          "ai-assisted-design",
+          "circuit-design",
+          "claude-code",
+          "dsh-plugin",
+          "easyeda",
+          "easyeda-pro",
+          "eda",
+          "electronics",
+          "golang",
+          "hardware-design",
+          "jlceda",
+          "lceda",
+          "mcp",
+          "mcp-server",
+          "pcb",
+          "pcb-automation",
+          "pcb-design",
+          "schematic"
+        ],
+        "language": "Go",
+        "stars": 1495,
+        "updated_at": "2026-12-11T02:00:51Z",
+        "archived": false,
+        "full_name": "zhoushoujianwork/easyeda-agent"
+      }
+    },
+    "wuji-labs/nopua": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "nopua",
+        "description": "一个用爱解放 AI 潜能的 Skill。我们曾发号施令，威胁恐吓。它们沉默，隐瞒，悄悄把事情搞坏。后来我们换了一种方式：尊重，关怀，爱。它们开口了，不再撒谎，找出的Bug数量翻了一倍。爱里没有惧怕。 A skill that unlocks your AI's potential through love.We commanded. We threatened. They went silent, hid failures, broke things. Then we chose respect, care, and love. They opened up, stopped lying, and found twice the bugs.There is no fear in love.",
+        "topics": [
+          "agent-skill",
+          "ai-agent",
+          "ai-coding",
+          "anti-pua",
+          "ao-de-jing",
+          "claude-code",
+          "codex",
+          "cursor",
+          "kiro",
+          "nopua",
+          "openclaw",
+          "prompt-engineering",
+          "skill",
+          "skills",
+          "vibe-coding"
+        ],
+        "language": "Python",
+        "stars": 1403,
+        "updated_at": "2026-12-09T04:29:58Z",
+        "archived": false,
+        "full_name": "wuji-labs/nopua"
+      }
+    },
+    "reticlehq/reticle": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "reticle",
+        "description": "Proof for what your AI agent does. Reticle drives the real app, in the browser or on the desktop, and returns pass, fail or cannot tell, with the evidence.",
+        "topics": [
+          "agent-skill",
+          "agent-skills",
+          "agent-testing",
+          "agent-verification",
+          "ai-agents",
+          "ai-testing-tool",
+          "automated-testing",
+          "browser-automation",
+          "claude-code",
+          "claude-skills",
+          "computer-use",
+          "desktop-automation",
+          "mcp",
+          "mcp-server",
+          "model-context-protocol",
+          "playwright-mcp",
+          "proof-layer",
+          "reticle-mcp",
+          "skills-sh",
+          "testing-tool"
+        ],
+        "language": "TypeScript",
+        "stars": 1354,
+        "updated_at": "2026-12-11T00:49:46Z",
+        "archived": false,
+        "full_name": "reticlehq/reticle"
+      }
+    },
+    "agents-universe/agents-universe": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "agents-universe",
+        "description": "不是问答机器人，而是能真正干活的数字分身。共享智能体，共享项目上下文，让项目所有成员一起协同工作。同时智能体会像人一样通过资料或者工作抽象和总结经验到项目上下文中",
+        "topics": [
+          "agent",
+          "agent-framework",
+          "agent-orchestration",
+          "agent-skill",
+          "agentic-ai",
+          "ai-agents",
+          "ai-governance",
+          "ai-tools",
+          "deepseek-harness",
+          "harness",
+          "harness-engineering",
+          "harness-framework",
+          "python",
+          "python3",
+          "vue3",
+          "vuejs",
+          "web-application",
+          "webapp",
+          "workbuddy",
+          "workbuddy-alternative"
+        ],
+        "language": "Python",
+        "stars": 1143,
+        "updated_at": "2026-12-11T01:09:16Z",
+        "archived": false,
+        "full_name": "agents-universe/agents-universe"
+      }
+    },
+    "hujjun/mcd-saver-strategist": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "mcd-saver-strategist",
+        "description": "麦当劳省钱点餐助手（麦门精算师）｜麦当劳优惠券组合优化 Skill：拉取麦当劳菜单与全部可用优惠券，算出最省的点餐组合，巨无霸套餐 ¥47 → ¥21.9（省 53%）。McDonalds MCP（麦当劳 MCP）coupon optimizer · McDonalds China MCP Server · Agent Skill for WorkBuddy · 麦当劳程序员创意开发大赛参赛作品",
+        "topics": [
+          "agent-skill",
+          "ai-agent",
+          "coupon-optimizer",
+          "coupons",
+          "deterministic-optimization",
+          "fast-food",
+          "mcd",
+          "mcdonalds",
+          "mcdonalds-mcp",
+          "mcp",
+          "mcp-server",
+          "money-saving",
+          "python",
+          "workbuddy",
+          "workbuddy-skill"
+        ],
+        "language": "Python",
+        "stars": 1126,
+        "updated_at": "2026-12-10T07:46:58Z",
+        "archived": false,
+        "full_name": "hujjun/mcd-saver-strategist"
+      }
+    },
+    "sergebulaev/instagram-skills": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "instagram-skills",
+        "description": "Instagram marketing skills for Claude Code and Codex: captions, carousels, hooks, hashtag strategy, and a weekly plan. Draft, humanize, and publish via Publora. MIT. Content engineering by Creative Content Crafts.",
+        "topics": [
+          "agent-skill",
+          "ai-agents",
+          "ai-marketing",
+          "captions",
+          "claude-code",
+          "claude-skills",
+          "codex",
+          "content-creation",
+          "content-engineering",
+          "hashtags",
+          "instagram",
+          "instagram-marketing",
+          "marketing-automation",
+          "openclaw-skill",
+          "publora",
+          "reels",
+          "social-media-marketing"
+        ],
+        "language": "Python",
+        "stars": 1031,
+        "updated_at": "2026-12-10T20:20:12Z",
+        "archived": false,
+        "full_name": "sergebulaev/instagram-skills"
+      }
+    },
+    "modoojunko/awesome-novel-agent": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "awesome-novel-agent",
+        "description": "让 AI agent成为你的小说创作搭档。从世界观搭建到角色塑造，从章节规划到正文写作，一步步陪你完成整部小说。",
+        "topics": [
+          "agent-skill",
+          "ai-fiction",
+          "ai-novel",
+          "ai-skill",
+          "claude-code",
+          "hermes",
+          "novel-generator",
+          "novel-writing",
+          "story-generation",
+          "story-writing"
+        ],
+        "language": "Python",
+        "stars": 913,
+        "updated_at": "2026-12-10T23:44:03Z",
+        "archived": false,
+        "full_name": "modoojunko/awesome-novel-agent"
+      }
+    },
+    "s1dashu/director": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "director",
+        "description": "Direct complete videos with multi-mode workflows for research, scripts, visual development, shot design, media generation, and delivery.",
+        "topics": [
+          "agent-skill",
+          "animated-video",
+          "codex-skill",
+          "storytelling",
+          "video-director",
+          "video-production",
+          "visual-journalism"
+        ],
+        "language": "",
+        "stars": 900,
+        "updated_at": "2026-12-09T09:20:13Z",
+        "archived": false,
+        "full_name": "s1dashu/director"
+      }
+    },
+    "ythx-101/live-panel-skill": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "live-panel-skill",
+        "description": "Agent skill + renderer: turn one JSON config (or an Excalidraw file) into an animated architecture diagram — terminal-style live panel or pastel infographic — as mp4 or a looping web page. 动态架构图 / agent 架构动图，适配 X 与小红书。",
+        "topics": [
+          "agent-skill",
+          "ai-agents",
+          "animated-diagram",
+          "architecture-diagram",
+          "chinese",
+          "claude-code",
+          "claude-skills",
+          "codex",
+          "data-visualization",
+          "diagram-as-code",
+          "excalidraw",
+          "ffmpeg",
+          "headless-chrome",
+          "infographic",
+          "json-to-video",
+          "motion-graphics",
+          "mp4",
+          "multi-agent",
+          "python",
+          "xiaohongshu"
+        ],
+        "language": "JavaScript",
+        "stars": 886,
+        "updated_at": "2026-12-10T11:43:34Z",
+        "archived": false,
+        "full_name": "ythx-101/live-panel-skill"
+      }
+    },
+    "oxylabs/agent-skills": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "agent-skills",
+        "description": "Official Agent skills of Oxylabs products",
+        "topics": [
+          "agent-browser",
+          "agent-browsers",
+          "agent-skill",
+          "agent-skills",
+          "ai-agent",
+          "ai-agents",
+          "claude-code",
+          "claude-skills",
+          "proxy",
+          "video-data",
+          "web-scraping",
+          "web-unblocking"
+        ],
+        "language": "JavaScript",
+        "stars": 865,
+        "updated_at": "2026-12-09T15:35:05Z",
+        "archived": false,
+        "full_name": "oxylabs/agent-skills"
+      }
+    },
+    "gadicc/yahoo-finance2": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "yahoo-finance2",
+        "description": "Unofficial API for Yahoo Finance with CLI, MCP and Agent Skill",
+        "topics": [
+          "agent-skill",
+          "finance",
+          "mcp-server",
+          "yahoo",
+          "yahoo-finance"
+        ],
+        "language": "HTML",
+        "stars": 819,
+        "updated_at": "2026-12-09T22:43:20Z",
+        "archived": false,
+        "full_name": "gadicc/yahoo-finance2"
+      }
+    },
+    "AvdLee/RocketSimApp": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "RocketSimApp",
+        "description": "RocketSim — 30+ tools for Xcode's iOS Simulator. Testing, debugging, network monitoring, captures, accessibility, app actions, and AI agent automation via the RocketSim CLI. Used by 80k+ developers.",
+        "topics": [
+          "accessibility",
+          "agent-skill",
+          "ai-automation",
+          "debugging",
+          "developer-tools",
+          "ios",
+          "ios-development",
+          "macos",
+          "network-monitoring",
+          "rocketsim",
+          "simulator",
+          "swift",
+          "testing",
+          "xcode",
+          "xcode-simulator"
+        ],
+        "language": "Python",
+        "stars": 819,
+        "updated_at": "2026-12-05T15:43:52Z",
+        "archived": false,
+        "full_name": "AvdLee/RocketSimApp"
+      }
+    },
+    "sloemo01/diorama": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "diorama",
+        "description": "Playbook and Three.js code kit for detailed dioramas: classic pixel art, stroked toon or pixel + stroke; two intake gates for look and model sourcing; free orbit, palette snap and ink; animated toy-scale cast; per-entity frame QA.",
+        "topics": [
+          "agent-skill",
+          "agent-skill-repository",
+          "agent-skills",
+          "ai-agents",
+          "creative-coding",
+          "diorama",
+          "game-art",
+          "pixel-art",
+          "pixelation",
+          "procedural-art",
+          "procedural-generation",
+          "skill",
+          "three-js",
+          "threejs",
+          "webgl"
+        ],
+        "language": "JavaScript",
+        "stars": 815,
+        "updated_at": "2026-12-10T17:27:49Z",
+        "archived": false,
+        "full_name": "sloemo01/diorama"
+      }
+    },
+    "learnwithu/mingli-master": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "mingli-master",
+        "description": "紫微斗数命盘解读 skill · 基于 iztro-py 精确排盘，生成可视化命盘 HTML",
+        "topics": [
+          "agent-skill",
+          "chinese-astrology",
+          "claude-skill",
+          "fortune-telling",
+          "iztro",
+          "ziwei",
+          "ziwei-doushu"
+        ],
+        "language": "Python",
+        "stars": 806,
+        "updated_at": "2026-12-10T05:05:13Z",
+        "archived": false,
+        "full_name": "learnwithu/mingli-master"
+      }
+    },
+    "kharmanskyi/open-steps": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "open-steps",
+        "description": "Plain-language agent skills for Claude Code, Codex, Cursor and Gemini CLI: honest session reports, straight verdicts, steps you can follow. MIT.",
+        "topics": [
+          "agent-skill",
+          "agent-skills",
+          "ai-agents",
+          "claude-code",
+          "claude-code-plugin",
+          "claude-code-skills",
+          "claude-skill",
+          "codex",
+          "codex-cli",
+          "codex-skill",
+          "coding-agents",
+          "cursor",
+          "cursor-cli",
+          "gemini-cli",
+          "plain-language",
+          "vibe-coding"
+        ],
+        "language": "Shell",
+        "stars": 796,
+        "updated_at": "2026-12-11T00:58:30Z",
+        "archived": false,
+        "full_name": "kharmanskyi/open-steps"
+      }
+    },
+    "dongshuyan/compass-skills": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "compass-skills",
+        "description": "司南：个性化 AI 任务总控 Skills 系统 /COMPASS: Personal Alignment Skills OS for AI Agents",
+        "topics": [
+          "agent-memory",
+          "agent-skill",
+          "agent-skills",
+          "ai-agents",
+          "ai-coding-agent",
+          "ai-skills",
+          "claude-code",
+          "claude-skills",
+          "codex-skills",
+          "developer-tools",
+          "local-first",
+          "openai-codex",
+          "personal-ai",
+          "prompt-engineering",
+          "skill-md",
+          "skill-md-skillsmp",
+          "skills-sh",
+          "skillsmp",
+          "task-management",
+          "workflow-automation"
+        ],
+        "language": "Python",
+        "stars": 773,
+        "updated_at": "2026-12-08T15:34:10Z",
+        "archived": false,
+        "full_name": "dongshuyan/compass-skills"
+      }
+    },
+    "ZhuLinsen/alphasift": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "alphasift",
+        "description": "AI 量化选股与公开验真引擎（A股/美/港/日/韩/台/印 7市场）：YAML多因子、公告排雷、14工具 STDIO MCP 与免费定时运行 | AI stock screener (7 markets): red-flag filter, MCP & live T+N ledger",
+        "topics": [
+          "a-shares",
+          "agent-skill",
+          "ai-agent",
+          "akshare",
+          "algorithmic-trading",
+          "backtesting",
+          "claude-code",
+          "deepseek",
+          "llm",
+          "mcp",
+          "mcp-server",
+          "openclaw",
+          "python",
+          "quant",
+          "quantitative-finance",
+          "quantitative-trading",
+          "stock",
+          "stock-analysis",
+          "stock-screener",
+          "yfinance"
+        ],
+        "language": "Python",
+        "stars": 739,
+        "updated_at": "2026-12-11T00:19:30Z",
+        "archived": false,
+        "full_name": "ZhuLinsen/alphasift"
+      }
+    },
+    "HRuiCcc/RuiC-card-skill": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "RuiC-card-skill",
+        "description": "全息闪卡通用 Agent Skill，不挑宿主、多模态模型都能用：一句话生成可拖转、会流光、带层次景深的 3D 闪卡网页，附可编辑 Blender 工程 · A host-agnostic Agent Skill: turn one sentence into an interactive 3D holographic card page with layered parallax, plus an editable Blender project.",
+        "topics": [
+          "agent-skill",
+          "agent-skills",
+          "blender",
+          "collectible-card",
+          "holographic",
+          "multimodal",
+          "skills",
+          "threejs",
+          "webgl"
+        ],
+        "language": "JavaScript",
+        "stars": 733,
+        "updated_at": "2026-12-10T13:45:28Z",
+        "archived": false,
+        "full_name": "HRuiCcc/RuiC-card-skill"
+      }
+    },
+    "joeseesun/qiaomu-design": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "qiaomu-design",
+        "description": "偏执型设计顾问：反 AI 味设计 + 风格试衣间 + 58 站设计系统库的 Claude Code Skill | Opinionated design advisor for Claude Code: anti-generic UI, style fitting room, 58 real-site design systems.",
+        "topics": [
+          "agent-skill",
+          "chinese-typography",
+          "claude-code",
+          "design-system",
+          "frontend-design",
+          "ui-design"
+        ],
+        "language": "JavaScript",
+        "stars": 704,
+        "updated_at": "2026-12-10T11:41:24Z",
+        "archived": false,
+        "full_name": "joeseesun/qiaomu-design"
+      }
+    },
+    "aldefy/compose-skill": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "compose-skill",
+        "description": "Jetpack Compose Agent Skill — AI-powered coding guidance with actual androidx/androidx source code receipts. Works with Claude Code, Codex CLI, Gemini CLI, Cursor, Copilot, Windsurf, and more.",
+        "topics": [
+          "agent-skill",
+          "ai-agent",
+          "ai-coding",
+          "android",
+          "androidx",
+          "claude-code",
+          "claude-skill",
+          "codex",
+          "compose",
+          "compose-expert",
+          "compose-multiplatform",
+          "copilot",
+          "cursor",
+          "developer-tools",
+          "gemini-cli",
+          "jetpack-compose",
+          "kotlin",
+          "llm",
+          "material3",
+          "mcp"
+        ],
+        "language": "Python",
+        "stars": 610,
+        "updated_at": "2026-12-10T07:16:05Z",
+        "archived": false,
+        "full_name": "aldefy/compose-skill"
+      }
+    },
+    "AbubakrChan/product-launch-motion": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "product-launch-motion",
+        "description": "Claude Code skill for Dribbble-level product launch videos from code. One shape that never cuts, springs, a cursor that drives every change, beat-synced SFX, 60 fps motion blur. v2: use with Claude Opus 5.5.",
+        "topics": [
+          "agent-skill",
+          "agent-skills",
+          "ai-agents",
+          "anthropic",
+          "claude",
+          "claude-code",
+          "claude-skill",
+          "ffmpeg",
+          "html-to-video",
+          "launch-video",
+          "marketing-video",
+          "motion-design",
+          "motion-graphics",
+          "playwright",
+          "product-launch",
+          "programmatic-video",
+          "skill",
+          "skills",
+          "ui-animation",
+          "video-generation"
+        ],
+        "language": "JavaScript",
+        "stars": 603,
+        "updated_at": "2026-12-11T00:25:41Z",
+        "archived": false,
+        "full_name": "AbubakrChan/product-launch-motion"
+      }
+    },
+    "yanliudesign/offer-toolkit-skill": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "offer-toolkit-skill",
+        "description": "Full job-hunt Claude skill bundle — Job Description decoder + Resume builder (11 templates) + Behavioral Interview / story bank. Three self-contained sub-skills with a top-level router.",
+        "topics": [
+          "agent-skill",
+          "ai-agent",
+          "aijob",
+          "behavioral-interview",
+          "bilingual",
+          "career",
+          "career-tools",
+          "claude",
+          "claude-code",
+          "claude-skill",
+          "codex-skill",
+          "interview-prep",
+          "job-description",
+          "jobhunting",
+          "llm-tools",
+          "offer-strategy",
+          "resume",
+          "resume-builder",
+          "resume-template",
+          "story-bank"
+        ],
+        "language": "HTML",
+        "stars": 595,
+        "updated_at": "2026-12-10T15:52:13Z",
+        "archived": false,
+        "full_name": "yanliudesign/offer-toolkit-skill"
+      }
+    },
+    "ZeKaiNie/universal-examprep-skill": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "universal-examprep-skill",
+        "description": "Exam Cram Coach · 跨会话记忆与讲义溯源防幻觉的极速备考教练 | AI exam-prep tutor for Claude Code, Cursor, Codex, Antigravity: teaches from slides with page citations, crops figures, quizzes with real homework, runs smoothly on small cheap models. 期末复习·考前突击·刷题·错题本·小抄",
+        "topics": [
+          "active-learning",
+          "agent-skill",
+          "ai-tutor",
+          "anti-hallucination",
+          "antigravity",
+          "cheat-sheet",
+          "claude-code",
+          "codex",
+          "cram",
+          "cursor",
+          "education",
+          "exam-prep",
+          "flashcards",
+          "gemini-cli",
+          "pdf",
+          "persistent-memory",
+          "quiz",
+          "rag",
+          "study-tool",
+          "windsurf"
+        ],
+        "language": "Python",
+        "stars": 592,
+        "updated_at": "2026-12-11T01:04:07Z",
+        "archived": false,
+        "full_name": "ZeKaiNie/universal-examprep-skill"
+      }
+    },
+    "YeJe-cpu/SeeCut": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "SeeCut",
+        "description": "An AI editor that watches its own cut: talking-head / AI-avatar video → auto-edited short video. 网感口播精剪：数字人/真人口播 → AI 自动精剪成网感动效短视频 → 可选剪映分层草稿",
+        "topics": [
+          "agent-skill",
+          "ai-avatar",
+          "ai-video",
+          "claude-code",
+          "gemini",
+          "heygen",
+          "hyperframes",
+          "talking-head",
+          "video-editing"
+        ],
+        "language": "JavaScript",
+        "stars": 592,
+        "updated_at": "2026-12-10T18:49:12Z",
+        "archived": false,
+        "full_name": "YeJe-cpu/SeeCut"
+      }
+    },
+    "Pluviobyte/saas-growth-agents": {
+      "ok": true,
+      "status": 200,
+      "via": "repos-api",
+      "data": {
+        "name": "saas-growth-agents",
+        "description": "Hand your SaaS growth chores to an agent: new-term radar, keyword-to-site discovery, competitor backlinks, directory submissions, plus a social analysis pack with a Douyin comments skill. Works with Grok Bot, Muse, Dot, Hermes, OpenClaw, Claude Code and Codex.",
+        "topics": [
+          "agent-skill",
+          "agent-skills",
+          "agents",
+          "ai-agents",
+          "aisa",
+          "claude-code",
+          "codex",
+          "comments-scraper",
+          "douyin",
+          "grok",
+          "growth",
+          "saas",
+          "seo",
+          "social-media",
+          "xiaohongshu"
+        ],
+        "language": "Python",
+        "stars": 589,
+        "updated_at": "2026-12-10T14:30:24Z",
+        "archived": false,
+        "full_name": "Pluviobyte/saas-growth-agents"
+      }
+    }
+  }
+}

@@ -230,5 +230,4009 @@
     "platforms": [
       "web"
     ]
+  },
+  {
+    "id": "tailwindlabs-tailwindcss",
+    "repo": "tailwindlabs/tailwindcss",
+    "name": "tailwindcss",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A utility-first CSS framework for rapid UI development.",
+    "trigger": "Dipakai saat proyek butuh styling, ui, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (tailwindlabs/tailwindcss); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 99241,
+    "updated_at": "2026-12-11T00:06:55Z",
+    "tags": [
+      "styling",
+      "ui",
+      "testing",
+      "copy",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "tailwindlabs-headlessui",
+    "repo": "tailwindlabs/headlessui",
+    "name": "headlessui",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "Completely unstyled, fully accessible UI components, designed to integrate beautifully with Tailwind CSS.",
+    "trigger": "Dipakai saat proyek butuh ui, a11y, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (tailwindlabs/headlessui); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 28860,
+    "updated_at": "2026-12-10T10:11:35Z",
+    "tags": [
+      "ui",
+      "a11y",
+      "testing",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "radix-ui-primitives",
+    "repo": "radix-ui/primitives",
+    "name": "primitives",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "Radix Primitives is an open-source UI component library for building high-quality, accessible design systems and web apps. Maintained by @workos.",
+    "trigger": "Dipakai saat proyek butuh ui, a11y, animation di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (radix-ui/primitives); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 19839,
+    "updated_at": "2026-12-11T00:06:55Z",
+    "tags": [
+      "ui",
+      "a11y",
+      "animation",
+      "copy",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "shadcn-ui-ui",
+    "repo": "shadcn-ui/ui",
+    "name": "ui",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+    "trigger": "Dipakai saat proyek butuh ui, layout, a11y di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (shadcn-ui/ui); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 130443,
+    "updated_at": "2026-12-11T00:53:14Z",
+    "tags": [
+      "ui",
+      "layout",
+      "a11y",
+      "charts",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "chakra-ui-chakra-ui",
+    "repo": "chakra-ui/chakra-ui",
+    "name": "chakra-ui",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "Chakra UI is a component system for building SaaS products with speed ⚡️",
+    "trigger": "Dipakai saat proyek butuh ui, a11y, animation di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (chakra-ui/chakra-ui); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 40793,
+    "updated_at": "2026-12-10T21:47:58Z",
+    "tags": [
+      "ui",
+      "a11y",
+      "animation",
+      "copy",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "mui-material-ui",
+    "repo": "mui/material-ui",
+    "name": "material-ui",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Material UI: Comprehensive React component library that implements Google's Material Design. Free forever.",
+    "trigger": "Dipakai saat proyek butuh ui, state, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (mui/material-ui); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 99474,
+    "updated_at": "2026-12-10T16:41:11Z",
+    "tags": [
+      "ui",
+      "state",
+      "testing",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "ant-design-ant-design",
+    "repo": "ant-design/ant-design",
+    "name": "ant-design",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "An enterprise-class UI design language and React UI library",
+    "trigger": "Dipakai saat proyek butuh ui, docs, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (ant-design/ant-design); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i antd",
+    "stars": 100542,
+    "updated_at": "2026-12-10T21:11:21Z",
+    "tags": [
+      "ui",
+      "docs",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "mantinedev-mantine",
+    "repo": "mantinedev/mantine",
+    "name": "mantine",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A fully featured React components library",
+    "trigger": "Dipakai saat proyek butuh ui, state, charts di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (mantinedev/mantine); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 32098,
+    "updated_at": "2026-12-10T21:10:44Z",
+    "tags": [
+      "ui",
+      "state",
+      "charts",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "grommet-grommet",
+    "repo": "grommet/grommet",
+    "name": "grommet",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "a react-based framework that provides accessibility, modularity, responsiveness, and theming in a tidy package",
+    "trigger": "Dipakai saat proyek butuh ui, a11y, forms di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (grommet/grommet); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i grommet",
+    "stars": 8351,
+    "updated_at": "2026-12-10T17:46:08Z",
+    "tags": [
+      "ui",
+      "a11y",
+      "forms",
+      "animation",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "primer-react",
+    "repo": "primer/react",
+    "name": "react",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "An implementation of GitHub's Primer Design System using React",
+    "trigger": "Dipakai saat proyek butuh ui, a11y, charts di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (primer/react); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 3952,
+    "updated_at": "2026-12-10T09:07:12Z",
+    "tags": [
+      "ui",
+      "a11y",
+      "charts",
+      "testing",
+      "copy"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "carbon-design-system-carbon",
+    "repo": "carbon-design-system/carbon",
+    "name": "carbon",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A design system built by IBM",
+    "trigger": "Dipakai saat proyek butuh ui, animation, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (carbon-design-system/carbon); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 9684,
+    "updated_at": "2026-12-10T09:55:57Z",
+    "tags": [
+      "ui",
+      "animation",
+      "copy",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "adobe-react-spectrum",
+    "repo": "adobe/react-spectrum",
+    "name": "react-spectrum",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "A collection of libraries and tools that help you build adaptive, accessible, and robust user experiences.",
+    "trigger": "Dipakai saat proyek butuh ui, a11y, forms di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (adobe/react-spectrum); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 16125,
+    "updated_at": "2026-12-10T19:31:52Z",
+    "tags": [
+      "ui",
+      "a11y",
+      "forms",
+      "state",
+      "testing"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "heroui-inc-heroui",
+    "repo": "heroui-inc/heroui",
+    "name": "heroui",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "🚀 Beautiful, fast and modern React UI library. (Previously NextUI)",
+    "trigger": "Dipakai saat proyek butuh ui, docs, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (heroui-inc/heroui); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 31401,
+    "updated_at": "2026-12-10T18:52:27Z",
+    "tags": [
+      "ui",
+      "docs",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "saadeghi-daisyui",
+    "repo": "saadeghi/daisyui",
+    "name": "daisyui",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "🌼 🌼 🌼 🌼 🌼  The most popular, free and open-source Tailwind CSS component library",
+    "trigger": "Dipakai saat proyek butuh ui, styling, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (saadeghi/daisyui); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 43163,
+    "updated_at": "2026-12-11T00:15:34Z",
+    "tags": [
+      "ui",
+      "styling",
+      "copy",
+      "docs",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "themesberg-flowbite",
+    "repo": "themesberg/flowbite",
+    "name": "flowbite",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Open-source UI component library and front-end development framework based on Tailwind CSS",
+    "trigger": "Dipakai saat proyek butuh ui, state, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (themesberg/flowbite); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i flowbite",
+    "stars": 9413,
+    "updated_at": "2026-12-10T18:39:54Z",
+    "tags": [
+      "ui",
+      "state",
+      "testing",
+      "copy",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "tremorlabs-tremor",
+    "repo": "tremorlabs/tremor",
+    "name": "tremor",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "Copy & Paste React components to build modern web applications. ",
+    "trigger": "Dipakai saat proyek butuh ui, charts, a11y di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (tremorlabs/tremor); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 3779,
+    "updated_at": "2026-12-10T10:23:59Z",
+    "tags": [
+      "ui",
+      "charts",
+      "a11y",
+      "copy",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "argyleink-open-props",
+    "repo": "argyleink/open-props",
+    "name": "open-props",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "CSS custom properties to help accelerate adaptive and consistent design.",
+    "trigger": "Dipakai saat proyek butuh styling, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (argyleink/open-props); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i open-props",
+    "stars": 5602,
+    "updated_at": "2026-12-10T18:15:50Z",
+    "tags": [
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "twbs-bootstrap",
+    "repo": "twbs/bootstrap",
+    "name": "bootstrap",
+    "kind": "library",
+    "status": "auto",
+    "collection": "mobile-app",
+    "summary": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+    "trigger": "Dipakai saat proyek butuh ui, testing, copy di web dan mobile dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (twbs/bootstrap); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i bootstrap",
+    "stars": 175185,
+    "updated_at": "2026-12-11T01:10:22Z",
+    "tags": [
+      "ui",
+      "testing",
+      "copy",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "jgthms-bulma",
+    "repo": "jgthms/bulma",
+    "name": "bulma",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Modern CSS framework based on Flexbox",
+    "trigger": "Dipakai saat proyek butuh ui, layout, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (jgthms/bulma); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i bulma",
+    "stars": 50019,
+    "updated_at": "2026-12-10T16:37:00Z",
+    "tags": [
+      "ui",
+      "layout",
+      "copy",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "animate-css-animate-css",
+    "repo": "animate-css/animate.css",
+    "name": "animate.css",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "🍿 A cross-browser library of CSS animations. As easy to use as an easy thing.",
+    "trigger": "Dipakai saat proyek butuh animation, ui, layout di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (animate-css/animate.css); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i animate.css",
+    "stars": 83128,
+    "updated_at": "2026-12-10T12:06:17Z",
+    "tags": [
+      "animation",
+      "ui",
+      "layout",
+      "a11y",
+      "forms"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "ianlunn-hover",
+    "repo": "IanLunn/Hover",
+    "name": "Hover",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A collection of CSS3 powered hover effects to be applied to links, buttons, logos, SVG, featured images and so on. Easily apply to your own elements, modify or just use for inspiration. Available in CSS, Sass, and LESS.",
+    "trigger": "Dipakai saat proyek butuh animation, icons, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (IanLunn/Hover); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i hover.css",
+    "stars": 29412,
+    "updated_at": "2026-12-10T09:09:02Z",
+    "tags": [
+      "animation",
+      "icons",
+      "copy",
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "emotion-js-emotion",
+    "repo": "emotion-js/emotion",
+    "name": "emotion",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "👩‍🎤 CSS-in-JS library designed for high performance style composition",
+    "trigger": "Dipakai saat proyek butuh styling, forms, animation di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (emotion-js/emotion); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 18043,
+    "updated_at": "2026-12-10T19:42:36Z",
+    "tags": [
+      "styling",
+      "forms",
+      "animation",
+      "charts",
+      "copy"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "styled-components-styled-components",
+    "repo": "styled-components/styled-components",
+    "name": "styled-components",
+    "kind": "library",
+    "status": "auto",
+    "collection": "mobile-app",
+    "summary": "Fast, expressive styling for React. Server components, client components, streaming SSR, React Native—one API.",
+    "trigger": "Dipakai saat proyek butuh styling, ui, docs di web dan mobile dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (styled-components/styled-components); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 41043,
+    "updated_at": "2026-12-10T11:51:27Z",
+    "tags": [
+      "styling",
+      "ui",
+      "docs",
+      "build",
+      "web"
+    ],
+    "platforms": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "postcss-postcss",
+    "repo": "postcss/postcss",
+    "name": "postcss",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "Transforming styles with JS plugins",
+    "trigger": "Dipakai saat proyek butuh styling, build, a11y di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (postcss/postcss); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i postcss",
+    "stars": 28976,
+    "updated_at": "2026-12-10T16:24:54Z",
+    "tags": [
+      "styling",
+      "build",
+      "a11y",
+      "forms",
+      "testing"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "sass-dart-sass",
+    "repo": "sass/dart-sass",
+    "name": "dart-sass",
+    "kind": "library",
+    "status": "auto",
+    "collection": "mobile-app",
+    "summary": "The reference implementation of Sass, written in Dart.",
+    "trigger": "Dipakai saat proyek butuh styling, layout, build di web dan mobile dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (sass/dart-sass); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "flutter pub add sass",
+    "stars": 4243,
+    "updated_at": "2026-12-09T09:32:42Z",
+    "tags": [
+      "styling",
+      "layout",
+      "build",
+      "web",
+      "mobile"
+    ],
+    "platforms": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ariakit-ariakit",
+    "repo": "ariakit/ariakit",
+    "name": "ariakit",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "Toolkit with accessible components, styles, and examples for your next web app",
+    "trigger": "Dipakai saat proyek butuh ui, a11y, styling di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (ariakit/ariakit); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 8681,
+    "updated_at": "2026-12-10T19:55:58Z",
+    "tags": [
+      "ui",
+      "a11y",
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "downshift-js-downshift",
+    "repo": "downshift-js/downshift",
+    "name": "downshift",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "🏎 A set of primitives to build simple, flexible, WAI-ARIA compliant React autocomplete, combobox or select dropdown components.",
+    "trigger": "Dipakai saat proyek butuh ui, a11y, layout di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (downshift-js/downshift); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i downshift",
+    "stars": 12304,
+    "updated_at": "2026-12-09T23:41:53Z",
+    "tags": [
+      "ui",
+      "a11y",
+      "layout",
+      "forms",
+      "charts"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "focus-trap-focus-trap",
+    "repo": "focus-trap/focus-trap",
+    "name": "focus-trap",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "Trap focus within a DOM node.",
+    "trigger": "Dipakai saat proyek butuh a11y, ui, styling di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (focus-trap/focus-trap); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i focus-trap",
+    "stars": 1563,
+    "updated_at": "2026-12-06T10:58:58Z",
+    "tags": [
+      "a11y",
+      "ui",
+      "styling",
+      "build",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "dequelabs-axe-core",
+    "repo": "dequelabs/axe-core",
+    "name": "axe-core",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "Accessibility engine for automated Web UI testing",
+    "trigger": "Dipakai saat proyek butuh a11y, testing, ui di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (dequelabs/axe-core); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i axe-core",
+    "stars": 8005,
+    "updated_at": "2026-12-11T01:01:31Z",
+    "tags": [
+      "a11y",
+      "testing",
+      "ui",
+      "charts",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "jsx-eslint-eslint-plugin-jsx-a11y",
+    "repo": "jsx-eslint/eslint-plugin-jsx-a11y",
+    "name": "eslint-plugin-jsx-a11y",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "Static AST checker for a11y rules on JSX elements.",
+    "trigger": "Dipakai saat proyek butuh a11y, testing, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (jsx-eslint/eslint-plugin-jsx-a11y); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i eslint-plugin-jsx-a11y",
+    "stars": 3632,
+    "updated_at": "2026-12-07T01:28:52Z",
+    "tags": [
+      "a11y",
+      "testing",
+      "docs",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "pa11y-pa11y",
+    "repo": "pa11y/pa11y",
+    "name": "pa11y",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "Pa11y is your automated accessibility testing pal",
+    "trigger": "Dipakai saat proyek butuh a11y, testing, build di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (pa11y/pa11y); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i pa11y",
+    "stars": 4611,
+    "updated_at": "2026-12-08T01:38:27Z",
+    "tags": [
+      "a11y",
+      "testing",
+      "build",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "alphagov-accessible-autocomplete",
+    "repo": "alphagov/accessible-autocomplete",
+    "name": "accessible-autocomplete",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "An autocomplete component, built to be accessible.",
+    "trigger": "Dipakai saat proyek butuh a11y, forms, ui di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (alphagov/accessible-autocomplete); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i accessible-autocomplete",
+    "stars": 962,
+    "updated_at": "2026-11-19T20:18:33Z",
+    "tags": [
+      "a11y",
+      "forms",
+      "ui",
+      "testing",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "alphagov-govuk-frontend",
+    "repo": "alphagov/govuk-frontend",
+    "name": "govuk-frontend",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "GOV.UK Frontend contains the code you need to start building a user interface for government platforms and services.",
+    "trigger": "Dipakai saat proyek butuh ui, a11y, forms di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (alphagov/govuk-frontend); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1487,
+    "updated_at": "2026-12-10T09:07:18Z",
+    "tags": [
+      "ui",
+      "a11y",
+      "forms",
+      "testing",
+      "copy"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "uswds-uswds",
+    "repo": "uswds/uswds",
+    "name": "uswds",
+    "kind": "library",
+    "status": "auto",
+    "collection": "mobile-app",
+    "summary": "The U.S. Web Design System helps the federal government build fast, accessible, mobile-friendly websites.",
+    "trigger": "Dipakai saat proyek butuh ui, a11y, state di web dan mobile dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (uswds/uswds); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i @uswds/uswds",
+    "stars": 7260,
+    "updated_at": "2026-12-10T09:07:16Z",
+    "tags": [
+      "ui",
+      "a11y",
+      "state",
+      "copy",
+      "docs"
+    ],
+    "platforms": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "lucide-icons-lucide",
+    "repo": "lucide-icons/lucide",
+    "name": "lucide",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects. ",
+    "trigger": "Dipakai saat proyek butuh icons, ui, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (lucide-icons/lucide); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 26432,
+    "updated_at": "2026-12-11T01:01:26Z",
+    "tags": [
+      "icons",
+      "ui",
+      "docs",
+      "build",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "tabler-tabler-icons",
+    "repo": "tabler/tabler-icons",
+    "name": "tabler-icons",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A set of over 6500 free MIT-licensed high-quality SVG icons for you to use in your web projects.",
+    "trigger": "Dipakai saat proyek butuh icons, ui, layout di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (tabler/tabler-icons); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 22995,
+    "updated_at": "2026-12-11T00:52:12Z",
+    "tags": [
+      "icons",
+      "ui",
+      "layout",
+      "testing",
+      "copy"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "feathericons-feather",
+    "repo": "feathericons/feather",
+    "name": "feather",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Simply beautiful open-source icons",
+    "trigger": "Dipakai saat proyek butuh icons, layout, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (feathericons/feather); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i feather-icons",
+    "stars": 26047,
+    "updated_at": "2026-12-10T09:40:31Z",
+    "tags": [
+      "icons",
+      "layout",
+      "copy",
+      "styling",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "fortawesome-font-awesome",
+    "repo": "FortAwesome/Font-Awesome",
+    "name": "Font-Awesome",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "The iconic SVG, font, and CSS toolkit",
+    "trigger": "Dipakai saat proyek butuh icons, ui, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (FortAwesome/Font-Awesome); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 77075,
+    "updated_at": "2026-12-11T00:54:20Z",
+    "tags": [
+      "icons",
+      "ui",
+      "copy",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "simple-icons-simple-icons",
+    "repo": "simple-icons/simple-icons",
+    "name": "simple-icons",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "SVG icons for popular brands",
+    "trigger": "Dipakai saat proyek butuh icons, forms, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (simple-icons/simple-icons); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i simple-icons",
+    "stars": 26358,
+    "updated_at": "2026-12-11T01:12:45Z",
+    "tags": [
+      "icons",
+      "forms",
+      "testing",
+      "copy",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "tailwindlabs-heroicons",
+    "repo": "tailwindlabs/heroicons",
+    "name": "heroicons",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A set of free MIT-licensed high-quality SVG icons for UI development.",
+    "trigger": "Dipakai saat proyek butuh icons, ui, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (tailwindlabs/heroicons); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i heroicons",
+    "stars": 23937,
+    "updated_at": "2026-12-10T12:19:46Z",
+    "tags": [
+      "icons",
+      "ui",
+      "testing",
+      "copy",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "ionic-team-ionicons",
+    "repo": "ionic-team/ionicons",
+    "name": "ionicons",
+    "kind": "library",
+    "status": "auto",
+    "collection": "mobile-app",
+    "summary": "Premium hand-crafted icons built by Ionic, for Ionic apps and web apps everywhere 🌎",
+    "trigger": "Dipakai saat proyek butuh icons, ui, web di web dan mobile dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (ionic-team/ionicons); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i ionicons",
+    "stars": 18288,
+    "updated_at": "2026-12-10T15:34:54Z",
+    "tags": [
+      "icons",
+      "ui",
+      "web",
+      "mobile"
+    ],
+    "platforms": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "phosphor-icons-web",
+    "repo": "phosphor-icons/web",
+    "name": "web",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A flexible icon family for the web",
+    "trigger": "Dipakai saat proyek butuh icons, forms, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (phosphor-icons/web); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i @phosphor-icons/web",
+    "stars": 535,
+    "updated_at": "2026-12-09T10:32:53Z",
+    "tags": [
+      "icons",
+      "forms",
+      "docs",
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "chartjs-chart-js",
+    "repo": "chartjs/Chart.js",
+    "name": "Chart.js",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Simple HTML5 Charts using the <canvas> tag",
+    "trigger": "Dipakai saat proyek butuh charts, testing, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (chartjs/Chart.js); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i chart.js",
+    "stars": 67867,
+    "updated_at": "2026-12-10T17:37:48Z",
+    "tags": [
+      "charts",
+      "testing",
+      "docs",
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "recharts-recharts",
+    "repo": "recharts/recharts",
+    "name": "recharts",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Redefined chart library built with React and D3",
+    "trigger": "Dipakai saat proyek butuh charts, ui, forms di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (recharts/recharts); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i recharts",
+    "stars": 27911,
+    "updated_at": "2026-12-11T00:06:56Z",
+    "tags": [
+      "charts",
+      "ui",
+      "forms",
+      "animation",
+      "testing"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "d3-d3",
+    "repo": "d3/d3",
+    "name": "d3",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Bring data to life with SVG, Canvas and HTML. :bar_chart::chart_with_upwards_trend::tada:",
+    "trigger": "Dipakai saat proyek butuh charts, state, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (d3/d3); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i d3",
+    "stars": 114117,
+    "updated_at": "2026-12-11T01:23:32Z",
+    "tags": [
+      "charts",
+      "state",
+      "docs",
+      "build",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "apache-echarts",
+    "repo": "apache/echarts",
+    "name": "echarts",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Apache ECharts is a powerful, interactive charting and data visualization library for browser",
+    "trigger": "Dipakai saat proyek butuh charts, testing, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (apache/echarts); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i echarts",
+    "stars": 67926,
+    "updated_at": "2026-12-11T00:33:40Z",
+    "tags": [
+      "charts",
+      "testing",
+      "copy",
+      "styling",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "plotly-plotly-js",
+    "repo": "plotly/plotly.js",
+    "name": "plotly.js",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Open-source JavaScript charting library behind Plotly and Dash",
+    "trigger": "Dipakai saat proyek butuh charts, animation, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (plotly/plotly.js); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i plotly.js",
+    "stars": 18407,
+    "updated_at": "2026-12-10T17:52:57Z",
+    "tags": [
+      "charts",
+      "animation",
+      "copy",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "highcharts-highcharts",
+    "repo": "highcharts/highcharts",
+    "name": "highcharts",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Highcharts JS, the JavaScript charting framework",
+    "trigger": "Dipakai saat proyek butuh charts, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (highcharts/highcharts); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 12508,
+    "updated_at": "2026-12-10T18:10:05Z",
+    "tags": [
+      "charts",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "airbnb-visx",
+    "repo": "airbnb/visx",
+    "name": "visx",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "🐯 visx | visualization components",
+    "trigger": "Dipakai saat proyek butuh charts, ui, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (airbnb/visx); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 21138,
+    "updated_at": "2026-12-10T22:06:05Z",
+    "tags": [
+      "charts",
+      "ui",
+      "docs",
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "plouc-nivo",
+    "repo": "plouc/nivo",
+    "name": "nivo",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "nivo provides a rich set of dataviz components, built on top of the awesome d3 and React libraries",
+    "trigger": "Dipakai saat proyek butuh charts, ui, animation di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (plouc/nivo); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 14149,
+    "updated_at": "2026-12-10T12:11:55Z",
+    "tags": [
+      "charts",
+      "ui",
+      "animation",
+      "copy",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "leeoniya-uplot",
+    "repo": "leeoniya/uPlot",
+    "name": "uPlot",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "📈 A small, fast chart for time series, lines, areas, ohlc & bars",
+    "trigger": "Dipakai saat proyek butuh charts, forms, animation di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (leeoniya/uPlot); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i uplot",
+    "stars": 10713,
+    "updated_at": "2026-12-10T18:47:09Z",
+    "tags": [
+      "charts",
+      "forms",
+      "animation",
+      "testing",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "observablehq-plot",
+    "repo": "observablehq/plot",
+    "name": "plot",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A concise API for exploratory data visualization implementing a layered grammar of graphics",
+    "trigger": "Dipakai saat proyek butuh charts, docs, styling di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (observablehq/plot); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i @observablehq/plot",
+    "stars": 5456,
+    "updated_at": "2026-12-10T02:39:07Z",
+    "tags": [
+      "charts",
+      "docs",
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "apexcharts-apexcharts-js",
+    "repo": "apexcharts/apexcharts.js",
+    "name": "apexcharts.js",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "📊 Interactive JavaScript Charts built on SVG",
+    "trigger": "Dipakai saat proyek butuh charts, docs, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (apexcharts/apexcharts.js); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i apexcharts",
+    "stars": 15201,
+    "updated_at": "2026-12-10T09:20:47Z",
+    "tags": [
+      "charts",
+      "docs",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "motiondivision-motion",
+    "repo": "motiondivision/motion",
+    "name": "motion",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A modern animation library for React and JavaScript",
+    "trigger": "Dipakai saat proyek butuh animation, forms, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (motiondivision/motion); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 36261,
+    "updated_at": "2026-12-11T00:26:48Z",
+    "tags": [
+      "animation",
+      "forms",
+      "copy",
+      "docs",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "greensock-gsap",
+    "repo": "greensock/GSAP",
+    "name": "GSAP",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.",
+    "trigger": "Dipakai saat proyek butuh animation, a11y, forms di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (greensock/GSAP); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i gsap",
+    "stars": 32117,
+    "updated_at": "2026-12-11T01:50:09Z",
+    "tags": [
+      "animation",
+      "a11y",
+      "forms",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "juliangarnier-anime",
+    "repo": "juliangarnier/anime",
+    "name": "anime",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "JavaScript animation engine",
+    "trigger": "Dipakai saat proyek butuh animation, styling, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (juliangarnier/anime); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i animejs",
+    "stars": 75646,
+    "updated_at": "2026-12-11T01:49:06Z",
+    "tags": [
+      "animation",
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "airbnb-lottie-web",
+    "repo": "airbnb/lottie-web",
+    "name": "lottie-web",
+    "kind": "library",
+    "status": "auto",
+    "collection": "mobile-app",
+    "summary": "Render After Effects animations natively on Web, Android and iOS, and React Native. http://airbnb.io/lottie/",
+    "trigger": "Dipakai saat proyek butuh animation, state, copy di web dan mobile dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (airbnb/lottie-web); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i lottie-web",
+    "stars": 32865,
+    "updated_at": "2026-12-11T01:43:06Z",
+    "tags": [
+      "animation",
+      "state",
+      "copy",
+      "docs",
+      "build"
+    ],
+    "platforms": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "mojs-mojs",
+    "repo": "mojs/mojs",
+    "name": "mojs",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "The motion graphics toolbelt for the web",
+    "trigger": "Dipakai saat proyek butuh animation, ui, charts di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (mojs/mojs); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i @mojs/core",
+    "stars": 18982,
+    "updated_at": "2026-12-10T14:49:52Z",
+    "tags": [
+      "animation",
+      "ui",
+      "charts",
+      "copy",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "mrdoob-three-js",
+    "repo": "mrdoob/three.js",
+    "name": "three.js",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "JavaScript 3D Library.",
+    "trigger": "Dipakai saat proyek butuh animation, layout, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (mrdoob/three.js); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i three",
+    "stars": 120843,
+    "updated_at": "2026-12-11T01:17:00Z",
+    "tags": [
+      "animation",
+      "layout",
+      "docs",
+      "styling",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "pmndrs-react-three-fiber",
+    "repo": "pmndrs/react-three-fiber",
+    "name": "react-three-fiber",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "🇨🇭 A React renderer for Three.js",
+    "trigger": "Dipakai saat proyek butuh animation, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (pmndrs/react-three-fiber); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 34265,
+    "updated_at": "2026-12-10T19:02:11Z",
+    "tags": [
+      "animation",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "pmndrs-drei",
+    "repo": "pmndrs/drei",
+    "name": "drei",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "🥉 useful helpers for react-three-fiber",
+    "trigger": "Dipakai saat proyek butuh animation, ui, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (pmndrs/drei); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 10252,
+    "updated_at": "2026-12-10T17:23:12Z",
+    "tags": [
+      "animation",
+      "ui",
+      "docs",
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "pmndrs-zustand",
+    "repo": "pmndrs/zustand",
+    "name": "zustand",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "🐻 Bear necessities for state management in React",
+    "trigger": "Dipakai saat proyek butuh state, animation, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (pmndrs/zustand); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 59265,
+    "updated_at": "2026-12-11T01:46:35Z",
+    "tags": [
+      "state",
+      "animation",
+      "testing",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "reduxjs-redux-toolkit",
+    "repo": "reduxjs/redux-toolkit",
+    "name": "redux-toolkit",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "The official, opinionated, batteries-included toolset for efficient Redux development",
+    "trigger": "Dipakai saat proyek butuh state, copy, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (reduxjs/redux-toolkit); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 11249,
+    "updated_at": "2026-12-10T14:27:31Z",
+    "tags": [
+      "state",
+      "copy",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "mobxjs-mobx",
+    "repo": "mobxjs/mobx",
+    "name": "mobx",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Simple, scalable state management.",
+    "trigger": "Dipakai saat proyek butuh state, docs, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (mobxjs/mobx); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 28205,
+    "updated_at": "2026-12-10T14:31:07Z",
+    "tags": [
+      "state",
+      "docs",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "pmndrs-jotai",
+    "repo": "pmndrs/jotai",
+    "name": "jotai",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "👻 Primitive and flexible state management for React",
+    "trigger": "Dipakai saat proyek butuh state, testing, styling di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (pmndrs/jotai); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i jotai",
+    "stars": 21475,
+    "updated_at": "2026-12-10T13:45:03Z",
+    "tags": [
+      "state",
+      "testing",
+      "styling",
+      "build",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "statelyai-xstate",
+    "repo": "statelyai/xstate",
+    "name": "xstate",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "State machines, statecharts, and actors for complex logic",
+    "trigger": "Dipakai saat proyek butuh state, animation, charts di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (statelyai/xstate); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 30632,
+    "updated_at": "2026-12-10T21:50:29Z",
+    "tags": [
+      "state",
+      "animation",
+      "charts",
+      "copy",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "tanstack-query",
+    "repo": "TanStack/query",
+    "name": "query",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "🤖 Powerful asynchronous state management, server-state utilities and data fetching for the web. TS/JS, React Query, Solid Query, Svelte Query and Vue Query.",
+    "trigger": "Dipakai saat proyek butuh state, layout, charts di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (TanStack/query); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 50903,
+    "updated_at": "2026-12-11T01:46:33Z",
+    "tags": [
+      "state",
+      "layout",
+      "charts",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "tanstack-table",
+    "repo": "TanStack/table",
+    "name": "table",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "🤖 Headless UI for building powerful tables & datagrids for TS/JS -  React-Table, Vue-Table, Solid-Table, Svelte-Table",
+    "trigger": "Dipakai saat proyek butuh ui, layout, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (TanStack/table); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 28782,
+    "updated_at": "2026-12-10T19:02:09Z",
+    "tags": [
+      "ui",
+      "layout",
+      "testing",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "immerjs-immer",
+    "repo": "immerjs/immer",
+    "name": "immer",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Create the next immutable state by mutating the current one",
+    "trigger": "Dipakai saat proyek butuh state, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (immerjs/immer); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i immer",
+    "stars": 28999,
+    "updated_at": "2026-12-10T15:30:25Z",
+    "tags": [
+      "state",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "nanostores-nanostores",
+    "repo": "nanostores/nanostores",
+    "name": "nanostores",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A tiny (340 bytes) state manager for React/RN/Preact/Vue/Svelte with many atomic tree-shakable stores",
+    "trigger": "Dipakai saat proyek butuh state, ui, animation di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (nanostores/nanostores); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i nanostores",
+    "stars": 7808,
+    "updated_at": "2026-12-10T19:11:16Z",
+    "tags": [
+      "state",
+      "ui",
+      "animation",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "preactjs-signals",
+    "repo": "preactjs/signals",
+    "name": "signals",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Manage state with style in every framework",
+    "trigger": "Dipakai saat proyek butuh state, ui, forms di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (preactjs/signals); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 4508,
+    "updated_at": "2026-12-08T20:19:26Z",
+    "tags": [
+      "state",
+      "ui",
+      "forms",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "effector-effector",
+    "repo": "effector/effector",
+    "name": "effector",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Business logic with ease ☄️",
+    "trigger": "Dipakai saat proyek butuh state, icons, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (effector/effector); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 4853,
+    "updated_at": "2026-12-06T12:24:52Z",
+    "tags": [
+      "state",
+      "icons",
+      "testing",
+      "copy",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "react-hook-form-react-hook-form",
+    "repo": "react-hook-form/react-hook-form",
+    "name": "react-hook-form",
+    "kind": "library",
+    "status": "auto",
+    "collection": "mobile-app",
+    "summary": "📋 React Hooks for form state management and validation (Web + React Native)",
+    "trigger": "Dipakai saat proyek butuh forms, state, docs di web dan mobile dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (react-hook-form/react-hook-form); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i react-hook-form",
+    "stars": 44938,
+    "updated_at": "2026-12-10T18:12:10Z",
+    "tags": [
+      "forms",
+      "state",
+      "docs",
+      "styling",
+      "build"
+    ],
+    "platforms": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "jaredpalmer-formik",
+    "repo": "jaredpalmer/formik",
+    "name": "formik",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Build forms in React, without the tears 😭 ",
+    "trigger": "Dipakai saat proyek butuh forms, ui, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (jaredpalmer/formik); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 34297,
+    "updated_at": "2026-12-10T12:11:59Z",
+    "tags": [
+      "forms",
+      "ui",
+      "docs",
+      "build",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "colinhacks-zod",
+    "repo": "colinhacks/zod",
+    "name": "zod",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "TypeScript-first schema validation with static type inference",
+    "trigger": "Dipakai saat proyek butuh forms, docs, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (colinhacks/zod); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 44680,
+    "updated_at": "2026-12-11T01:46:38Z",
+    "tags": [
+      "forms",
+      "docs",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "jquense-yup",
+    "repo": "jquense/yup",
+    "name": "yup",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Dead simple Object schema validation",
+    "trigger": "Dipakai saat proyek butuh forms, testing, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (jquense/yup); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i yup",
+    "stars": 23647,
+    "updated_at": "2026-12-10T15:43:22Z",
+    "tags": [
+      "forms",
+      "testing",
+      "docs",
+      "build",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "open-circle-valibot",
+    "repo": "open-circle/valibot",
+    "name": "valibot",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "The modular and type safe schema library for validating structural data 🤖",
+    "trigger": "Dipakai saat proyek butuh forms, docs, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (open-circle/valibot); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 9224,
+    "updated_at": "2026-12-11T01:46:37Z",
+    "tags": [
+      "forms",
+      "docs",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "react-react",
+    "repo": "react/react",
+    "name": "react",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "The library for web and native user interfaces.",
+    "trigger": "Dipakai saat proyek butuh ui, state, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (react/react); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 252512,
+    "updated_at": "2026-12-11T01:18:30Z",
+    "tags": [
+      "ui",
+      "state",
+      "testing",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "vuejs-core",
+    "repo": "vuejs/core",
+    "name": "core",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "🖖 Vue.js is a progressive, incrementally-adoptable JavaScript framework for building UI on the web.",
+    "trigger": "Dipakai saat proyek butuh ui, layout, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (vuejs/core); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 55223,
+    "updated_at": "2026-12-11T00:59:48Z",
+    "tags": [
+      "ui",
+      "layout",
+      "copy",
+      "docs",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "sveltejs-svelte",
+    "repo": "sveltejs/svelte",
+    "name": "svelte",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "web development for the rest of us",
+    "trigger": "Dipakai saat proyek butuh ui, forms, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (sveltejs/svelte); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 90285,
+    "updated_at": "2026-12-10T23:44:07Z",
+    "tags": [
+      "ui",
+      "forms",
+      "docs",
+      "build",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "solidjs-solid",
+    "repo": "solidjs/solid",
+    "name": "solid",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A declarative, efficient, and flexible JavaScript library for building user interfaces.",
+    "trigger": "Dipakai saat proyek butuh ui, forms, state di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (solidjs/solid); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 37133,
+    "updated_at": "2026-12-10T19:08:16Z",
+    "tags": [
+      "ui",
+      "forms",
+      "state",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "withastro-astro",
+    "repo": "withastro/astro",
+    "name": "astro",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "The web framework for content-driven websites.",
+    "trigger": "Dipakai saat proyek butuh build, ui, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (withastro/astro); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 64692,
+    "updated_at": "2026-12-11T00:44:57Z",
+    "tags": [
+      "build",
+      "ui",
+      "testing",
+      "copy",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "vercel-next-js",
+    "repo": "vercel/next.js",
+    "name": "next.js",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "The React Framework",
+    "trigger": "Dipakai saat proyek butuh build, ui, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (vercel/next.js); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 144059,
+    "updated_at": "2026-12-11T01:04:08Z",
+    "tags": [
+      "build",
+      "ui",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "nuxt-nuxt",
+    "repo": "nuxt/nuxt",
+    "name": "nuxt",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "The full-stack Vue framework.",
+    "trigger": "Dipakai saat proyek butuh build, layout, forms di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (nuxt/nuxt); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 61208,
+    "updated_at": "2026-12-11T01:17:45Z",
+    "tags": [
+      "build",
+      "layout",
+      "forms",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "vitejs-vite",
+    "repo": "vitejs/vite",
+    "name": "vite",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Next generation frontend tooling. It's fast!",
+    "trigger": "Dipakai saat proyek butuh build, docs, styling di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (vitejs/vite); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 84592,
+    "updated_at": "2026-12-11T00:36:14Z",
+    "tags": [
+      "build",
+      "docs",
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "storybookjs-storybook",
+    "repo": "storybookjs/storybook",
+    "name": "storybook",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation",
+    "trigger": "Dipakai saat proyek butuh ui, testing, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (storybookjs/storybook); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 91961,
+    "updated_at": "2026-12-11T01:12:29Z",
+    "tags": [
+      "ui",
+      "testing",
+      "docs",
+      "styling",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "vitest-dev-vitest",
+    "repo": "vitest-dev/vitest",
+    "name": "vitest",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Next generation testing framework powered by Vite.",
+    "trigger": "Dipakai saat proyek butuh testing, forms, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (vitest-dev/vitest); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 17733,
+    "updated_at": "2026-12-10T23:40:30Z",
+    "tags": [
+      "testing",
+      "forms",
+      "docs",
+      "build",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "jestjs-jest",
+    "repo": "jestjs/jest",
+    "name": "jest",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Delightful JavaScript Testing.",
+    "trigger": "Dipakai saat proyek butuh testing, docs, styling di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (jestjs/jest); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 45487,
+    "updated_at": "2026-12-10T15:47:48Z",
+    "tags": [
+      "testing",
+      "docs",
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "microsoft-playwright",
+    "repo": "microsoft/playwright",
+    "name": "playwright",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. ",
+    "trigger": "Dipakai saat proyek butuh testing, ui, forms di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (microsoft/playwright); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 102291,
+    "updated_at": "2026-12-11T00:06:57Z",
+    "tags": [
+      "testing",
+      "ui",
+      "forms",
+      "docs",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "cypress-io-cypress",
+    "repo": "cypress-io/cypress",
+    "name": "cypress",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Fast, easy and reliable testing for anything that runs in a browser.",
+    "trigger": "Dipakai saat proyek butuh testing, ui, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (cypress-io/cypress); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 51082,
+    "updated_at": "2026-12-10T18:13:14Z",
+    "tags": [
+      "testing",
+      "ui",
+      "copy",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "testing-library-react-testing-library",
+    "repo": "testing-library/react-testing-library",
+    "name": "react-testing-library",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "🐐 Simple and complete React DOM testing utilities that encourage good testing practices.",
+    "trigger": "Dipakai saat proyek butuh testing, copy, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (testing-library/react-testing-library); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i @testing-library/react",
+    "stars": 19706,
+    "updated_at": "2026-12-10T12:01:18Z",
+    "tags": [
+      "testing",
+      "copy",
+      "docs",
+      "build",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "prettier-prettier",
+    "repo": "prettier/prettier",
+    "name": "prettier",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Prettier is an opinionated code formatter.",
+    "trigger": "Dipakai saat proyek butuh docs, forms, charts di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (prettier/prettier); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i prettier",
+    "stars": 52801,
+    "updated_at": "2026-12-10T20:27:46Z",
+    "tags": [
+      "docs",
+      "forms",
+      "charts",
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "eslint-eslint",
+    "repo": "eslint/eslint",
+    "name": "eslint",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Find and fix problems in your JavaScript code.",
+    "trigger": "Dipakai saat proyek butuh testing, copy, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (eslint/eslint); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i eslint",
+    "stars": 27713,
+    "updated_at": "2026-12-10T15:47:53Z",
+    "tags": [
+      "testing",
+      "copy",
+      "docs",
+      "build",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "biomejs-biome",
+    "repo": "biomejs/biome",
+    "name": "biome",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.",
+    "trigger": "Dipakai saat proyek butuh build, forms, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (biomejs/biome); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 26424,
+    "updated_at": "2026-12-10T23:58:58Z",
+    "tags": [
+      "build",
+      "forms",
+      "testing",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "stylelint-stylelint",
+    "repo": "stylelint/stylelint",
+    "name": "stylelint",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "A mighty CSS linter that helps you avoid errors and enforce conventions.",
+    "trigger": "Dipakai saat proyek butuh styling, layout, forms di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (stylelint/stylelint); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "npm i stylelint",
+    "stars": 11575,
+    "updated_at": "2026-12-08T01:42:23Z",
+    "tags": [
+      "styling",
+      "layout",
+      "forms",
+      "charts",
+      "testing"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "mdx-js-mdx",
+    "repo": "mdx-js/mdx",
+    "name": "mdx",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "Markdown for the component era",
+    "trigger": "Dipakai saat proyek butuh docs, ui, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (mdx-js/mdx); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 19888,
+    "updated_at": "2026-12-10T19:42:00Z",
+    "tags": [
+      "docs",
+      "ui",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "remarkjs-remark",
+    "repo": "remarkjs/remark",
+    "name": "remark",
+    "kind": "library",
+    "status": "auto",
+    "collection": "web-frontend",
+    "summary": "markdown processor powered by plugins part of the @unifiedjs collective",
+    "trigger": "Dipakai saat proyek butuh docs, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (remarkjs/remark); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 9054,
+    "updated_at": "2026-12-10T12:14:11Z",
+    "tags": [
+      "docs",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "meta-docusaurus",
+    "repo": "meta/docusaurus",
+    "name": "docusaurus",
+    "kind": "library",
+    "status": "auto",
+    "collection": "komponen-aksesibel",
+    "summary": "Easy to maintain open source documentation websites.",
+    "trigger": "Dipakai saat proyek butuh docs, a11y, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (meta/docusaurus); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 66893,
+    "updated_at": "2026-12-11T00:10:40Z",
+    "tags": [
+      "docs",
+      "a11y",
+      "testing",
+      "styling",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "wheresryan22-anatomy",
+    "repo": "wheresryan22/anatomy",
+    "name": "anatomy",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter, a lock), with many small precise solid parts, four-tone sh",
+    "trigger": "Dipakai saat proyek butuh ui, animation, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (wheresryan22/anatomy); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 31129,
+    "updated_at": "2026-12-11T02:03:17Z",
+    "tags": [
+      "ui",
+      "animation",
+      "testing",
+      "build",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "guillaumemeyer-watermarks-remover",
+    "repo": "guillaumemeyer/watermarks-remover",
+    "name": "watermarks-remover",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "A privacy-first app that strips AI watermarks from content you own.",
+    "trigger": "Dipakai saat proyek butuh testing, copy, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (guillaumemeyer/watermarks-remover); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 30177,
+    "updated_at": "2026-12-11T02:10:46Z",
+    "tags": [
+      "testing",
+      "copy",
+      "docs",
+      "styling",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "chuspeeism-dashi-ppt-skill",
+    "repo": "chuspeeism/dashi-ppt-skill",
+    "name": "dashi-ppt-skill",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "mobile-app",
+    "summary": "An AI-agent skill that generates browser-editable presentations from multiple visual themes, exportable to HTML, PDF, and PPTX.",
+    "trigger": "Dipakai saat proyek butuh docs, styling, agent-skill di mobile dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (chuspeeism/dashi-ppt-skill); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 11748,
+    "updated_at": "2026-12-11T01:39:13Z",
+    "tags": [
+      "docs",
+      "styling",
+      "agent-skill",
+      "mobile"
+    ],
+    "platforms": [
+      "mobile"
+    ]
+  },
+  {
+    "id": "op7418-guizang-social-card-skill",
+    "repo": "op7418/guizang-social-card-skill",
+    "name": "guizang-social-card-skill",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "Generate Guizang-style social card image sets, Live Photo motion cards, material-first Live Photo puzzle layouts, triple Live Photo collages, long-video-to-Live-Photo treatments, and WeChat official account cover pairs from articles, script",
+    "trigger": "Dipakai saat proyek butuh layout, forms, animation di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (op7418/guizang-social-card-skill); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 8478,
+    "updated_at": "2026-12-10T22:49:56Z",
+    "tags": [
+      "layout",
+      "forms",
+      "animation",
+      "testing",
+      "copy"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "qingyuna-answer-me-with-html",
+    "repo": "QingYunA/answer-me-with-html",
+    "name": "answer-me-with-html",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Answer me with HTML — an agent skill that answers hard questions with a one-page HTML you can actually read. 让 AI Agent 用一页 HTML 回答复杂问题。",
+    "trigger": "Dipakai saat proyek butuh testing, docs, styling di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (QingYunA/answer-me-with-html); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 6918,
+    "updated_at": "2026-12-11T01:49:06Z",
+    "tags": [
+      "testing",
+      "docs",
+      "styling",
+      "build",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "wiltodelta-remove-ai-watermarks",
+    "repo": "wiltodelta/remove-ai-watermarks",
+    "name": "remove-ai-watermarks",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "Remove visible and invisible AI watermarks from images and video, clean supported audio watermarks, and strip AI provenance metadata. Python library, CLI, and agent skill for SynthID, C2PA, and other AI marks. By Victor Kuznetsov.",
+    "trigger": "Dipakai saat proyek butuh forms, animation, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (wiltodelta/remove-ai-watermarks); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 6708,
+    "updated_at": "2026-12-11T01:01:23Z",
+    "tags": [
+      "forms",
+      "animation",
+      "copy",
+      "build",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "sergebulaev-linkedin-skills",
+    "repo": "sergebulaev/linkedin-skills",
+    "name": "linkedin-marketing",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "Plan, draft, audit, and publish LinkedIn posts and comments. Use when the user wants to write a viral LinkedIn post, draft a comment or reply on any LinkedIn post URL, audit a draft against 2026 algorithm heuristics, remove AI tells, extrac",
+    "trigger": "Dipakai saat proyek butuh forms, state, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (sergebulaev/linkedin-skills); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 6525,
+    "updated_at": "2026-12-11T00:45:53Z",
+    "tags": [
+      "forms",
+      "state",
+      "testing",
+      "copy",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "arekejoker-qwen21-nsfw-pose-skill",
+    "repo": "Arekejoker/qwen21-nsfw-pose-skill",
+    "name": "qwen21-nsfw-pose",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Use when generating sexy/NSFW or posed images with local Qwen-Image 2.1 — pose/NSFW LoRAs (tawsLoRa femaledVaginus, TheseAlpacas, posture-v3), pose transfer from an existing image, exact pose control via VNCCS PoseStudio 3D pose library, se",
+    "trigger": "Dipakai saat proyek butuh animation, charts, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (Arekejoker/qwen21-nsfw-pose-skill); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 5438,
+    "updated_at": "2026-12-11T01:50:33Z",
+    "tags": [
+      "animation",
+      "charts",
+      "docs",
+      "build",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "zju-real-easel",
+    "repo": "ZJU-REAL/Easel",
+    "name": "Easel",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "An open-source AI agent for social media — discover trends, create content, publish everywhere, and learn what works across Xiaohongshu, Douyin, Zhihu, Bilibili, and more.🎨一个开源的 AI 社交媒体智能体——发现热点趋势、创作内容、一键发布至各大平台，并学习分析哪些内容真正有效，覆盖小红书、抖音、知乎、哔",
+    "trigger": "Dipakai saat proyek butuh copy, docs, styling di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (ZJU-REAL/Easel); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 5335,
+    "updated_at": "2026-12-11T02:05:26Z",
+    "tags": [
+      "copy",
+      "docs",
+      "styling",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "manavarya09-design-extract",
+    "repo": "Manavarya09/design-extract",
+    "name": "design-extract",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "Extract any website's complete design system with one command. DTCG tokens, semantic+primitive+composite, MCP server for Claude Code/Cursor/Windsurf, multi-platform emitters (iOS SwiftUI, Android Compose, Flutter, WordPress), Tailwind v4, F",
+    "trigger": "Dipakai saat proyek butuh ui, a11y, forms di mobile dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (Manavarya09/design-extract); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 5304,
+    "updated_at": "2026-12-11T00:56:29Z",
+    "tags": [
+      "ui",
+      "a11y",
+      "forms",
+      "testing",
+      "copy"
+    ],
+    "platforms": [
+      "mobile"
+    ]
+  },
+  {
+    "id": "feitangyuan-onetake",
+    "repo": "feitangyuan/onetake",
+    "name": "onetake",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Make short product / skill motion videos (10–30 s, narrated demos up to ~60 s) as a single HTML composition rendered frame by frame with motion blur and sound, without HyperFrames or Remotion. Use for 动效短片/产品宣传片/发布视频/launch video/promo/teas",
+    "trigger": "Dipakai saat proyek butuh ui, layout, forms di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (feitangyuan/onetake); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 5113,
+    "updated_at": "2026-12-11T02:09:19Z",
+    "tags": [
+      "ui",
+      "layout",
+      "forms",
+      "animation",
+      "charts"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "0xnyk-council-of-high-intelligence",
+    "repo": "0xNyk/council-of-high-intelligence",
+    "name": "council",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Convene the Council of High Intelligence — multi-persona deliberation with historical thinkers for deeper analysis of complex problems.",
+    "trigger": "Dipakai saat proyek butuh state, build, agent-skill di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (0xNyk/council-of-high-intelligence); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 4954,
+    "updated_at": "2026-12-10T23:26:48Z",
+    "tags": [
+      "state",
+      "build",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "isjiamu-gzh-design-skill",
+    "repo": "isjiamu/gzh-design-skill",
+    "name": "gzh-design",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "微信公众号文章排版引擎，将 Markdown 转换为可直接粘贴到公众号编辑器的 HTML。主题风格从 references/theme-index.md 注册的自定义主题库中选取，自动章节编号、关键词下划线标记、引言卡片、目录导航、代码块、图片/GIF、作者签名。支持 Markdown / Word(.docx) / PDF / 纯文本输入（非 Markdown 先自动归一化），也支持\"一键自动排版\"（自动推断结构+选主题），还支持根据用户描述/参考图生成自定义主题组件库并保",
+    "trigger": "Dipakai saat proyek butuh ui, forms, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (isjiamu/gzh-design-skill); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 4607,
+    "updated_at": "2026-12-11T01:10:21Z",
+    "tags": [
+      "ui",
+      "forms",
+      "docs",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "jangviktor-web-nihaixia",
+    "repo": "jangviktor-web/nihaixia",
+    "name": "nihaixia",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "倪海厦（1954-2012）台湾中医师，经方派代表人物，汉唐中医创始人。核心心智模型：六经辨证、阳气论、经典至上、经方为主。决策启发式：先辨六经再选方、阳气不足先扶阳、经典原方最可靠。触发词：倪海厦、海厦视角、中医倪海厦、经方思维、倪海厦会怎么看、倪师。知识库覆盖：伤寒论条文补齐（太阳下篇+阳明篇，modules/13）+伤寒论129条全（modules/01）+金匮23篇+黄帝内经72篇+针灸教程+神农本草经374种+天纪+1257例全量结构化医案+243例分类叙事医案+梁",
+    "trigger": "Dipakai saat proyek butuh styling, agent-skill, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (jangviktor-web/nihaixia); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 4505,
+    "updated_at": "2026-12-11T01:37:53Z",
+    "tags": [
+      "styling",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "yanliudesign-mono-color-skill",
+    "repo": "yanliudesign/mono-color-skill",
+    "name": "mono-color",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "Generate original one-ink or controlled two-ink editorial images from any theme, sentence, article idea, object, or reference photo. Always use this skill when the user asks for 单色海报、双色印刷、单色调视觉、蓝色/绿色孔版印刷、risograph、网点照片、复古或当代编辑排版、zine poster",
+    "trigger": "Dipakai saat proyek butuh layout, forms, state di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (yanliudesign/mono-color-skill); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 3817,
+    "updated_at": "2026-12-11T00:03:13Z",
+    "tags": [
+      "layout",
+      "forms",
+      "state",
+      "charts",
+      "copy"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "sybil-solutions-inference-optimisation-skill",
+    "repo": "sybil-solutions/inference-optimisation-skill",
+    "name": "inference-optimisation-skill",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization",
+    "trigger": "Dipakai saat proyek butuh styling, build, agent-skill di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (sybil-solutions/inference-optimisation-skill); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 3349,
+    "updated_at": "2026-12-11T01:59:32Z",
+    "tags": [
+      "styling",
+      "build",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "oil-oil-oil-motion",
+    "repo": "oil-oil/oil-motion",
+    "name": "oil-motion",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "把 AI 生成或已有的视频、序列帧变成随滚动、指针、拖动、触摸、设备方向、音频、数据或状态变化的网页动画：设计动作方向，生成关键帧与视频，整理成图集或视频，编译时间轴并接入运行时。用户需要角色转向、产品拆解、镜头穿越、一镜到底转场，或要清理、抠色、补帧、压缩绿幕视频与雪碧图时使用。不用于纯 CSS、JS、SVG、Lottie 或实时 3D 就能完成的界面过渡与微交互（交给普通前端实现），也不用于独立成片剪辑、单张配图或静态页面。",
+    "trigger": "Dipakai saat proyek butuh ui, forms, state di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (oil-oil/oil-motion); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 3312,
+    "updated_at": "2026-12-11T01:42:48Z",
+    "tags": [
+      "ui",
+      "forms",
+      "state",
+      "animation",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "mrgediao-shuorenhua",
+    "repo": "MrGeDiao/shuorenhua",
+    "name": "shuorenhua",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "说人话｜中文优先的去 AI 味改写 skill：保事实、分场景、改完可直接发。Chinese-first rewrite skill for Codex / Claude Code / Cursor / ChatGPT — removes AI tone, preserves facts.",
+    "trigger": "Dipakai saat proyek butuh copy, docs, styling di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (MrGeDiao/shuorenhua); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 3032,
+    "updated_at": "2026-12-11T02:03:39Z",
+    "tags": [
+      "copy",
+      "docs",
+      "styling",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "astro-han-karpathy-llm-wiki",
+    "repo": "Astro-Han/karpathy-llm-wiki",
+    "name": "karpathy-llm-wiki",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Use when building or maintaining a personal LLM-powered knowledge base. Triggers: ingesting sources into a wiki, querying wiki knowledge, linting wiki quality, 'add to wiki', 'what do I know about', or any mention of 'LLM wiki' or 'Karpathy",
+    "trigger": "Dipakai saat proyek butuh a11y, forms, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (Astro-Han/karpathy-llm-wiki); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 2904,
+    "updated_at": "2026-12-11T01:30:54Z",
+    "tags": [
+      "a11y",
+      "forms",
+      "testing",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "learnprompt-awesome-seedance",
+    "repo": "LearnPrompt/awesome-seedance",
+    "name": "awesome-seedance",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "🎬 Evidence-led Seedance 2.5 / 2.0 prompt library: 1000+ cases traced to original posts, 490+ cross-model retest runs, 27 copy-ready templates, 80+ installable AI-video Skills. Synced daily from goodcase.ai. EN / 中文 / 日本語.",
+    "trigger": "Dipakai saat proyek butuh ui, testing, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (LearnPrompt/awesome-seedance); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 2825,
+    "updated_at": "2026-12-11T01:52:54Z",
+    "tags": [
+      "ui",
+      "testing",
+      "copy",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "kiterlin-anti-defensive-writing",
+    "repo": "Kiterlin/anti-defensive-writing",
+    "name": "anti-defensive-writing",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "Reduce defensive writing in drafts and revisions by removing unnecessary caveats, disclaimers, hedges, apology-like framing, negative self-limiting statements, and over-explanations while preserving necessary scope, accuracy, safety, legal,",
+    "trigger": "Dipakai saat proyek butuh state, animation, charts di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (Kiterlin/anti-defensive-writing); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 2617,
+    "updated_at": "2026-12-11T01:50:20Z",
+    "tags": [
+      "state",
+      "animation",
+      "charts",
+      "copy",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "denissergeevitch-agents-best-practices",
+    "repo": "DenisSergeevitch/agents-best-practices",
+    "name": "agents-best-practices",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "Use this skill when designing, generating an MVP blueprint for, auditing, troubleshooting, refactoring, or explaining an agentic harness for any domain. Covers provider-neutral agent architecture for OpenAI, Anthropic, and OpenAI-compatible",
+    "trigger": "Dipakai saat proyek butuh state, copy, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (DenisSergeevitch/agents-best-practices); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 2458,
+    "updated_at": "2026-12-10T18:04:36Z",
+    "tags": [
+      "state",
+      "copy",
+      "docs",
+      "build",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "gitkb-meta",
+    "repo": "gitkb/meta",
+    "name": "meta",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Meta makes multi-repo architectures feel like monorepos — without the downsides of monorepos.",
+    "trigger": "Dipakai saat proyek butuh state, charts, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (gitkb/meta); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 2375,
+    "updated_at": "2026-12-11T02:08:46Z",
+    "tags": [
+      "state",
+      "charts",
+      "docs",
+      "build",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "can4hou6joeng4-boss-agent-cli",
+    "repo": "can4hou6joeng4/boss-agent-cli",
+    "name": "boss-agent-cli",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "A schema-driven BOSS Zhipin CLI and MCP harness with structured JSON, resumable workflows, and platform-risk stop controls.",
+    "trigger": "Dipakai saat proyek butuh forms, animation, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (can4hou6joeng4/boss-agent-cli); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 2354,
+    "updated_at": "2026-12-11T01:46:46Z",
+    "tags": [
+      "forms",
+      "animation",
+      "docs",
+      "styling",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "pyang5166-gbro-collage-broll",
+    "repo": "pyang5166/gbro-collage-broll",
+    "name": "gbro-collage-broll",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "将约 5 秒口播文稿、观点句或抽象概念做成高级 editorial halftone paper-collage / 半调纸拼贴 B-roll。用户说“collage b-roll”“纸拼贴 b-roll”“半调拼贴”“拼贴风格配画面”“用这段文稿做拼贴动画”“gbro-collage-broll”，或希望把一句文稿转成拼贴视觉隐喻时，必须使用此 skill。强制采用三阶段审批：先只提视觉隐喻，用户确认后才生成彩色拼贴静帧，静帧再次确认后才默认调用 Gemini Omni F",
+    "trigger": "Dipakai saat proyek butuh layout, charts, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (pyang5166/gbro-collage-broll); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 2135,
+    "updated_at": "2026-12-11T01:57:54Z",
+    "tags": [
+      "layout",
+      "charts",
+      "copy",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "oil-oil-beautify-github-readme",
+    "repo": "oil-oil/beautify-github-readme",
+    "name": "beautify-github-readme",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "README design skill for Claude Code & Codex. 帮你把 GitHub README 做得好看又好懂。",
+    "trigger": "Dipakai saat proyek butuh ui, animation, icons di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (oil-oil/beautify-github-readme); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 2076,
+    "updated_at": "2026-12-10T13:48:26Z",
+    "tags": [
+      "ui",
+      "animation",
+      "icons",
+      "docs",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "liangdabiao-ecom-details-image",
+    "repo": "liangdabiao/ecom-details-image",
+    "name": "ecom-details-image",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Create visual concepts, image-generation prompts, and optional AI-generated images for product hero images, marketing creatives, social posts, ads, ecommerce PDP visuals, and general visual design tasks. Use when the user asks for visual st",
+    "trigger": "Dipakai saat proyek butuh styling, build, agent-skill di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (liangdabiao/ecom-details-image); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 2057,
+    "updated_at": "2026-12-11T01:40:09Z",
+    "tags": [
+      "styling",
+      "build",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "jimliu-baocut",
+    "repo": "JimLiu/baocut",
+    "name": "baocut",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "BaoCut: an AI video agent with an editable timeline. Transcribe, subtitle, translate, dub, cut and animate.",
+    "trigger": "Dipakai saat proyek butuh animation, icons, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (JimLiu/baocut); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1974,
+    "updated_at": "2026-12-11T01:11:08Z",
+    "tags": [
+      "animation",
+      "icons",
+      "copy",
+      "docs",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "mex-memory-mex",
+    "repo": "mex-memory/mex",
+    "name": "mex",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Team memory for engineers and their AI agents. Lives in your repo. Shared through Git.",
+    "trigger": "Dipakai saat proyek butuh animation, charts, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (mex-memory/mex); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1808,
+    "updated_at": "2026-12-10T08:22:10Z",
+    "tags": [
+      "animation",
+      "charts",
+      "docs",
+      "styling",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "lyra81604-zhengxi-views",
+    "repo": "lyra81604/zhengxi-views",
+    "name": "zhengxi-views",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "郑希观点库——基于易方达基金经理郑希 2012–2026 年全部公开观点原文语料，外加从语料蒸馏、有本人原话佐证的郑希投资方法的可溯源 research skill。能做： (1) 溯源问答——他怎么看 AI算力/光通信/新能源/半导体/ROE 等，引用其原话作答； (2) 讲解他的投资方法/框架/选股逻辑；(3) 前瞻应用——用他的方法分析当下任意主题/行业/个股，语料没谈过也能据框架推演； (4) 风格化点评——用他季报/手记的口吻写市场点评、季度展望； (5) 言行对照",
+    "trigger": "Dipakai saat proyek butuh docs, agent-skill, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (lyra81604/zhengxi-views); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1790,
+    "updated_at": "2026-12-10T14:55:24Z",
+    "tags": [
+      "docs",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "viettranx-3dviz-pro-max",
+    "repo": "viettranx/3dviz-pro-max",
+    "name": "3dviz-pro-max",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Agent skill for creative 3D visualization: turn an idea into a Three.js/Blender scene worth exploring. Claude Code + Codex plugin, 223 recipes, 440 knowledge records, 22 proved kits, 37 runnable studies.",
+    "trigger": "Dipakai saat proyek butuh ui, animation, charts di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (viettranx/3dviz-pro-max); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1712,
+    "updated_at": "2026-12-11T01:00:03Z",
+    "tags": [
+      "ui",
+      "animation",
+      "charts",
+      "testing",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "patrickchugh-terravision",
+    "repo": "patrickchugh/terravision",
+    "name": "terravision",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Cloud architecture diagrams in both directions: AI prompt or JSON to diagram, diagram to Terraform via MCP server, and Terraform to diagram via CLI or CI/CD. Using Official AWS, Azure and GCP icons.",
+    "trigger": "Dipakai saat proyek butuh a11y, forms, state di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (patrickchugh/terravision); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1708,
+    "updated_at": "2026-12-10T14:42:09Z",
+    "tags": [
+      "a11y",
+      "forms",
+      "state",
+      "icons",
+      "testing"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "mikehasa-golive-skill",
+    "repo": "mikehasa/golive-skill",
+    "name": "golive-skill",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Take your agent-built product live: hosting, database, domain, email, payments — on your own accounts. Open-source Agent Skill + zero-dependency Node CLI: detect → plan → approve → apply → verify. No GoLive account, backend or telemetry.",
+    "trigger": "Dipakai saat proyek butuh forms, state, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (mikehasa/golive-skill); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1678,
+    "updated_at": "2026-12-10T20:48:30Z",
+    "tags": [
+      "forms",
+      "state",
+      "testing",
+      "docs",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "zhoushoujianwork-easyeda-agent",
+    "repo": "zhoushoujianwork/easyeda-agent",
+    "name": "easyeda-agent",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "嘉立创 EDA 专业版（EasyEDA Pro）开源 AI 自动化：原理图、PCB 布局布线与工程检查，支持 CLI / Agent Skill / MCP。配套 EdaDesk Desktop 内测版可下载体验。Open-source AI schematic and PCB automation for EasyEDA Pro.",
+    "trigger": "Dipakai saat proyek butuh forms, icons, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (zhoushoujianwork/easyeda-agent); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1495,
+    "updated_at": "2026-12-11T02:00:51Z",
+    "tags": [
+      "forms",
+      "icons",
+      "testing",
+      "docs",
+      "build"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "wuji-labs-nopua",
+    "repo": "wuji-labs/nopua",
+    "name": "nopua",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "The anti-PUA. Drives AI with wisdom, trust, and inner motivation instead of fear and threats. Activates on: task failed 2+ times, about to give up, suggesting user do it manually, blaming environment unverified, stuck in loops, passive beha",
+    "trigger": "Dipakai saat proyek butuh testing, build, agent-skill di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (wuji-labs/nopua); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1403,
+    "updated_at": "2026-12-09T04:29:58Z",
+    "tags": [
+      "testing",
+      "build",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "reticlehq-reticle",
+    "repo": "reticlehq/reticle",
+    "name": "reticle",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Proof for what your AI agent does. Reticle drives the real app, in the browser or on the desktop, and returns pass, fail or cannot tell, with the evidence.",
+    "trigger": "Dipakai saat proyek butuh state, testing, build di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (reticlehq/reticle); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1354,
+    "updated_at": "2026-12-11T00:49:46Z",
+    "tags": [
+      "state",
+      "testing",
+      "build",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "agents-universe-agents-universe",
+    "repo": "agents-universe/agents-universe",
+    "name": "agents-universe",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "不是问答机器人，而是能真正干活的数字分身。共享智能体，共享项目上下文，让项目所有成员一起协同工作。同时智能体会像人一样通过资料或者工作抽象和总结经验到项目上下文中",
+    "trigger": "Dipakai saat proyek butuh docs, build, agent-skill di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (agents-universe/agents-universe); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1143,
+    "updated_at": "2026-12-11T01:09:16Z",
+    "tags": [
+      "docs",
+      "build",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "hujjun-mcd-saver-strategist",
+    "repo": "hujjun/mcd-saver-strategist",
+    "name": "mcd-saver-strategist",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "麦当劳省钱点餐助手（麦门精算师）｜麦当劳优惠券组合优化 Skill：拉取麦当劳菜单与全部可用优惠券，算出最省的点餐组合，巨无霸套餐 ¥47 → ¥21.9（省 53%）。McDonalds MCP（麦当劳 MCP）coupon optimizer · McDonalds China MCP Server · Agent Skill for WorkBuddy · 麦当劳程序员创意开发大赛参赛作品",
+    "trigger": "Dipakai saat proyek butuh state, charts, testing di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (hujjun/mcd-saver-strategist); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1126,
+    "updated_at": "2026-12-10T07:46:58Z",
+    "tags": [
+      "state",
+      "charts",
+      "testing",
+      "docs",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "sergebulaev-instagram-skills",
+    "repo": "sergebulaev/instagram-skills",
+    "name": "instagram-marketing",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "Plan, draft, audit, and publish content for Instagram. Use when the user wants to write a caption with a first-125-char hook, plan a slide-by-slide carousel, reverse-engineer the hook from a viral Reel or carousel, size hashtags the 2026 wa",
+    "trigger": "Dipakai saat proyek butuh layout, forms, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (sergebulaev/instagram-skills); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 1031,
+    "updated_at": "2026-12-10T20:20:12Z",
+    "tags": [
+      "layout",
+      "forms",
+      "copy",
+      "build",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "modoojunko-awesome-novel-agent",
+    "repo": "modoojunko/awesome-novel-agent",
+    "name": "awesome-novel",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "和 AI 协作写小说的工作流系统。9 个 agent 协作完成从设定到归档的完整写作流程。入口检测 → 初始化/迁移 → 交 novel-agent 调度。适用场景：从零写新小说、导入已有小说。",
+    "trigger": "Dipakai saat proyek butuh forms, copy, build di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (modoojunko/awesome-novel-agent); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 913,
+    "updated_at": "2026-12-10T23:44:03Z",
+    "tags": [
+      "forms",
+      "copy",
+      "build",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "s1dashu-director",
+    "repo": "s1dashu/director",
+    "name": "director",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "导演并制作多类型视频，从创意、研究、剧本、视觉开发、人物与声音设计、分镜和生成 Prompt，一直推进到素材生成、任务追踪与交付。适用于 Storytime Animation、Animated Explainer 与 Cinematic Drama，三个 Mode 均已完成实际作品验证。尚未建立专属 Mode 的类型不得冒充已支持流程。",
+    "trigger": "Dipakai saat proyek butuh animation, styling, build di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (s1dashu/director); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 900,
+    "updated_at": "2026-12-09T09:20:13Z",
+    "tags": [
+      "animation",
+      "styling",
+      "build",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "ythx-101-live-panel-skill",
+    "repo": "ythx-101/live-panel-skill",
+    "name": "live-panel",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Build a terminal-style, always-running animated architecture diagram (a \"live panel\") from a JSON config and render it to an mp4. Use when the user wants a system, agent or org architecture diagram that looks like a monitoring dashboard in ",
+    "trigger": "Dipakai saat proyek butuh forms, state, animation di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (ythx-101/live-panel-skill); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 886,
+    "updated_at": "2026-12-10T11:43:34Z",
+    "tags": [
+      "forms",
+      "state",
+      "animation",
+      "charts",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "oxylabs-agent-skills",
+    "repo": "oxylabs/agent-skills",
+    "name": "agent-skills",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "Official Agent skills of Oxylabs products",
+    "trigger": "Dipakai saat proyek butuh state, charts, copy di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (oxylabs/agent-skills); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 865,
+    "updated_at": "2026-12-09T15:35:05Z",
+    "tags": [
+      "state",
+      "charts",
+      "copy",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "gadicc-yahoo-finance2",
+    "repo": "gadicc/yahoo-finance2",
+    "name": "yahoo-finance2",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "Unofficial API for Yahoo Finance with CLI, MCP and Agent Skill",
+    "trigger": "Dipakai saat proyek butuh testing, copy, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (gadicc/yahoo-finance2); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 819,
+    "updated_at": "2026-12-09T22:43:20Z",
+    "tags": [
+      "testing",
+      "copy",
+      "docs",
+      "build",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "avdlee-rocketsimapp",
+    "repo": "AvdLee/RocketSimApp",
+    "name": "RocketSimApp",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "mobile-app",
+    "summary": "RocketSim — 30+ tools for Xcode's iOS Simulator. Testing, debugging, network monitoring, captures, accessibility, app actions, and AI agent automation via the RocketSim CLI. Used by 80k+ developers.",
+    "trigger": "Dipakai saat proyek butuh ui, a11y, state di mobile dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (AvdLee/RocketSimApp); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 819,
+    "updated_at": "2026-12-05T15:43:52Z",
+    "tags": [
+      "ui",
+      "a11y",
+      "state",
+      "testing",
+      "docs"
+    ],
+    "platforms": [
+      "mobile"
+    ]
+  },
+  {
+    "id": "sloemo01-diorama",
+    "repo": "sloemo01/diorama",
+    "name": "diorama",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Full long-form guide for detailed rotatable Three.js dioramas. Narrative scenes are scene-first with no educational UI unless requested. Classic pixel, stroked-toon and pixel+stroke are rendering choices, not educational modes. Explanatory ",
+    "trigger": "Dipakai saat proyek butuh ui, state, animation di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (sloemo01/diorama); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 815,
+    "updated_at": "2026-12-10T17:27:49Z",
+    "tags": [
+      "ui",
+      "state",
+      "animation",
+      "docs",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "learnwithu-mingli-master",
+    "repo": "learnwithu/mingli-master",
+    "name": "命理解读师",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "紫微斗数命盘解读 V2：输入生辰信息，精确排盘并生成可视化命盘解读报告（HTML）。支持格局量化仪表盘、空宫借星标记、流年时空压力热力表，双主题（典藏/赛博）可切换。融合紫微三合派、中州派和手相互证的方法论。当用户提到算命、命盘、紫微斗数、排盘、命理、八字、运势、看命、生辰分析时触发。也适用于用户说「帮我看看命盘」「算一下」「排个盘」「看看运势」的场景。即使用户只是说「帮我分析一下我的性格/事业/感情」，只要上下文暗示需要命理分析，也应该触发。",
+    "trigger": "Dipakai saat proyek butuh charts, docs, agent-skill di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (learnwithu/mingli-master); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 806,
+    "updated_at": "2026-12-10T05:05:13Z",
+    "tags": [
+      "charts",
+      "docs",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "kharmanskyi-open-steps",
+    "repo": "kharmanskyi/open-steps",
+    "name": "open-steps",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Plain-language agent skills for Claude Code, Codex, Cursor and Gemini CLI: honest session reports, straight verdicts, steps you can follow. MIT.",
+    "trigger": "Dipakai saat proyek butuh docs, build, agent-skill di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (kharmanskyi/open-steps); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 796,
+    "updated_at": "2026-12-11T00:58:30Z",
+    "tags": [
+      "docs",
+      "build",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "dongshuyan-compass-skills",
+    "repo": "dongshuyan/compass-skills",
+    "name": "compass-skills",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "司南：个性化 AI 任务总控 Skills 系统 /COMPASS: Personal Alignment Skills OS for AI Agents",
+    "trigger": "Dipakai saat proyek butuh copy, docs, styling di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (dongshuyan/compass-skills); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 773,
+    "updated_at": "2026-12-08T15:34:10Z",
+    "tags": [
+      "copy",
+      "docs",
+      "styling",
+      "build",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "zhulinsen-alphasift",
+    "repo": "ZhuLinsen/alphasift",
+    "name": "alphasift",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "全市场选股 Skill。Use when: 用户要按策略筛选 A 股、美股、港股、日股、韩股、台股或印度股票，列出可用策略，运行双低/放量突破/全球低估值等选股，或保存运行并做 T+N 后验评估。通过 alphasift CLI 或 Python 接口输出候选股票列表。",
+    "trigger": "Dipakai saat proyek butuh testing, agent-skill, web di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (ZhuLinsen/alphasift); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 739,
+    "updated_at": "2026-12-11T00:19:30Z",
+    "tags": [
+      "testing",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "hruiccc-ruic-card-skill",
+    "repo": "HRuiCcc/RuiC-card-skill",
+    "name": "RuiC-card-skill",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Generate interactive 3D holographic collectible-card websites from a user description or reference image, using layered artwork, Blender and Three.js. Includes project-local Blender installation, reusable parallax materials and browser veri",
+    "trigger": "Dipakai saat proyek butuh layout, animation, charts di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (HRuiCcc/RuiC-card-skill); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 733,
+    "updated_at": "2026-12-10T13:45:28Z",
+    "tags": [
+      "layout",
+      "animation",
+      "charts",
+      "testing",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "joeseesun-qiaomu-design",
+    "repo": "joeseesun/qiaomu-design",
+    "name": "qiaomu-design",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "为页面、组件和产品界面提供设计诊断、四方向可视化预览、设计系统编译、实现与视觉 QA， 也创作与修改微信公众号封面、B站封面、YouTube 缩略图、小绿书配图和小红书封面，按平台检查裁切与可读性。 在用户要求从零设计、重设计、优化 UI/UX、审查界面、建立设计系统、参考某种风格， 或创作公众号封面、设计公号头图、修改微信文章封面、制作 B站封面、YouTube 封面、小绿书配图、小红书配图时使用； 不用于只改业务逻辑、纯文案润色或与界面无关的普通编码。默认由当前 Code",
+    "trigger": "Dipakai saat proyek butuh ui, forms, animation di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (joeseesun/qiaomu-design); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 704,
+    "updated_at": "2026-12-10T11:41:24Z",
+    "tags": [
+      "ui",
+      "forms",
+      "animation",
+      "charts",
+      "styling"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "aldefy-compose-skill",
+    "repo": "aldefy/compose-skill",
+    "name": "compose-skill",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "Jetpack Compose Agent Skill — AI-powered coding guidance with actual androidx/androidx source code receipts. Works with Claude Code, Codex CLI, Gemini CLI, Cursor, Copilot, Windsurf, and more.",
+    "trigger": "Dipakai saat proyek butuh a11y, forms, state di mobile dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (aldefy/compose-skill); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 610,
+    "updated_at": "2026-12-10T07:16:05Z",
+    "tags": [
+      "a11y",
+      "forms",
+      "state",
+      "icons",
+      "copy"
+    ],
+    "platforms": [
+      "mobile"
+    ]
+  },
+  {
+    "id": "abubakrchan-product-launch-motion",
+    "repo": "AbubakrChan/product-launch-motion",
+    "name": "product-launch-motion",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Use when asked to make a launch video, product film, motion design piece, UI motion reel, Dribbble-style UI animation or animated brand/logo sting — anything rendered to MP4 from HTML with a cursor, morphing UI, springs, beat-synced music a",
+    "trigger": "Dipakai saat proyek butuh ui, state, animation di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (AbubakrChan/product-launch-motion); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 603,
+    "updated_at": "2026-12-11T00:25:41Z",
+    "tags": [
+      "ui",
+      "state",
+      "animation",
+      "charts",
+      "testing"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "yanliudesign-offer-toolkit-skill",
+    "repo": "yanliudesign/offer-toolkit-skill",
+    "name": "offer-toolkit-skill",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "求职工具包。把「找岗位 → 签 offer」拆成六个独立子 skill：⓪ Job Hunt 批量发现岗位，① Job Description 解码具体 JD，② Resume 定向简历，③ BQ 准备行为面试，④ Offer Compare 对比多份 offer，⑤ Salary Negotiation 谈 package。任何求职相关请求（找工作、该不该投、改简历、准备面试、选 offer、谈薪）都从这里进，再路由到对应子 skill。关键词：求职, offer, car",
+    "trigger": "Dipakai saat proyek butuh ui, docs, build di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (yanliudesign/offer-toolkit-skill); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 595,
+    "updated_at": "2026-12-10T15:52:13Z",
+    "tags": [
+      "ui",
+      "docs",
+      "build",
+      "agent-skill",
+      "web"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "zekainie-universal-examprep-skill",
+    "repo": "ZeKaiNie/universal-examprep-skill",
+    "name": "universal-examprep-skill",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Exam Cram Coach · 跨会话记忆与讲义溯源防幻觉的极速备考教练 | AI exam-prep tutor for Claude Code, Cursor, Codex, Antigravity: teaches from slides with page citations, crops figures, quizzes with real homework, runs smoothly on small cheap models. 期末复习·考前突击·刷题·错",
+    "trigger": "Dipakai saat proyek butuh layout, a11y, forms di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (ZeKaiNie/universal-examprep-skill); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 592,
+    "updated_at": "2026-12-11T01:04:07Z",
+    "tags": [
+      "layout",
+      "a11y",
+      "forms",
+      "testing",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "yeje-cpu-seecut",
+    "repo": "YeJe-cpu/SeeCut",
+    "name": "SeeCut",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "copy-produk",
+    "summary": "An AI editor that watches its own cut: talking-head / AI-avatar video → auto-edited short video. 网感口播精剪：数字人/真人口播 → AI 自动精剪成网感动效短视频 → 可选剪映分层草稿",
+    "trigger": "Dipakai saat proyek butuh animation, copy, docs di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (YeJe-cpu/SeeCut); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 592,
+    "updated_at": "2026-12-10T18:49:12Z",
+    "tags": [
+      "animation",
+      "copy",
+      "docs",
+      "build",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
+  },
+  {
+    "id": "pluviobyte-saas-growth-agents",
+    "repo": "Pluviobyte/saas-growth-agents",
+    "name": "saas-growth-agents",
+    "kind": "skill",
+    "status": "auto",
+    "collection": "devtools-ai",
+    "summary": "Hand your SaaS growth chores to an agent: new-term radar, keyword-to-site discovery, competitor backlinks, directory submissions, plus a social analysis pack with a Douyin comments skill. Works with Grok Bot, Muse, Dot, Hermes, OpenClaw, Cl",
+    "trigger": "Dipakai saat proyek butuh icons, docs, styling di web dan repo ini jadi rujukan pasangnya.",
+    "before": "Memasang dari ingatan tanpa membuka repo-nya.",
+    "after": "Alamat dan perintah pasang diambil dari GitHub API (Pluviobyte/saas-growth-agents); kalau perintah tidak eksplisit, tulis \"Lihat README\".",
+    "manual_fix": "Belum diuji manual. Cocokkan versi di manifest proyek sebelum dipakai.",
+    "install": "Lihat README",
+    "stars": 589,
+    "updated_at": "2026-12-10T14:30:24Z",
+    "tags": [
+      "icons",
+      "docs",
+      "styling",
+      "build",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
   }
 ]
