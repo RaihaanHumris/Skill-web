@@ -17,6 +17,8 @@ export interface CatalogItem {
   install?: string;
   stars?: number;
   updated_at?: string;
+  tags?: string[];
+  platforms?: ('web' | 'mobile')[];
 }
 
 export const MAX_RACIKAN = 3;
@@ -26,23 +28,37 @@ export const COLLECTIONS: Record<string, { title: string; note: string }> = {
     title: 'UI anti AI slop',
     note: 'Skill yang menolak pola desain dan komentar hasil generate generik. Dua skill di sini menutupi area yang beririsan, jadi baca pemicunya sebelum memilih.',
   },
-  explainers: {
-    title: 'Penjelas visual',
-    note: 'Skill yang mengubah penjelasan menjadi gambar bertahap.',
+  'mobile-app': {
+    title: 'Aplikasi mobile',
+    note: 'Pustaka dan skill untuk React Native, Expo, dan Flutter.',
   },
-  'docs-and-writing': {
-    title: 'Dokumen dan tulisan',
-    note: 'Skill untuk menyunting naskah resmi dan merapikan format berkas.',
+  'komponen-aksesibel': {
+    title: 'Komponen aksesibel',
+    note: 'Komponen UI yang sudah memikirkan fokus, keyboard, dan pembaca layar.',
   },
-  'code-and-robotics': {
-    title: 'Kode dan robotika',
-    note: 'Skill dan pustaka untuk pekerjaan kode: PHP, WordPress, dan ROS 2.',
+  'copy-produk': {
+    title: 'Copy produk',
+    note: 'Skill untuk menulis dan menyunting teks produk.',
   },
-  'personal-ops': {
-    title: 'Operasional harian',
-    note: 'Skill yang menyentuh data pribadi. Kredensial dan isi berkas tetap urusan pemilik data.',
+  'web-frontend': {
+    title: 'Web frontend',
+    note: 'Pustaka web: styling, state, form, grafik, dan animasi.',
+  },
+  'devtools-ai': {
+    title: 'Devtools dan agen AI',
+    note: 'Alat build, uji, dan skill agen coding.',
+  },
+  'perlu-dicek': {
+    title: 'Perlu dicek',
+    note: 'Lolos verifikasi GitHub, tetapi alur pakainya belum diuji manual.',
   },
 };
+
+export const TAG_VOCAB = [
+  'ui', 'mobile', 'web', 'react-native', 'expo', 'flutter', 'layout', 'a11y',
+  'forms', 'state', 'animation', 'charts', 'icons', 'testing', 'copy', 'docs',
+  'agent-skill', 'styling', 'build',
+] as const;
 
 export const repoUrl = (repo: string) => `https://github.com/${repo}`;
 

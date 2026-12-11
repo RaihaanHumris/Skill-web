@@ -14,6 +14,14 @@ const recipeFiles = import.meta.glob('../../data/recipes.json', { eager: true })
 const recipes: Recipe[] = Object.values(recipeFiles)[0]?.default ?? [];
 const items = curatedJson as unknown as CatalogItem[];
 const example = items.find((item) => item.status === 'tested' && item.before && item.after);
+const examplePromptRules = ((example as (CatalogItem & { prompt_rules?: string[] }) | undefined)?.prompt_rules ?? [])
+  .filter((rule) => rule.trim())
+  .slice(0, 3);
+// Catalog data currently has no prompt_rules field; reuse the tested item's
+// own after text as one concrete rule rather than inventing extra instructions.
+const visibleExampleRules = examplePromptRules.length > 0
+  ? examplePromptRules
+  : example?.after ? [example.after] : [];
 
 const choices = recipes.length > 0
   ? recipes.slice(0, 4).map((recipe) => ({ title: recipe.title, ids: recipe.items.slice(0, MAX_RACIKAN) }))
@@ -112,19 +120,24 @@ const initialPreview = previews[0];
         <p>Pilih kasus, gabungkan maksimal tiga skill, dan periksa grup aturan yang bentrok.</p>
         <a href="/koleksi/ui-anti-ai-slop">Buka koleksi <span aria-hidden="true">↗</span></a>
       </article>
-      {example && <article class="bento-card bento-comparison" aria-labelledby="banding-title">
-        <div class="comparison-heading">
-          <span class="bento-index">DARI ITEM DIUJI · {example.name}</span>
-          <h2 id="banding-title">Dari permintaan singkat ke aturan kerja</h2>
-          <p class="trigger-quote">Pemicu: “{example.trigger}”</p>
-        </div>
-        <div class="comparison-columns">
-          <div class="specimen-before"><span class="label">Tanpa skill</span><p>{example.before}</p></div>
-          <div class="specimen-after"><span class="label">Pakai racikan</span><p>{example.after}</p></div>
-        </div>
-        <a class="comparison-detail" href={itemPath(example.id)}>Lihat contoh item <span aria-hidden="true">↗</span></a>
-      </article>}
     </section>
+    {example && <section class="home-comparison" aria-labelledby="banding-title">
+      <div class="comparison-heading">
+        <span class="bento-index">DARI ITEM DIUJI · {example.name}</span>
+        <h2 id="banding-title">Dari permintaan singkat ke aturan kerja</h2>
+        <p class="trigger-quote">Pemicu: “{example.trigger}”</p>
+      </div>
+      <div class="comparison-columns">
+        <div class="specimen-before"><span class="label">Tanpa skill</span><p>{example.before}</p></div>
+        <div class="specimen-after">
+          <span class="label">Pakai racikan</span><p>{example.summary}</p>
+          {visibleExampleRules.length > 0 && <ul class="specimen-rules" aria-label="Aturan konkret dari item diuji">
+            {visibleExampleRules.map((rule) => <li>{rule}</li>)}
+          </ul>}
+        </div>
+      </div>
+      <a class="comparison-detail" href={itemPath(example.id)}>Lihat contoh item <span aria-hidden="true">↗</span></a>
+    </section>}
   </div>
 
   <script define:vars={{ previews }}>
@@ -168,4 +181,82 @@ const initialPreview = previews[0];
       });
     });
   </script>
+  <style>
+    .home-page .home-hero {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+      gap: clamp(1.5rem, 3vw, 2.75rem);
+      border-bottom: 2px solid #262a33;
+      padding-bottom: clamp(2rem, 4vw, 3.25rem);
+    }
+    .home-page .home-copy { grid-column: span 7; min-width: 0; }
+    .home-page .home-preview { grid-column: span 5; min-width: 0; }
+    .home-page .hero-prompt-panel { max-height: min(27rem, calc(100svh - 9rem)); overflow: hidden; }
+    .home-page .hero-prompt-panel pre { max-height: 9rem; overflow: auto; }
+    .home-page .home-bento { margin-top: clamp(4rem, 6vw, 5rem); }
+    .home-page .home-comparison {
+      margin-top: clamp(4rem, 6vw, 5rem);
+      padding-top: 1.5rem;
+      border-top: 1px solid #262a33;
+    }
+    .home-page .comparison-heading {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 0.65rem 1rem;
+    }
+    .home-page .comparison-heading .bento-index { grid-column: 1 / -1; }
+    .home-page .comparison-heading h2 { margin: 0; }
+    .home-page .comparison-heading .trigger-quote {
+      margin: 0;
+      max-width: 38rem;
+      color: #969ca8;
+      font-size: 0.82rem;
+      text-align: right;
+    }
+    .home-page .comparison-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: 1rem;
+      margin-top: 1.1rem;
+    }
+    .home-page .comparison-columns > div {
+      min-width: 0;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid #262a33;
+      border-radius: 12px;
+    }
+    .home-page .comparison-columns .specimen-before { background: #14161b; }
+    .home-page .comparison-columns .specimen-after {
+      border: 1px solid #d7cfc0;
+      border-left: 3px solid #d97745;
+      border-radius: 0 12px 12px 0;
+      background: #ece6d9;
+    }
+    .home-page .comparison-columns .specimen-after .label,
+    .home-page .comparison-columns .specimen-after p,
+    .home-page .specimen-rules { color: #161513; }
+    .home-page .comparison-columns .label {
+      color: #969ca8;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .home-page .comparison-columns p:not(.label) { margin: 0.65rem 0 0; line-height: 1.6; }
+    .home-page .specimen-rules { margin: 0.8rem 0 0; padding-left: 1.15rem; }
+    .home-page .specimen-rules li { margin-top: 0.3rem; line-height: 1.5; }
+    .home-page .comparison-detail { display: inline-flex; margin-top: 0.9rem; }
+    @media (max-width: 1023px) {
+      .home-page .home-copy,
+      .home-page .home-preview { grid-column: 1 / -1; }
+    }
+    @media (max-width: 700px) {
+      .home-page .comparison-heading { grid-template-columns: minmax(0, 1fr); }
+      .home-page .comparison-heading .trigger-quote { text-align: left; }
+      .home-page .comparison-columns { grid-template-columns: minmax(0, 1fr); }
+      .home-page .hero-prompt-panel { max-height: none; }
+    }
+  </style>
 </Base>

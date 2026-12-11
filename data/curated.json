@@ -14,7 +14,15 @@
     "conflict_group": "slop-gate",
     "install": "npx antislop-ai",
     "stars": 11177,
-    "updated_at": "2026-12-10T05:50:12Z"
+    "updated_at": "2026-12-10T05:50:12Z",
+    "tags": [
+      "ui",
+      "copy",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
   },
   {
     "id": "whitebite-stop-ai-slop",
@@ -31,7 +39,15 @@
     "conflict_group": "slop-gate",
     "install": "npm i -D stop-ai-slop\nnpx stop-ai-slop --install",
     "stars": 8,
-    "updated_at": "2026-11-27T01:33:01Z"
+    "updated_at": "2026-11-27T01:33:01Z",
+    "tags": [
+      "ui",
+      "testing",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
   },
   {
     "id": "aaryan1524-visualize",
@@ -39,14 +55,22 @@
     "name": "Visualize",
     "kind": "skill",
     "status": "auto",
-    "collection": "explainers",
+    "collection": "devtools-ai",
     "summary": "Mengubah satu kalimat permintaan menjadi penjelasan visual bertahap, lengkap dengan gambar yang diperiksa terhadap sumber.",
     "trigger": "Butuh penjelasan algoritma atau struktur data yang bisa diikuti langkah demi langkah, bukan dinding teks.",
     "before": "Jelaskan cara kerja quicksort.",
     "after": "Keluar rangkaian langkah: pemilihan pivot, partisi, rekursi, masing-masing dengan gambar dan satu kalimat.",
     "manual_fix": "Cek apakah gambar langkah terakhir masih cocok dengan array contoh. Generator kadang memakai data berbeda di langkah akhir.",
     "stars": 1529,
-    "updated_at": "2026-12-10T05:49:08Z"
+    "updated_at": "2026-12-10T05:49:08Z",
+    "tags": [
+      "docs",
+      "animation",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
   },
   {
     "id": "gongyu0918-debug-chinese-official-writing-skill",
@@ -54,14 +78,22 @@
     "name": "chinese-official-writing-skill",
     "kind": "skill",
     "status": "auto",
-    "collection": "docs-and-writing",
+    "collection": "copy-produk",
     "summary": "Menulis, menyunting, dan memeriksa dokumen resmi Mandarin, termasuk pengurangan gaya bahasa AI dan tata letak Word sesuai standar.",
     "trigger": "Dokumen resmi Mandarin perlu dirapikan tanpa kehilangan struktur baku dan format Word.",
     "before": "Tolong rapikan laporan ini biar enak dibaca.",
     "after": "Struktur baku dipasang lebih dulu, kalimat berlebihan dipangkas, lalu hasilnya ditata ulang mengikuti format dokumen resmi.",
     "manual_fix": "Nomor surat, nama instansi, dan tanggal tetap harus diisi sendiri. Skill tidak mengarang data kepegawaian.",
     "stars": 104,
-    "updated_at": "2026-12-09T08:40:45Z"
+    "updated_at": "2026-12-09T08:40:45Z",
+    "tags": [
+      "copy",
+      "docs",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
   },
   {
     "id": "dbwls99706-ros2-engineering-skills",
@@ -69,7 +101,7 @@
     "name": "ros2-engineering",
     "kind": "skill",
     "status": "tested",
-    "collection": "code-and-robotics",
+    "collection": "devtools-ai",
     "summary": "Skill untuk pengembangan ROS 2 tingkat produksi: workspace, node, launch file, dan pemeriksaan ketidakcocokan berkas.",
     "trigger": "Menyentuh workspace ROS 2, terutama saat launch file dan konfigurasi plugin mulai berbeda isi.",
     "before": "Tambah node publisher baru di package ini.",
@@ -77,7 +109,15 @@
     "manual_fix": "Uji di mesin target. Pemeriksaan skill berhenti di level berkas, bukan pada perilaku runtime robot.",
     "install": "claude plugin marketplace add dbwls99706/ros2-engineering-skills\nclaude plugin install ros2-engineering@ros2-engineering-skills",
     "stars": 264,
-    "updated_at": "2026-12-07T08:27:41Z"
+    "updated_at": "2026-12-07T08:27:41Z",
+    "tags": [
+      "docs",
+      "testing",
+      "agent-skill"
+    ],
+    "platforms": [
+      "web"
+    ]
   },
   {
     "id": "code-soup-mad-skills",
@@ -85,7 +125,7 @@
     "name": "mad-skills",
     "kind": "library",
     "status": "tested",
-    "collection": "code-and-robotics",
+    "collection": "web-frontend",
     "summary": "Kumpulan skill PHP dan WordPress: praktik bahasa, pola desain, katalog refactor, dan alur deploy plugin.",
     "trigger": "Repo PHP atau WordPress butuh aturan kerja yang lebih rinci daripada satu SKILL.md.",
     "before": "Refactor plugin ini biar rapi.",
@@ -93,7 +133,15 @@
     "manual_fix": "Pilih skill yang cocok satu per satu. Memasang seluruh katalog sekaligus membuat agen ragu memilih.",
     "install": "skillshare install github.com/code-soup/mad-skills/skills --track",
     "stars": 0,
-    "updated_at": "2026-12-10T04:09:37Z"
+    "updated_at": "2026-12-10T04:09:37Z",
+    "tags": [
+      "ui",
+      "web",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
   },
   {
     "id": "qubrics-skills",
@@ -101,14 +149,21 @@
     "name": "qubrics skills",
     "kind": "library",
     "status": "auto",
-    "collection": "code-and-robotics",
+    "collection": "devtools-ai",
     "summary": "Kumpulan skill Qubrics untuk agen coding, dipakai sebagai pustaka rujukan lintas proyek.",
     "trigger": "Butuh contoh susunan skill yang dipakai satu organisasi untuk beberapa proyek sekaligus.",
     "before": "Kasih aturan kerja proyek ini.",
     "after": "Aturan diambil dari pustaka yang sudah dipakai di proyek lain, jadi gaya kerjanya konsisten.",
     "manual_fix": "Periksa skill mana yang benar-benar relevan. Pustaka organisasi biasanya memuat skill khusus internal.",
     "stars": 14,
-    "updated_at": "2026-12-02T07:30:46Z"
+    "updated_at": "2026-12-02T07:30:46Z",
+    "tags": [
+      "agent-skill",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
   },
   {
     "id": "edwinbigguy-daily-secretary",
@@ -116,14 +171,21 @@
     "name": "daily-secretary",
     "kind": "skill",
     "status": "auto",
-    "collection": "personal-ops",
+    "collection": "perlu-dicek",
     "summary": "Menyimpan catatan harian di Excel: rencana hari, apa yang benar-benar terjadi, dan hal yang terbawa ke hari berikutnya.",
     "trigger": "Butuh jejak harian yang bisa dibuka di Excel, bukan catatan obrolan yang hilang.",
     "before": "Catat rencana saya hari ini.",
     "after": "Baris baru masuk ke lembar Excel dengan rencana, lalu diisi lagi saat hari selesai.",
     "manual_fix": "Periksa kolom tanggal di lembar yang sudah ada. Penambahan baris mengikuti tanggal terakhir, bukan tanggal hari ini.",
     "stars": 1,
-    "updated_at": "2026-12-10T05:21:42Z"
+    "updated_at": "2026-12-10T05:21:42Z",
+    "tags": [
+      "docs",
+      "copy"
+    ],
+    "platforms": [
+      "web"
+    ]
   },
   {
     "id": "kesslerio-fitbit-analytics-skill",
@@ -131,14 +193,21 @@
     "name": "fitbit-analytics",
     "kind": "skill",
     "status": "auto",
-    "collection": "personal-ops",
+    "collection": "perlu-dicek",
     "summary": "Menarik data tidur, aktivitas, dan detak jantung Fitbit ke dalam laporan.",
     "trigger": "Butuh ringkasan data Fitbit mingguan atau bulanan tanpa ekspor manual.",
     "before": "Rangkum data tidur saya minggu ini.",
     "after": "Laporan berisi jam tidur per malam, rata-rata, dan malam dengan durasi terpendek.",
     "manual_fix": "Kredensial Fitbit harus disiapkan sendiri lebih dulu. Skill berhenti dengan pesan jelas kalau kredensial belum ada.",
     "stars": 3,
-    "updated_at": "2026-11-01T20:04:08Z"
+    "updated_at": "2026-11-01T20:04:08Z",
+    "tags": [
+      "charts",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
   },
   {
     "id": "aspire488-kairo-email-intelligence",
@@ -146,13 +215,20 @@
     "name": "kairo-email-intelligence",
     "kind": "skill",
     "status": "auto",
-    "collection": "personal-ops",
+    "collection": "perlu-dicek",
     "summary": "Memeringkat email Gmail dari P0 sampai P5 dan mengelompokkan notifikasi PR serta CI.",
     "trigger": "Kotak masuk penuh dan butuh urutan prioritas yang jelas sebelum membalas.",
     "before": "Email mana yang harus saya baca dulu?",
     "after": "Daftar email terurut P0 ke P5, dengan notifikasi PR dan CI dikelompokkan terpisah.",
     "manual_fix": "Periksa ulang email dari pengirim baru. Peringkat awal mengandalkan riwayat pengirim.",
     "stars": 1,
-    "updated_at": "2026-12-10T04:48:11Z"
+    "updated_at": "2026-12-10T04:48:11Z",
+    "tags": [
+      "copy",
+      "docs"
+    ],
+    "platforms": [
+      "web"
+    ]
   }
 ]
