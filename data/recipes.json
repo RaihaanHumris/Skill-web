@@ -1,0 +1,82 @@
+[
+  {
+    "id": "web-dashboard",
+    "name": "Web Dashboard & Admin",
+    "platform": "web",
+    "description": "Fokus hierarki tabel, filter data yang cepat, dan penanganan state kosong maupun error yang jelas.",
+    "why_this_stack": "Kombinasi anti-slop dan stop-ai-slop menjaga UI tabel tetap bersih tanpa kartu simetris atau komentar naratif, sementara TanStack Table dan Recharts menangani tabel data kompleks serta grafik metrik.",
+    "item_ids": [
+      "miqdadbadjuber-anti-slop",
+      "whitebite-stop-ai-slop",
+      "tanstack-table",
+      "recharts-recharts"
+    ],
+    "default_goal": "Bangun dashboard admin dengan tabel berfilter, ringkasan metrik, serta state kosong dan error yang informatif",
+    "default_audience": "Tim operasional dan admin internal",
+    "default_stack": "React, TypeScript, TanStack Table, Recharts"
+  },
+  {
+    "id": "web-ecommerce",
+    "name": "Web E-Commerce & Katalog",
+    "platform": "web",
+    "description": "Fokus halaman produk yang jelas, keranjang belanja responsif, dan alur checkout ringkas tanpa friksi.",
+    "why_this_stack": "anti-slop mencegah tampilan toko generik dan design-extract membantu menyelaraskan token desain, dipadukan dengan komponen shadcn/ui serta validasi form checkout via React Hook Form.",
+    "item_ids": [
+      "miqdadbadjuber-anti-slop",
+      "manavarya09-design-extract",
+      "shadcn-ui-ui",
+      "react-hook-form-react-hook-form"
+    ],
+    "default_goal": "Bangun halaman katalog produk, keranjang belanja, dan alur checkout satu halaman yang ringkas",
+    "default_audience": "Pembeli ritel di desktop dan mobile web",
+    "default_stack": "Next.js, TypeScript, shadcn/ui, React Hook Form"
+  },
+  {
+    "id": "saas-landing",
+    "name": "SaaS Landing Page",
+    "platform": "web",
+    "description": "Fokus proposisi nilai utama di atas lipatan, bukti visual produk yang nyata, dan anti-layout generik.",
+    "why_this_stack": "anti-slop menolak gradasi ungu-biru dan 3-kartu klise, Visualize membantu membuat penjelasan visual bertahap, didukung Tailwind CSS dan ikon Lucide yang ringan.",
+    "item_ids": [
+      "miqdadbadjuber-anti-slop",
+      "aaryan1524-visualize",
+      "tailwindlabs-tailwindcss",
+      "lucide-icons-lucide"
+    ],
+    "default_goal": "Buat landing page SaaS dengan nilai utama yang tajam, bukti visual alur produk, dan CTA langsung",
+    "default_audience": "Calon pengguna B2B dan pengambil keputusan teknis",
+    "default_stack": "Astro atau Next.js, Tailwind CSS, Lucide Icons"
+  },
+  {
+    "id": "mobile-app",
+    "name": "Aplikasi Mobile (iOS/Android)",
+    "platform": "mobile",
+    "description": "Fokus navigasi area jempol, target sentuh minimal 44px, serta offline dan loading state yang rapi.",
+    "why_this_stack": "anti-slop menjaga antarmuka tetap fungsional di layar kecil dan dashi-ppt-skill membantu menyusun alur presentasi/layar mobile, didampingi Ionicons untuk ikon lintas platform serta Lottie untuk feedback animasi ringan.",
+    "item_ids": [
+      "miqdadbadjuber-anti-slop",
+      "chuspeeism-dashi-ppt-skill",
+      "ionic-team-ionicons",
+      "airbnb-lottie-web"
+    ],
+    "default_goal": "Rancang aplikasi mobile dengan navigasi bawah ramah jempol, target sentuh nyaman, dan state offline/loading",
+    "default_audience": "Pengguna ponsel iOS dan Android saat bepergian",
+    "default_stack": "React Native atau Ionic, TypeScript, Ionicons, Lottie"
+  },
+  {
+    "id": "internal-tool",
+    "name": "Aplikasi Kasir / Operasional",
+    "platform": "web",
+    "description": "Fokus kecepatan input keyboard, minim klik, dan kejelasan status transaksi harian.",
+    "why_this_stack": "anti-slop dan daily-secretary memfokuskan alur pencatatan harian yang ringkas, sementara Radix Primitives menjamin aksesibilitas fokus keyboard dan Zustand menjaga state keranjang/transaksi tetap instan.",
+    "item_ids": [
+      "miqdadbadjuber-anti-slop",
+      "edwinbigguy-daily-secretary",
+      "radix-ui-primitives",
+      "pmndrs-zustand"
+    ],
+    "default_goal": "Bangun aplikasi kasir dan pencatatan operasional harian yang cepat dioperasikan lewat keyboard dengan minim klik",
+    "default_audience": "Kasir, staf gudang, dan pemilik usaha",
+    "default_stack": "React, TypeScript, Radix UI Primitives, Zustand"
+  }
+]
