@@ -1,5 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { buildPrompt } from '../lib/catalog';
 import type { PromptItem } from '../lib/catalog';
 
@@ -139,3 +140,172 @@ export default function BlueprintModal({ recipes }: Props) {
       >
         Mau Bangun Project?
       </motion.button>
+
+      {/* Portal ke body: transform pada hero membuat `fixed` terkurung di kolomnya. */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+          <motion.div
+            className="wb-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={() => {
+              setOpen(false);
+              triggerRef.current?.focus();
+            }}
+          >
+            <motion.div
+              className="wb-modal project-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-title"
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 6 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="project-shell">
+                <div className="project-head">
+                  <p className="label">Racik blueprint</p>
+                  <button
+                    ref={closeRef}
+                    className="project-close"
+                    type="button"
+                    aria-label="Tutup dialog"
+                    onClick={() => {
+                      setOpen(false);
+                      triggerRef.current?.focus();
+                    }}
+                  >
+                    ×
+                  </button>
+                </div>
+                <h2 id="project-title">Mau bangun project apa?</h2>
+
+                <div className="project-options" role="tablist" aria-label="Jenis project">
+                  {recipes.map((recipe) => (
+                    <button
+                      key={recipe.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={recipe.id === active?.id}
+                      className="btn project-choice"
+                      style={{ position: 'relative' }}
+                      onClick={() => selectRecipe(recipe)}
+                    >
+                      {recipe.id === active?.id && (
+                        <motion.span
+                          layoutId="blueprint-type"
+                          className="tab-indicator"
+                          transition={{ type: 'spring', stiffness: 420, damping: 40 }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span style={{ position: 'relative' }}>{recipe.name}</span>
+                    </button>
+                  ))}
+                </div>
+
+                {active && (
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={active.id}
+                      className="project-grid"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <div className="project-col">
+                        <p className="project-desc">{active.description}</p>
+                        <h3>Rekomendasi item</h3>
+                        <motion.div className="project-checks" variants={listVariants} initial="hidden" animate="show">
+                          {active.items.map((item) => (
+                            <motion.label
+                              key={item.id}
+                              className="project-item-check"
+                              variants={itemVariants}
+                              whileTap={{ scale: 0.97 }}
+                              data-checked={checked.includes(item.id) ? 'true' : 'false'}
+                            >
+                              <input
+                                type="checkbox"
+                                value={item.id}
+                                checked={checked.includes(item.id)}
+                                onChange={() => toggle(item.id)}
+                              />
+                              <span className="project-badge">{item.kind === 'library' ? 'Library' : 'Skill'}</span>
+                              <span>{item.name}</span>
+                            </motion.label>
+                          ))}
+                        </motion.div>
+                        <p className="project-why">{active.why_this_stack}</p>
+
+                        <div className="project-fields">
+                          <label className="field">Tujuan
+                            <input value={goal} onChange={(event) => setGoal(event.target.value)} />
+                          </label>
+                          <label className="field">Target pengguna
+                            <input value={audience} onChange={(event) => setAudience(event.target.value)} />
+                          </label>
+                          <label className="field">Stack
+                            <input value={stack} onChange={(event) => setStack(event.target.value)} />
+                          </label>
+                        </div>
+                      </div>
+
+                      <div className="project-col">
+                        <h3>Pratinjau Prompt Gabungan</h3>
+                        <div className="project-preview">
+                          <pre>{prompt || 'Centang minimal satu item untuk melihat prompt gabungan.'}</pre>
+                        </div>
+                        <div className="project-actions">
+                          <motion.button
+                            className="btn btn-primary"
+                            type="button"
+                            whileTap={{ scale: 0.97 }}
+                            disabled={!prompt}
+                            onClick={copy}
+                          >
+                            Salin Prompt Sekarang
+                          </motion.button>
+                          <a className="btn btn-secondary" href={editHref}>Sesuaikan di Katalog</a>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
+
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {toast && (
+          <motion.div
+            className="catalog-toast"
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.16 }}
+          >
+            {toast}
+          </motion.div>
+        )}
+          </AnimatePresence>,
+          document.body,
+        )}
+    </MotionConfig>
+  );
+}

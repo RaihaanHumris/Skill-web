@@ -1,5 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   MAX_RACIKAN,
   buildCombinedPrompt,
@@ -609,8 +610,10 @@ export default function CatalogWorkbench({ items }: Props) {
         </aside>
       </div>
 
-      <AnimatePresence>
-        {preview && previewItem && (
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {preview && previewItem && (
           <motion.div
             key="preview-overlay"
             className="wb-overlay"
@@ -690,11 +693,15 @@ export default function CatalogWorkbench({ items }: Props) {
               </div>
             </motion.article>
           </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
 
-      <AnimatePresence>
-        {toast && (
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {toast && (
           <motion.div
             className="catalog-toast"
             role="status"
@@ -707,7 +714,9 @@ export default function CatalogWorkbench({ items }: Props) {
             {toast}
           </motion.div>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body,
+        )}
     </MotionConfig>
   );
 }
