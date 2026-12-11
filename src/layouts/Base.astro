@@ -54,6 +54,7 @@ const {
           await navigator.clipboard.writeText((source.textContent ?? '').trim());
           button.textContent = 'Tersalin';
           if (statusEl) statusEl.textContent = `${label} tersalin ke clipboard.`;
+          document.dispatchEvent(new CustomEvent('catalog:toast', { detail: label.includes('Link') ? 'Link racikan disalin' : 'Prompt berhasil disalin' }));
         } catch {
           button.textContent = 'Gagal menyalin';
           if (statusEl) statusEl.textContent = 'Browser menolak akses clipboard. Salin manual dari blok teks.';
@@ -2080,6 +2081,36 @@ const {
         .collection-actions .btn { width: 100%; white-space: normal; }
         .actions-grid { grid-template-columns: minmax(0, 1fr); }
       }
+
+      .catalog-page #rows .row,
+      .catalog-page .item-links button,
+      .output-tabs button,
+      .workbench-chip { transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease, color 160ms ease; }
+      .catalog-page .preview-open { padding: .25rem 0; border: 0; background: none; color: #c4c8d0; font: inherit; font-size: .78rem; cursor: pointer; }
+      .catalog-page .preview-open:hover { color: #fff; text-decoration: underline; }
+      .quick-preview { position: fixed; inset: 0 0 0 auto; width: min(560px, 100vw); height: 100dvh; max-height: none; margin: 0; padding: 0; overflow: auto; border: 1px solid #262a33; border-right: 0; border-radius: 16px 0 0 16px; background: #14161b; color: #ededf0; opacity: 0; transform: translateX(32px); transition: opacity 180ms ease, transform 180ms ease, overlay 180ms ease allow-discrete, display 180ms ease allow-discrete; }
+      .quick-preview[open] { opacity: 1; transform: translateX(0); }
+      @starting-style { .quick-preview[open] { opacity: 0; transform: translateX(32px); } }
+      .quick-preview::backdrop { background: rgb(0 0 0 / .68); }
+      .preview-drawer { position: relative; display: grid; gap: 1rem; padding: 1.4rem; }
+      .preview-close { position: absolute; top: .7rem; right: .8rem; width: 2.3rem; height: 2.3rem; border: 1px solid #262a33; border-radius: 50%; background: #1b1e25; color: inherit; font-size: 1.4rem; cursor: pointer; }
+      .preview-drawer h2 { margin: 0; padding-right: 2rem; }
+      .preview-drawer h3 { margin: .5rem 0; }
+      .preview-drawer section { padding-top: .75rem; border-top: 1px solid #262a33; }
+      .preview-drawer pre,.preview-before,.preview-after { padding: .8rem; border: 1px solid #262a33; border-radius: 8px; background: #0d0e11; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .preview-before { margin-bottom: .5rem; background: #1b1e25; }
+      .preview-drawer .actions { margin-top: .5rem; }
+      .workbench-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: .75rem 0; }
+      .workbench-chip { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .35rem .25rem .7rem; border: 1px solid #262a33; border-radius: 999px; background: #1b1e25; color: #ededf0; font-size: .72rem; }
+      .workbench-chip button { width: 1.3rem; height: 1.3rem; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 1rem; cursor: pointer; }
+      .workbench-chip button:hover { background: #343943; }
+      .output-tabs { display: flex; gap: .25rem; overflow-x: auto; padding: .45rem; border-bottom: 1px solid #262a33; }
+      .output-tabs button { flex: 0 0 auto; padding: .45rem .65rem; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #969ca8; font: inherit; font-size: .7rem; cursor: pointer; }
+      .output-tabs button[aria-selected=true] { border-color: #414651; background: #1b1e25; color: #ededf0; }
+      .catalog-toast { position: fixed; z-index: 1000; right: max(1rem,env(safe-area-inset-right)); bottom: max(1rem,env(safe-area-inset-bottom)); max-width: min(22rem,calc(100vw - 2rem)); padding: .8rem 1rem; border: 1px solid #414651; border-radius: 10px; background: #1b1e25; color: #ededf0; box-shadow: 0 10px 35px rgb(0 0 0 / .35); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 180ms ease,transform 180ms ease; }
+      .catalog-toast.is-visible { opacity: 1; transform: translateY(0); }
+      .output-tabs button:focus-visible,.preview-close:focus-visible,.workbench-chip button:focus-visible { outline: 2px solid #ededf0; outline-offset: 2px; }
+      @media(max-width:640px) { .quick-preview { width:100vw; border-radius:0; } }
     </style>
   </body>
 </html>

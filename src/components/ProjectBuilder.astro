@@ -1,0 +1,80 @@
+---
+import curated from '../../data/curated.json';
+import discovered from '../../data/discovered.json';
+import recipes from '../../data/recipes.json';
+const allItems = [...curated, ...discovered];
+const payload = recipes.map((recipe) => ({ ...recipe, items: recipe.item_ids.map((id) => allItems.find((item) => item.id === id)).filter(Boolean) }));
+---
+<button class="btn btn-secondary project-open" type="button" aria-haspopup="dialog">Mau Bangun Project?</button>
+<dialog class="project-dialog" aria-labelledby="project-title">
+  <div class="project-shell">
+    <button class="project-close" type="button" aria-label="Tutup dialog">×</button>
+    <p class="label">Racik blueprint</p><h2 id="project-title">Mau bangun project apa?</h2>
+    <div class="project-options">{payload.map((r) => <button type="button" class="btn project-choice" data-id={r.id}>{r.name}</button>)}</div>
+    <section class="project-result" hidden>
+      <p class="row-sum" data-description></p>
+      <div class="project-columns">
+        <div><h3>Rekomendasi item</h3><div class="project-checks" data-checks></div><p data-why></p></div>
+        <div><label class="field">Tujuan<input data-goal /></label><label class="field">Target pengguna<input data-audience /></label><label class="field">Stack<input data-stack /></label>
+          <h3>Pratinjau Prompt Gabungan</h3><pre data-prompt></pre></div>
+      </div>
+      <div class="actions"><button class="btn btn-primary" data-copy type="button">Salin Prompt Sekarang</button><a class="btn btn-secondary" data-edit href="/katalog">Sesuaikan di Katalog</a></div>
+    </section>
+  </div>
+</dialog>
+<script define:vars={{ payload }}>
+  const dialog = document.querySelector('.project-dialog');
+  const result = dialog?.querySelector('.project-result');
+  const fields = ['goal','audience','stack'].map(k => dialog?.querySelector(`[data-${k}]`));
+  let current;
+  function render() {
+    if (!current || !result) return;
+    const [goal,audience,stack] = fields.map(f => f?.value || '');
+    const selected = [...result.querySelectorAll('[data-checks] input:checked')].map(box => payload.flatMap(x => x.items).find(x => x.id === box.value)).filter(Boolean);
+    const list = selected.map((x,i) => `${i+1}. ${x.name} (${x.kind}, ${x.repo})\n   Picu kalau: ${x.trigger}`).join('\n');
+    const prompt = `Tujuan: ${goal}\nTarget: ${audience}\nStack: ${stack}\n\nPakai rekomendasi berikut untuk membangun project:\n${list}`;
+    result.querySelector('[data-prompt]').textContent = prompt;
+    const ids = selected.map(x => x.id).join(',');
+    result.querySelector('[data-edit]').href = `/katalog?items=${ids}&goal=${encodeURIComponent(goal)}&audience=${encodeURIComponent(audience)}&stack=${encodeURIComponent(stack)}`;
+  }
+  document.querySelectorAll('.project-open').forEach(b => b.addEventListener('click', () => dialog.showModal()));
+  dialog?.querySelector('.project-close')?.addEventListener('click', () => dialog.close());
+  dialog?.querySelectorAll('.project-choice').forEach(button => button.addEventListener('click', () => {
+    current = payload.find(x => x.id === button.dataset.id); if (!current || !result) return;
+    result.hidden = false;
+    result.querySelector('[data-description]').textContent = current.description;
+    result.querySelector('[data-why]').textContent = current.why_this_stack;
+    const checks = result.querySelector('[data-checks]'); checks.replaceChildren();
+    current.items.forEach(item => {
+      const label = document.createElement('label'); label.className = 'project-item-check';
+      const input = document.createElement('input'); input.type = 'checkbox'; input.value = item.id; input.checked = true; input.addEventListener('change', render);
+      const text = document.createElement('span'); text.textContent = `${item.kind === 'skill' ? 'Skill' : 'Library'} · ${item.name}`;
+      label.append(input, text); checks.append(label);
+    });
+    fields.forEach((f,i) => { if(f) f.value=[current.default_goal,current.default_audience,current.default_stack][i]; }); render();
+  }));
+  fields.forEach(f => f?.addEventListener('input', render));
+  dialog?.querySelector('[data-copy]')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(result.querySelector('[data-prompt]').textContent); document.dispatchEvent(new CustomEvent('catalog:toast',{detail:'Prompt berhasil disalin'})); }
+    catch { result.querySelector('[data-prompt]').focus?.(); }
+  });
+</script>
+<style>
+  .project-dialog { width: min(980px, calc(100vw - 2rem)); max-height: 90vh; overflow: auto; border: 1px solid #262a33; border-radius: 14px; padding: 0; background: #14161b; color: #f0f1f3; opacity: 0; transform: translateY(10px) scale(.99); transition: opacity 180ms ease, transform 180ms ease, overlay 180ms ease allow-discrete, display 180ms ease allow-discrete; }
+  .project-dialog[open] { opacity: 1; transform: translateY(0) scale(1); }
+  @starting-style { .project-dialog[open] { opacity: 0; transform: translateY(10px) scale(.99); } }
+  .project-dialog::backdrop { background: rgb(0 0 0 / .72); transition: background 180ms ease; }
+  .project-shell { padding: 1.5rem; }
+  .project-close { float: right; border: 0; background: transparent; color: inherit; font-size: 1.6rem; cursor: pointer; }
+  .project-options { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+  .project-result { border-top: 1px solid #262a33; padding-top: 1rem; }
+  .project-columns { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 1.3rem; }
+  .project-result h3 { margin: 1rem 0 .55rem; }
+  .project-checks { display: grid; gap: .45rem; }
+  .project-item-check { display: flex; gap: .55rem; align-items: center; padding: .6rem; border: 1px solid #262a33; border-radius: 8px; background: #1b1e25; }
+  .project-result pre { white-space: pre-wrap; max-height: 18rem; overflow: auto; padding: 1rem; background: #0d0e11; border: 1px solid #262a33; border-radius: 8px; }
+  .project-result .field { display: grid; gap: .4rem; margin: .75rem 0; }
+  .project-result input:not([type=checkbox]) { width: 100%; padding: .65rem; background: #1b1e25; border: 1px solid #262a33; color: inherit; border-radius: 6px; }
+  .project-dialog button, .project-dialog a, .project-dialog input { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease; }
+  @media(max-width:700px) { .project-columns { grid-template-columns: 1fr; } }
+</style>

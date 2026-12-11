@@ -1,19 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProjectBuilder from '../components/ProjectBuilder.astro';
 import curatedJson from '../../data/curated.json';
+import discoveredJson from '../../data/discovered.json';
 import type { CatalogItem } from '../lib/catalog';
 import { MAX_RACIKAN, COLLECTIONS, collectionPath, collectionTitle, itemPath, repoUrl, TAG_VOCAB } from '../lib/catalog';
 
 interface Recipe {
   id: string;
-  title: string;
-  items: string[];
+  name: string;
+  item_ids: string[];
 }
 
 const recipeFiles = import.meta.glob('../../data/recipes.json', { eager: true }) as Record<string, { default: Recipe[] }>;
 const recipes: Recipe[] = Object.values(recipeFiles)[0]?.default ?? [];
 
-const items = (curatedJson as unknown as CatalogItem[]).slice().sort((a, b) => a.name.localeCompare(b.name, 'id'));
+const discoveredItems = discoveredJson as unknown as CatalogItem[];
+const items = ([...curatedJson, ...discoveredItems.filter((item) => item.kind === 'skill' || item.kind === 'library')] as unknown as CatalogItem[]).slice().sort((a, b) => a.name.localeCompare(b.name, 'id'));
 const skills = items.filter((item) => item.kind === 'skill');
 const collections = Object.keys(COLLECTIONS).filter((slug) => items.some((item) => item.collection === slug));
 const tested = items.filter((item) => item.status === 'tested').length;
@@ -37,6 +40,7 @@ const tags = [...counts]
 ---
 
 <Base title="Katalog Skill Agen">
+  <ProjectBuilder />
   <h1 class="catalog-title">Skill dan pustaka untuk agen coding</h1>
   <div class="meta">
     <span>{items.length} item: {skills.length} skill, {items.length - skills.length} pustaka</span>
@@ -50,8 +54,8 @@ const tags = [...counts]
       <div class="recipes-bar" aria-label="Resep cepat">
         <span class="label">Resep cepat</span>
         {recipes.map((recipe) => (
-          <a class="btn" href={`/katalog?items=${recipe.items.join(',')}#racikan`}>
-            {recipe.title}
+          <a class="btn" href={`/katalog?items=${recipe.item_ids.join(',')}#racikan`}>
+            {recipe.name}
           </a>
         ))}
       </div>
@@ -135,6 +139,9 @@ const tags = [...counts]
                       data-repo={item.repo}
                       data-trigger={item.trigger}
                       data-group={item.conflict_group ?? ''}
+                      data-install={item.install ?? ''}
+                      data-prompt-rules={JSON.stringify((item as (CatalogItem & { prompt_rules?: string[] })).prompt_rules ?? [])}
+                      data-avoid-rules={JSON.stringify((item as (CatalogItem & { avoid_rules?: string[] })).avoid_rules ?? [])}
                     />
                     <span class="pick-label">Pilih item</span>
                   </label>
@@ -162,6 +169,7 @@ const tags = [...counts]
                       <p class="item-example muted">Belum ada contoh uji</p>
                     )}
                     <div class="item-links">
+                      <button class="btn-text preview-open" type="button" data-preview={item.id} aria-label={`Pratinjau ${item.name}`}>Pratinjau</button>
                       <a href={itemPath(item.id)}>Detail</a>
                       <a href={repoUrl(item.repo)}>GitHub ↗</a>
                       <a class="chip-link" href={collectionPath(item.collection)}>{collectionTitle(item.collection)}</a>
@@ -188,11 +196,25 @@ const tags = [...counts]
       </p>
     </section>
 
+    <dialog class="quick-preview" id="quick-preview" aria-labelledby="preview-title">
+      <article class="preview-drawer">
+        <button class="preview-close" type="button" aria-label="Tutup pratinjau">×</button>
+        <p class="label">Pratinjau item</p><h2 id="preview-title"></h2><p data-preview-summary></p>
+        <section><h3>Prompt rules</h3><ul data-prompt-rules></ul></section>
+        <section><h3>Avoid rules</h3><ul data-avoid-rules></ul></section>
+        <section><h3>Install / setup</h3><pre data-preview-install></pre><button class="btn btn-secondary" type="button" data-install-copy aria-label="Salin perintah install">Salin perintah</button></section>
+        <section><h3>Sebelum → Sesudah</h3><div class="preview-before"><b>Sebelum</b><p data-preview-before></p></div><div class="preview-after"><b>Sesudah</b><p data-preview-after></p></div></section>
+        <div class="actions"><button class="btn btn-primary" type="button" data-preview-pick>Tambahkan ke Racikan</button><a class="btn btn-secondary" data-full-page href="/katalog">Buka Halaman Penuh →</a></div>
+      </article>
+    </dialog>
+
     <aside id="racikan" class="panel-sticky" aria-labelledby="racikan-title">
       <h2 id="racikan-title" style="margin-top: 0;">Prompt Gabungan</h2>
       <p class="row-sum" style="margin-top: 0.3rem;">
         Pilih maksimal {MAX_RACIKAN} item dari daftar. Skill dengan grup bentrok yang sama akan diberi peringatan.
       </p>
+
+      <div class="workbench-chips" id="workbench-chips" aria-label="Item terpilih"></div>
 
       <div class="panel-fields">
         <div class="field">
@@ -222,7 +244,12 @@ const tags = [...counts]
       </div>
       <p class="warn" id="builder-note" role="status" hidden></p>
       <div class="terminal-box">
-        <div class="terminal-head">OUTPUT PROMPT</div>
+        <div class="terminal-head">OUTPUT WORKBENCH</div>
+        <div class="output-tabs" role="tablist" aria-label="Format output">
+          <button type="button" role="tab" aria-controls="prompt-out" aria-selected="true" data-output-tab="chat">Prompt Chat</button>
+          <button type="button" role="tab" aria-controls="prompt-out" aria-selected="false" data-output-tab="rules">Rules / SKILL.md</button>
+          <button type="button" role="tab" aria-controls="prompt-out" aria-selected="false" data-output-tab="install">Perintah Install</button>
+        </div>
         <pre id="prompt-out" class="prompt-empty">Contoh struktur:
 Tujuan: ...
 Target: ...
@@ -234,6 +261,7 @@ Pakai skill agen berikut, satu sebagai pemandu utama:
       </div>
       <pre id="block-out" class="sr-only"></pre>
       <p class="sr-only" id="link-out"></p>
+      <div class="catalog-toast" id="catalog-toast" role="status" aria-live="polite"></div>
 
       <div style="margin-top: 0.85rem;">
         <button class="btn btn-primary" type="button" data-copy="#prompt-out" data-label="Salin Prompt" disabled>
@@ -293,6 +321,14 @@ Pakai skill agen berikut, satu sebagai pemandu utama:
       const type = document.querySelector<HTMLSelectElement>('#f-kind')?.value ?? 'all';
       if (type === 'skill' || type === 'library') next.searchParams.set('type', type);
       else next.searchParams.delete('type');
+      const queryFields: [string, HTMLInputElement | null][] = [['goal', goal], ['audience', target], ['stack', stack]];
+      for (const [key, field] of queryFields) {
+        const value = field?.value.trim() ?? '';
+        if (value) next.searchParams.set(key, value); else next.searchParams.delete(key);
+      }
+      const chosen = boxes.filter((box) => box.checked).map((box) => box.dataset.id).filter(Boolean);
+      if (chosen.length) next.searchParams.set('items', chosen.join(','));
+      else next.searchParams.delete('items');
       history.replaceState(null, '', `${next.pathname}${next.search}${next.hash}`);
     }
 
@@ -319,7 +355,7 @@ Pakai skill agen berikut, satu sebagai pemandu utama:
       }
 
       const visible = Math.min(shown, limit);
-      if (count) count.textContent = `${visible} dari ${rows.length} item`;
+      if (count) count.textContent = `${visible} dari ${shown} item`;
       if (empty) empty.hidden = shown > 0;
       if (loadMore) {
         const left = shown - limit;
@@ -378,6 +414,18 @@ Pakai skill agen berikut, satu sebagai pemandu utama:
     const copyBlock = document.querySelector<HTMLButtonElement>('[data-copy="#block-out"]');
     const copyLink = document.querySelector<HTMLButtonElement>('[data-copy="#link-out"]');
     const clearPicks = document.querySelector<HTMLButtonElement>('#clear-picks');
+    const chips = document.querySelector<HTMLElement>('#workbench-chips');
+    const outputTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-output-tab]'));
+    const previewDialog = document.querySelector<HTMLDialogElement>('#quick-preview');
+    const toast = document.querySelector<HTMLElement>('#catalog-toast');
+    let outputMode = 'chat';
+    let toastTimer = 0;
+    function showToast(message: string) {
+      if (!toast) return;
+      toast.textContent = message; toast.classList.add('is-visible');
+      window.clearTimeout(toastTimer); toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2000);
+    }
+    document.addEventListener('catalog:toast', (event) => showToast((event as CustomEvent<string>).detail));
 
     const toItem = (box: HTMLInputElement): PromptItem => ({
       name: box.dataset.name ?? '',
@@ -410,11 +458,18 @@ Pakai skill agen berikut, satu sebagai pemandu utama:
       const picked = selectedBoxes();
       const items = picked.map(toItem);
       const block = buildSkillBlock(items);
-      const prompt = buildCombinedPrompt(items, {
+      const chatPrompt = buildCombinedPrompt(items, {
         goal: goal?.value,
         target: target?.value,
         stack: stack?.value,
       });
+      const prompt = outputMode === 'chat' ? chatPrompt : outputMode === 'rules'
+        ? items.length ? [`# Project Rules`, ...picked.flatMap((box) => {
+            let rules: string[] = [];
+            try { rules = JSON.parse(box.dataset.promptRules ?? '[]'); } catch {}
+            return [`\n## ${box.dataset.name}`, ...(rules.length ? rules.map((rule) => `- ${rule}`) : [`- ${box.dataset.trigger}`])];
+          }), ...picked.flatMap((box) => { let avoid: string[]=[]; try { avoid=JSON.parse(box.dataset.avoidRules ?? '[]'); } catch {} return avoid.length ? [`\n### Hindari`, ...avoid.map((rule)=>`- ${rule}`)] : []; })].join('\n') : ''
+        : picked.map((box) => box.dataset.install?.trim()).filter((install) => install && install !== 'Lihat README').join('\n') || 'Item terpilih tidak menyediakan perintah install eksplisit. Buka README repositori untuk petunjuk setup.';
       const link = items.length
         ? `${location.origin}${location.pathname}?items=${picked.map((box) => box.dataset.id).join(',')}#racikan`
         : '';
@@ -455,6 +510,14 @@ Pakai skill agen berikut, satu sebagai pemandu utama:
       if (quickWrap) quickWrap.hidden = picked.length > 0;
       if (blockOut) blockOut.textContent = block;
       if (linkOut) linkOut.textContent = link;
+      if (chips) {
+        chips.replaceChildren(...picked.map((box) => {
+          const chip = document.createElement('span'); chip.className = 'workbench-chip';
+          const name = document.createElement('span'); name.textContent = box.dataset.name ?? '';
+          const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', `Hapus ${name.textContent} dari racikan`);
+          remove.addEventListener('click', () => { box.checked = false; update(); showToast('Item dihapus'); }); chip.append(name, remove); return chip;
+        }));
+      }
 
       const groups = conflictGroups(items);
       if (groups.length > 0) {
@@ -479,6 +542,7 @@ Pakai skill agen berikut, satu sebagai pemandu utama:
           return;
         }
         update();
+        showToast(box.checked ? 'Item ditambahkan' : 'Item dihapus');
       });
     }
 
@@ -499,6 +563,55 @@ Pakai skill agen berikut, satu sebagai pemandu utama:
       update();
     });
 
+    outputTabs.forEach((tab) => tab.addEventListener('click', () => {
+      outputMode = tab.dataset.outputTab ?? 'chat';
+      outputTabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+      update();
+    }));
+    outputTabs.forEach((tab, index) => tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + outputTabs.length) % outputTabs.length;
+      outputTabs[next].focus(); outputTabs[next].click();
+    }));
+
+    let previewBox: HTMLInputElement | null = null;
+    function paintList(selector: string, values: string[]) {
+      const list = previewDialog?.querySelector<HTMLElement>(selector); if (!list) return;
+      list.replaceChildren(...(values.length ? values : ['Belum ada aturan yang dicantumkan.']).map((value) => { const li = document.createElement('li'); li.textContent = value; return li; }));
+    }
+    document.querySelectorAll<HTMLButtonElement>('[data-preview]').forEach((button) => button.addEventListener('click', () => {
+      const row = button.closest<HTMLElement>('.row'); previewBox = row?.querySelector<HTMLInputElement>('.item-check') ?? null;
+      if (!row || !previewBox || !previewDialog) return;
+      previewDialog.querySelector('#preview-title')!.textContent = previewBox.dataset.name ?? '';
+      previewDialog.querySelector<HTMLElement>('[data-preview-summary]')!.textContent = row.querySelector('.row-sum')?.textContent ?? '';
+      const parse = (value: string | undefined) => { try { return JSON.parse(value ?? '[]') as string[]; } catch { return []; } };
+      paintList('[data-prompt-rules]', parse(previewBox.dataset.promptRules));
+      paintList('[data-avoid-rules]', parse(previewBox.dataset.avoidRules));
+      previewDialog.querySelector<HTMLElement>('[data-preview-install]')!.textContent = previewBox.dataset.install || 'Lihat README';
+      previewDialog.querySelector<HTMLElement>('[data-preview-before]')!.textContent = row.querySelector('.diff-before p')?.textContent ?? 'Belum ada contoh.';
+      previewDialog.querySelector<HTMLElement>('[data-preview-after]')!.textContent = row.querySelector('.diff-after p')?.textContent ?? 'Belum ada contoh.';
+      previewDialog.querySelector<HTMLAnchorElement>('[data-full-page]')!.href = `/item/${previewBox.dataset.id}/`;
+      const pick = previewDialog.querySelector<HTMLButtonElement>('[data-preview-pick]')!;
+      const paintPick = () => { pick.textContent = previewBox?.checked ? 'Hapus dari Racikan' : 'Tambahkan ke Racikan'; };
+      paintPick(); previewDialog.showModal();
+    }));
+    previewDialog?.querySelector('.preview-close')?.addEventListener('click', () => previewDialog.close());
+    previewDialog?.addEventListener('click', (event) => { if (event.target === previewDialog) previewDialog.close(); });
+    previewDialog?.querySelector('[data-preview-pick]')?.addEventListener('click', () => {
+      if (!previewBox) return;
+      if (!previewBox.checked && selectedBoxes().length >= MAX_RACIKAN) { showNote(`Maksimal ${MAX_RACIKAN} item per racikan.`); return; }
+      previewBox.checked = !previewBox.checked; update(); showToast(previewBox.checked ? 'Item ditambahkan' : 'Item dihapus');
+      const pick = previewDialog.querySelector<HTMLButtonElement>('[data-preview-pick]'); if (pick) pick.textContent = previewBox.checked ? 'Hapus dari Racikan' : 'Tambahkan ke Racikan';
+    });
+    previewDialog?.querySelector('[data-install-copy]')?.addEventListener('click', async () => {
+      const text = previewDialog.querySelector('[data-preview-install]')?.textContent ?? '';
+      try { await navigator.clipboard.writeText(text); showToast('Perintah install disalin'); } catch { showToast('Clipboard tidak tersedia'); }
+    });
+
+    if (goal) goal.value = params.get('goal') ?? '';
+    if (target) target.value = params.get('audience') ?? '';
+    if (stack) stack.value = params.get('stack') ?? '';
     const requested = params.get('items');
     if (requested) {
       const wanted = new Set(requested.split(',').map((id) => id.trim()).filter(Boolean));

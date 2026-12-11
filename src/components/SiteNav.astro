@@ -4,15 +4,41 @@ const isHome = path === '/';
 const isKatalog = path.startsWith('/katalog') || path.startsWith('/item/');
 const isKoleksi = path.startsWith('/koleksi');
 const isTentang = path.startsWith('/tentang');
+import curated from '../../data/curated.json';
+import discovered from '../../data/discovered.json';
+import recipes from '../../data/recipes.json';
+type PaletteItem = { id: string; name: string; kind?: string; repo?: string; summary?: string };
+const commands = [
+  ...recipes.map((r) => ({ title:r.name, detail:r.description, type:'Blueprint Project', href:`/katalog?items=${r.item_ids.join(',')}&goal=${encodeURIComponent(r.default_goal)}&audience=${encodeURIComponent(r.default_audience)}&stack=${encodeURIComponent(r.default_stack)}` })),
+  ...([...curated,...discovered] as unknown as PaletteItem[]).filter((x)=>x.id&&x.name).map((x)=>({title:x.name,detail:`${x.kind==='library'?'Library':'Katalog Item'} · ${x.repo} · ${x.summary??''}`,type:x.kind==='library'?'Library':'Katalog Item',href:`/katalog?items=${x.id}`})),
+];
 ---
-
 <header class="site">
   <a class="wordmark" href="/"><span class="wordmark-mark" aria-hidden="true">K/</span> Katalog Skill Agen</a>
   <nav class="site-nav" aria-label="Navigasi utama">
-    <a href="/" class:list={[{ active: isHome }]} aria-current={isHome ? 'page' : undefined}>Beranda</a>
-    <a href="/katalog" class:list={[{ active: isKatalog }]} aria-current={isKatalog ? 'page' : undefined}>Katalog</a>
-    <a href="/koleksi/ui-anti-ai-slop" class:list={[{ active: isKoleksi }]} aria-current={isKoleksi ? 'page' : undefined}>Koleksi</a>
-    <a href="/tentang" class:list={[{ active: isTentang }]} aria-current={isTentang ? 'page' : undefined}>Cara Kerja</a>
+    <a href="/" class:list={[{ active:isHome }]} aria-current={isHome?'page':undefined}>Beranda</a>
+    <a href="/katalog" class:list={[{ active:isKatalog }]} aria-current={isKatalog?'page':undefined}>Katalog</a>
+    <a href="/koleksi/ui-anti-ai-slop" class:list={[{ active:isKoleksi }]} aria-current={isKoleksi?'page':undefined}>Koleksi</a>
+    <a href="/tentang" class:list={[{ active:isTentang }]} aria-current={isTentang?'page':undefined}>Cara Kerja</a>
   </nav>
-  <a class="nav-cta" href="/katalog">Rakit Prompt <span aria-hidden="true">↗</span></a>
+  <div class="nav-actions"><button class="nav-search" type="button" data-palette-open aria-haspopup="dialog" aria-label="Cari cepat, Ctrl+K">Cari cepat <kbd>Ctrl+K</kbd></button><a class="nav-cta" href="/katalog">Rakit Prompt <span aria-hidden="true">↗</span></a></div>
 </header>
+<dialog class="command-palette" aria-labelledby="palette-title">
+  <div class="palette-shell"><h2 id="palette-title" class="sr-only">Pencarian cepat</h2><label class="sr-only" for="palette-query">Cari blueprint dan katalog</label><input id="palette-query" type="search" placeholder="Cari blueprint project atau item katalog…" autocomplete="off" /><p class="palette-hint">↑ ↓ navigasi · Enter buka · Esc tutup</p><div class="palette-results" role="listbox" aria-label="Hasil pencarian"></div></div>
+</dialog>
+<script define:vars={{ commands }}>
+  const palette=document.querySelector('.command-palette'),input=palette?.querySelector('#palette-query'),results=palette?.querySelector('.palette-results');
+  let rows=[],active=0;
+  function draw(){if(!results)return;const term=(input.value||'').trim().toLocaleLowerCase();rows=commands.filter(x=>`${x.title} ${x.detail} ${x.type}`.toLocaleLowerCase().includes(term)).slice(0,12);active=Math.min(active,Math.max(rows.length-1,0));results.replaceChildren(...rows.map((row,i)=>{const b=document.createElement('button');b.type='button';b.className='palette-result';b.setAttribute('role','option');b.setAttribute('aria-selected',String(i===active));const type=document.createElement('span');type.className='palette-type';type.textContent=row.type;const title=document.createElement('strong');title.textContent=row.title;const detail=document.createElement('small');detail.textContent=row.detail;b.append(type,title,detail);b.addEventListener('mouseenter',()=>{active=i;paint()});b.addEventListener('click',()=>location.href=row.href);return b;}));if(!rows.length){const p=document.createElement('p');p.className='palette-empty';p.textContent='Tidak ada hasil.';results.append(p);}}
+  function paint(){results?.querySelectorAll('.palette-result').forEach((el,i)=>el.setAttribute('aria-selected',String(i===active)));results?.querySelector('[aria-selected="true"]')?.scrollIntoView({block:'nearest'});}
+  function openPalette(){palette.showModal();input.value='';active=0;draw();requestAnimationFrame(()=>input.focus());}
+  document.querySelector('[data-palette-open]')?.addEventListener('click',openPalette);input?.addEventListener('input',()=>{active=0;draw()});palette?.addEventListener('click',e=>{if(e.target===palette)palette.close()});
+  palette?.addEventListener('keydown',e=>{if(!rows.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length;paint();}if(e.key==='Enter'&&rows[active]){e.preventDefault();location.href=rows[active].href;}});
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!palette.open)openPalette();}});
+</script>
+<style>
+  .nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:.5rem}.nav-search{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .7rem;border:1px solid #262a33;border-radius:8px;background:#14161b;color:#ededf0;font:inherit;font-size:.78rem;cursor:pointer;transition:background-color 160ms ease,border-color 160ms ease}.nav-search:hover{background:#1b1e25;border-color:#414651}.nav-search kbd{color:#969ca8;font-size:.65rem}
+  .command-palette{width:min(640px,calc(100vw - 2rem));max-height:min(80vh,700px);margin:10vh auto auto;padding:0;overflow:hidden;border:1px solid #262a33;border-radius:14px;background:#14161b;color:#ededf0;opacity:0;transform:translateY(-8px);transition:opacity 180ms ease,transform 180ms ease,overlay 180ms ease allow-discrete,display 180ms ease allow-discrete}.command-palette[open]{opacity:1;transform:translateY(0)}@starting-style{.command-palette[open]{opacity:0;transform:translateY(-8px)}}.command-palette::backdrop{background:rgb(0 0 0 / .68)}
+  .palette-shell{padding:1rem}#palette-query{width:100%;padding:.9rem 1rem;border:1px solid #262a33;border-radius:9px;background:#0d0e11;color:inherit;font:inherit}.palette-hint{margin:.55rem .2rem .8rem;color:#969ca8;font-size:.72rem}.palette-results{display:grid;gap:.35rem;max-height:55vh;overflow:auto}.palette-result{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;padding:.7rem;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;text-align:left;cursor:pointer}.palette-result[aria-selected=true],.palette-result:hover{border-color:#262a33;background:#1b1e25}.palette-result strong{grid-column:1}.palette-result small{grid-column:1/-1;overflow:hidden;color:#969ca8;text-overflow:ellipsis;white-space:nowrap}.palette-type{grid-column:2;grid-row:1;color:#c4c8d0;font-size:.68rem}.palette-empty{padding:1rem;color:#969ca8}
+  @media(max-width:900px){.nav-actions{grid-column:2;grid-row:1}.nav-cta{display:none}}@media(max-width:640px){.nav-search{padding:.5rem;font-size:0}.nav-search kbd{font-size:.65rem}}
+</style>

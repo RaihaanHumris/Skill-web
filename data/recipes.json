@@ -49,7 +49,7 @@
   },
   {
     "id": "mobile-app",
-    "name": "Aplikasi Mobile (iOS/Android)",
+    "name": "Aplikasi Mobile iOS/Android",
     "platform": "mobile",
     "description": "Fokus navigasi area jempol, target sentuh minimal 44px, serta offline dan loading state yang rapi.",
     "why_this_stack": "anti-slop menjaga antarmuka tetap fungsional di layar kecil dan dashi-ppt-skill membantu menyusun alur presentasi/layar mobile, didampingi Ionicons untuk ikon lintas platform serta Lottie untuk feedback animasi ringan.",

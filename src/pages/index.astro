@@ -1,18 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProjectBuilder from '../components/ProjectBuilder.astro';
 import curatedJson from '../../data/curated.json';
+import discoveredJson from '../../data/discovered.json';
 import type { CatalogItem } from '../lib/catalog';
 import { COLLECTIONS, MAX_RACIKAN, buildCombinedPrompt, collectionTitle, itemPath } from '../lib/catalog';
 
 interface Recipe {
   id: string;
-  title: string;
-  items: string[];
+  name: string;
+  item_ids: string[];
 }
 
 const recipeFiles = import.meta.glob('../../data/recipes.json', { eager: true }) as Record<string, { default: Recipe[] }>;
 const recipes: Recipe[] = Object.values(recipeFiles)[0]?.default ?? [];
-const items = curatedJson as unknown as CatalogItem[];
+const discoveredItems = discoveredJson as unknown as CatalogItem[];
+const items = [...curatedJson, ...discoveredItems.filter((item) => item.kind === 'skill' || item.kind === 'library')] as unknown as CatalogItem[];
 const example = items.find((item) => item.status === 'tested' && item.before && item.after);
 const examplePromptRules = ((example as (CatalogItem & { prompt_rules?: string[] }) | undefined)?.prompt_rules ?? [])
   .filter((rule) => rule.trim())
@@ -24,7 +27,7 @@ const visibleExampleRules = examplePromptRules.length > 0
   : example?.after ? [example.after] : [];
 
 const choices = recipes.length > 0
-  ? recipes.slice(0, 4).map((recipe) => ({ title: recipe.title, ids: recipe.items.slice(0, MAX_RACIKAN) }))
+  ? recipes.slice(0, 4).map((recipe) => ({ title: recipe.name, ids: recipe.item_ids.slice(0, MAX_RACIKAN) }))
   : Object.keys(COLLECTIONS)
       .map((slug) => {
         const collectionItems = items.filter((item) => item.collection === slug);
@@ -63,6 +66,7 @@ const initialPreview = previews[0];
         <p class="lede home-intro">Pilih aturan kerja yang sesuai, cek bentrok, lalu salin prompt untuk agen coding Anda.</p>
         <div class="actions">
           <a class="btn btn-primary" style="width: auto;" href="/katalog">Buka Katalog</a>
+          <ProjectBuilder />
           <a class="btn btn-secondary" href="/tentang">Lihat Cara Kerja</a>
         </div>
       </div>
