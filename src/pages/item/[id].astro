@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { codeToHtml } from 'shiki';
+import { ArrowUpRight, BadgeCheck, Copy, RefreshCw } from 'lucide-react';
 import curatedJson from '../../../data/curated.json';
 import type { CatalogItem } from '../../lib/catalog';
 import { buildItemShare, collectionPath, collectionTitle, itemPath, repoUrl } from '../../lib/catalog';
@@ -14,6 +16,12 @@ const all = curatedJson as unknown as CatalogItem[];
 const siblings = all.filter((entry) => entry.collection === item.collection && entry.id !== item.id);
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
 const share = buildItemShare(item, pageUrl);
+const highlight = (value: string, lang: 'bash' | 'markdown' | 'plaintext') => codeToHtml(value || '—', { lang, theme: 'github-dark-default' });
+const installHtml = item.install ? await highlight(item.install, 'bash') : '';
+const shareHtml = await highlight(share, 'markdown');
+const triggerHtml = await highlight(item.trigger, 'plaintext');
+const beforeHtml = await highlight(item.before, 'plaintext');
+const afterHtml = await highlight(item.after, 'markdown');
 const updated = item.updated_at
   ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium' }).format(new Date(item.updated_at))
   : null;
@@ -29,7 +37,7 @@ const updated = item.updated_at
 
   <div class="meta">
     <span class="tag" data-kind={item.kind}>{item.kind === 'skill' ? 'skill' : 'pustaka'}</span>
-    <span class="tag" data-status={item.status}>{item.status === 'tested' ? 'sudah diuji' : 'dari sync'}</span>
+    <span class="tag tag-icon" data-status={item.status}>{item.status === 'tested' ? <><BadgeCheck size={15} strokeWidth={1.75} aria-hidden="true" /> sudah diuji</> : <><RefreshCw size={15} strokeWidth={1.75} aria-hidden="true" /> dari sync</>}</span>
     <a href={repoUrl(item.repo)}>{repoUrl(item.repo)}</a>
     {item.stars !== undefined && <span>{item.stars.toLocaleString('id-ID')} bintang</span>}
     {updated && <span>diperbarui {updated}</span>}
@@ -45,10 +53,10 @@ const updated = item.updated_at
     {
       item.install ? (
         <>
-          <pre id="item-install">{item.install}</pre>
+          <div id="item-install" class="shiki-block" set:html={installHtml} />
           <div class="actions">
             <button class="btn btn-solid" type="button" data-copy="#item-install" data-label="Salin perintah">
-              Salin perintah
+              <Copy size={16} strokeWidth={1.75} aria-hidden="true" /> Salin perintah
             </button>
             <a class="btn" href={repoUrl(item.repo)}>Buka repo</a>
           </div>
@@ -69,15 +77,15 @@ const updated = item.updated_at
     <div class="stack">
       <div>
         <p class="label">Pemicu</p>
-        <p>{item.trigger}</p>
+        <div class="shiki-block" set:html={triggerHtml} />
       </div>
       <div>
         <p class="label">Sebelum</p>
-        <p class="quote">{item.before}</p>
+        <div class="shiki-block" set:html={beforeHtml} />
       </div>
       <div>
         <p class="label">Sesudah</p>
-        <p class="quote">{item.after}</p>
+        <div class="shiki-block" set:html={afterHtml} />
       </div>
       <div>
         <p class="label">Perbaikan manual</p>
@@ -88,10 +96,10 @@ const updated = item.updated_at
 
   <section aria-labelledby="share-title">
     <h2 id="share-title">Teks share</h2>
-    <pre id="item-share">{share}</pre>
+    <div id="item-share" class="shiki-block" set:html={shareHtml} />
     <div class="actions">
       <button class="btn" type="button" data-copy="#item-share" data-label="Salin teks share">
-        Salin teks share
+        <Copy size={16} strokeWidth={1.75} aria-hidden="true" /> Salin teks share
       </button>
       <a class="btn" href={pageUrl}>Buka halaman ini</a>
     </div>
@@ -121,3 +129,7 @@ const updated = item.updated_at
     )
   }
 </Base>
+<style is:global>
+  .shiki-block pre { margin: .5rem 0; padding: .9rem 1rem; overflow: auto; border: 1px solid #262a33; border-radius: 10px; background: #0d0e11 !important; color: #e7e9ee; font: .84rem/1.65 var(--mono); }
+  .meta .tag-icon { display: inline-flex; align-items: center; gap: .35rem; }
+</style>

@@ -1,6 +1,8 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { ArrowUpRight, Copy, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { toast as notify } from 'sonner';
 import { buildPrompt } from '../lib/catalog';
 import type { PromptItem } from '../lib/catalog';
 
@@ -53,7 +55,6 @@ export default function BlueprintModal({ recipes }: Props) {
   const [goal, setGoal] = useState(recipes[0]?.default_goal ?? '');
   const [audience, setAudience] = useState(recipes[0]?.default_audience ?? '');
   const [stack, setStack] = useState(recipes[0]?.default_stack ?? '');
-  const [toast, setToast] = useState<string | null>(null);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -94,12 +95,6 @@ export default function BlueprintModal({ recipes }: Props) {
     };
   }, [open]);
 
-  useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 2000);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
-
   const selectedItems = (active?.items ?? []).filter((item) => checked.includes(item.id));
 
   // Blok instruksi memakai buildPrompt() yang sama dengan halaman katalog.
@@ -118,9 +113,9 @@ export default function BlueprintModal({ recipes }: Props) {
     if (!prompt) return;
     try {
       await navigator.clipboard.writeText(prompt);
-      setToast('Prompt berhasil disalin');
+      notify.success('Prompt berhasil disalin');
     } catch {
-      setToast('Clipboard tidak tersedia');
+      notify.error('Clipboard tidak tersedia');
     }
   };
 
@@ -138,7 +133,7 @@ export default function BlueprintModal({ recipes }: Props) {
         whileTap={{ scale: 0.97 }}
         onClick={() => setOpen(true)}
       >
-        Mau Bangun Project?
+        <Sparkles size={16} strokeWidth={1.75} aria-hidden="true" /> Mau Bangun Project?
       </motion.button>
 
       {/* Portal ke body: transform pada hero membuat `fixed` terkurung di kolomnya. */}
@@ -178,10 +173,10 @@ export default function BlueprintModal({ recipes }: Props) {
                     aria-label="Tutup dialog"
                     onClick={() => {
                       setOpen(false);
-                      triggerRef.current?.focus();
+                      returnFocus.current?.focus();
                     }}
                   >
-                    ×
+                    <X size={17} strokeWidth={1.75} aria-hidden="true" />
                   </button>
                 </div>
                 <h2 id="project-title">Mau bangun project apa?</h2>
@@ -271,9 +266,9 @@ export default function BlueprintModal({ recipes }: Props) {
                             disabled={!prompt}
                             onClick={copy}
                           >
-                            Salin Prompt Sekarang
+                            <Copy size={16} strokeWidth={1.75} aria-hidden="true" /> Salin Prompt Sekarang
                           </motion.button>
-                          <a className="btn btn-secondary" href={editHref}>Sesuaikan di Katalog</a>
+                          <a className="btn btn-secondary" href={editHref}>Sesuaikan di Katalog <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" /></a>
                         </div>
                       </div>
                     </motion.div>
@@ -287,25 +282,6 @@ export default function BlueprintModal({ recipes }: Props) {
           document.body,
         )}
 
-      {typeof document !== 'undefined' &&
-        createPortal(
-          <AnimatePresence>
-            {toast && (
-          <motion.div
-            className="catalog-toast"
-            role="status"
-            aria-live="polite"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.16 }}
-          >
-            {toast}
-          </motion.div>
-        )}
-          </AnimatePresence>,
-          document.body,
-        )}
     </MotionConfig>
   );
 }

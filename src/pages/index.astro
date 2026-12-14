@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { codeToHtml } from 'shiki';
+import { ArrowUpRight, Copy } from 'lucide-react';
 import BlueprintModal from '../components/BlueprintModal';
 import type { BlueprintRecipe } from '../components/BlueprintModal';
 import curatedJson from '../../data/curated.json';
@@ -55,12 +57,16 @@ const previews = choices
       title: choice.title,
       items: selected.map(({ id, name, repo }) => ({ id, name, repo })),
       prompt: buildCombinedPrompt(promptItems),
+      promptHtml: '',
       href: `/katalog?items=${selected.map((item) => item.id).join(',')}`,
     };
   })
   .filter((choice) => choice.items.length > 0);
 
 const initialPreview = previews[0];
+for (const preview of previews) preview.promptHtml = await codeToHtml(preview.prompt || 'Belum ada racikan untuk ditampilkan.', { lang: 'markdown', theme: 'github-dark-default' });
+const exampleBeforeHtml = example?.before ? await codeToHtml(example.before, { lang: 'plaintext', theme: 'github-dark-default' }) : '';
+const exampleAfterHtml = example?.after ? await codeToHtml(example.after, { lang: 'markdown', theme: 'github-dark-default' }) : '';
 
 const allItems = getAllItems();
 const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
@@ -121,12 +127,12 @@ const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
             <span class="label">Pratinjau prompt</span>
             <span class="tag">{initialPreview?.items.length ?? 0} item</span>
           </div>
-          <pre id="hero-prompt">{initialPreview?.prompt ?? 'Belum ada racikan untuk ditampilkan.'}</pre>
+          <div class="home-shiki" id="hero-prompt" set:html={initialPreview?.promptHtml ?? ''} />
           <ul class="preview-items" id="preview-items" aria-label="Item dalam racikan">
             {initialPreview?.items.map((item) => <li>{item.name} <span>{item.repo}</span></li>)}
           </ul>
           <div class="preview-actions">
-            <button class="btn btn-copy-preview" type="button" data-copy="#hero-prompt" data-label="Salin">Salin</button>
+            <button class="btn btn-copy-preview" type="button" data-copy="#hero-prompt" data-label="Salin"><Copy size={16} strokeWidth={1.75} aria-hidden="true" /> Salin</button>
             <a id="preview-edit-link" href={initialPreview?.href ?? '/katalog'}>Edit di Katalog <span aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -160,9 +166,9 @@ const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
         <p class="trigger-quote">Pemicu: “{example.trigger}”</p>
       </div>
       <div class="comparison-columns">
-        <div class="specimen-before"><span class="label">Tanpa skill</span><p>{example.before}</p></div>
+        <div class="specimen-before"><span class="label">Tanpa skill</span><div class="home-shiki" set:html={exampleBeforeHtml} /></div>
         <div class="specimen-after">
-          <span class="label">Pakai racikan</span><p>{example.summary}</p>
+          <span class="label">Pakai racikan</span><p>{example.summary}</p><div class="home-shiki" set:html={exampleAfterHtml} />
           {visibleExampleRules.length > 0 && <ul class="specimen-rules" aria-label="Aturan konkret dari item diuji">
             {visibleExampleRules.map((rule) => <li>{rule}</li>)}
           </ul>}
@@ -183,7 +189,7 @@ const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
     function showPreview(index) {
       const preview = previews[index];
       if (!preview || !prompt || !itemList || !editLink) return;
-      prompt.textContent = preview.prompt;
+      prompt.innerHTML = preview.promptHtml;
       itemList.replaceChildren(...preview.items.map((item) => {
         const line = document.createElement('li');
         line.textContent = item.name;

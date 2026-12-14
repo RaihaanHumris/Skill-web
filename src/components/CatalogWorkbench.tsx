@@ -1,6 +1,8 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { BadgeCheck, Copy, FileDown, Globe, Link2, RefreshCw, Smartphone, X, ArrowUpRight } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { toast as notify } from 'sonner';
 import {
   AGENT_SCOPES,
   AGENT_TARGETS,
@@ -64,6 +66,7 @@ export default function CatalogWorkbench({ items }: Props) {
   const [kind, setKind] = useState<'all' | 'skill' | 'library'>('all');
   const [status, setStatus] = useState<'all' | 'tested' | 'auto'>('all');
   const [collection, setCollection] = useState('all');
+  const [platform, setPlatform] = useState<'all' | 'web' | 'mobile'>('all');
   const [tag, setTag] = useState('all');
   const [limit, setLimit] = useState(PAGE);
   const [picked, setPicked] = useState<string[]>([]);
@@ -74,7 +77,6 @@ export default function CatalogWorkbench({ items }: Props) {
   const [agent, setAgent] = useState<AgentTarget>('hermes');
   const [agentScope, setAgentScope] = useState<AgentInstallScope>('project');
   const [preview, setPreview] = useState<string | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
   const searchRef = useRef<HTMLInputElement>(null);
@@ -101,10 +103,11 @@ export default function CatalogWorkbench({ items }: Props) {
       if (kind !== 'all' && item.kind !== kind) return false;
       if (status !== 'all' && item.status !== status) return false;
       if (collection !== 'all' && item.collection !== collection) return false;
+      if (platform !== 'all' && !(item.platforms ?? []).includes(platform)) return false;
       if (tag !== 'all' && !(item.tags ?? []).includes(tag)) return false;
       return true;
     });
-  }, [items, query, kind, status, collection, tag]);
+  }, [items, query, kind, status, collection, platform, tag]);
 
   const visible = filtered.slice(0, limit);
   const pickedItems = picked.map((id) => byId.get(id)).filter((item): item is WorkbenchItem => Boolean(item));
@@ -116,10 +119,10 @@ export default function CatalogWorkbench({ items }: Props) {
     setPicked((current) => {
       if (current.includes(id)) return current.filter((value) => value !== id);
       if (current.length >= MAX_RACIKAN) {
-        setToast(`Maksimal ${MAX_RACIKAN} item per racikan. Lepas satu dulu.`);
+        notify.warning(`Maksimal ${MAX_RACIKAN} item per racikan. Lepas satu dulu.`);
         return current;
       }
-      setToast('Item ditambahkan');
+      notify.success('Item ditambahkan ke racikan');
       return [...current, id];
     });
   }, []);
@@ -156,13 +159,6 @@ export default function CatalogWorkbench({ items }: Props) {
   }, [hydrated, tag, kind, goal, target, stack, picked]);
 
   useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 2000);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
-
-  useEffect(() => {
-    const onToast = (event: Event) => setToast((event as CustomEvent<string>).detail);
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
       const active = document.activeElement;
@@ -170,10 +166,8 @@ export default function CatalogWorkbench({ items }: Props) {
       event.preventDefault();
       searchRef.current?.focus();
     };
-    document.addEventListener('catalog:toast', onToast);
     document.addEventListener('keydown', onKey);
     return () => {
-      document.removeEventListener('catalog:toast', onToast);
       document.removeEventListener('keydown', onKey);
     };
   }, []);
@@ -234,9 +228,9 @@ export default function CatalogWorkbench({ items }: Props) {
     if (!text.trim()) return;
     try {
       await navigator.clipboard.writeText(text.trim());
-      setToast(message);
+      notify.success(message);
     } catch {
-      setToast('Clipboard tidak tersedia');
+      notify.error('Clipboard tidak tersedia');
     }
   };
 
@@ -248,7 +242,7 @@ export default function CatalogWorkbench({ items }: Props) {
     anchor.download = filename;
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setToast(message);
+    notify.success(message);
   };
 
   const previewItem = preview ? byId.get(preview) : undefined;
@@ -276,7 +270,7 @@ export default function CatalogWorkbench({ items }: Props) {
                   transition={quick}
                 >
                   <span>{item.name}</span>
-                  <button type="button" aria-label={`Hapus ${item.name} dari racikan`} onClick={() => togglePick(item.id)}>×</button>
+                  <button type="button" aria-label={`Hapus ${item.name} dari racikan`} onClick={() => togglePick(item.id)}><X size={15} strokeWidth={1.75} aria-hidden="true" /></button>
                 </motion.span>
               ))}
             </AnimatePresence>
@@ -402,7 +396,7 @@ export default function CatalogWorkbench({ items }: Props) {
                 disabled={pickedItems.length === 0}
                 onClick={() => copy(output.text, 'Prompt berhasil disalin')}
               >
-                Salin Prompt
+                <Copy size={16} strokeWidth={1.75} aria-hidden="true" /> Salin Prompt
               </motion.button>
               <motion.button
                 className="btn btn-secondary"
@@ -412,7 +406,7 @@ export default function CatalogWorkbench({ items }: Props) {
                 disabled={pickedItems.length === 0}
                 onClick={() => copy(shareLink, 'Link racikan disalin')}
               >
-                Salin Link Racikan
+                <Link2 size={16} strokeWidth={1.75} aria-hidden="true" /> Salin Link Racikan
               </motion.button>
             </div>
             <div className="workbench-download-row" aria-label="Unduh file aturan">
@@ -424,7 +418,7 @@ export default function CatalogWorkbench({ items }: Props) {
                 disabled={pickedItems.length === 0}
                 onClick={() => download(buildSkillMarkdown(pickedItems, { goal, audience: target, stack }), 'SKILL.md', 'File SKILL.md diunduh')}
               >
-                Unduh SKILL.md
+                <FileDown size={16} strokeWidth={1.75} aria-hidden="true" /> Unduh SKILL.md
               </motion.button>
               {agent === 'antigravity-ide' && (
                 <motion.button
@@ -435,7 +429,7 @@ export default function CatalogWorkbench({ items }: Props) {
                   disabled={pickedItems.length === 0}
                   onClick={() => download(buildWorkspaceRulesMarkdown(pickedItems, { goal, audience: target, stack }, 'GEMINI.md'), 'GEMINI.md', 'File GEMINI.md diunduh')}
                 >
-                  Unduh GEMINI.md
+                  <FileDown size={16} strokeWidth={1.75} aria-hidden="true" /> Unduh GEMINI.md
                 </motion.button>
               )}
               {agent === 'codex' && (
@@ -447,7 +441,7 @@ export default function CatalogWorkbench({ items }: Props) {
                   disabled={pickedItems.length === 0}
                   onClick={() => download(buildWorkspaceRulesMarkdown(pickedItems, { goal, audience: target, stack }, 'AGENTS.md'), 'AGENTS.md', 'File AGENTS.md diunduh')}
                 >
-                  Unduh AGENTS.md
+                  <FileDown size={16} strokeWidth={1.75} aria-hidden="true" /> Unduh AGENTS.md
                 </motion.button>
               )}
               {agent === 'cursor' && (
@@ -459,7 +453,7 @@ export default function CatalogWorkbench({ items }: Props) {
                   disabled={pickedItems.length === 0}
                   onClick={() => download(buildCursorRules(pickedItems, { goal, audience: target, stack }), '.cursorrules', 'File .cursorrules diunduh')}
                 >
-                  Unduh .cursorrules
+                  <FileDown size={16} strokeWidth={1.75} aria-hidden="true" /> Unduh .cursorrules
                 </motion.button>
               )}
             </div>
@@ -498,12 +492,28 @@ export default function CatalogWorkbench({ items }: Props) {
               </select>
             </div>
             <div className="field">
-              <label htmlFor="f-status">Status</label>
-              <select id="f-status" value={status} onChange={(event) => { setStatus(event.target.value as typeof status); resetPaging(); }}>
-                <option value="all">Semua</option>
-                <option value="tested">DIUJI</option>
-                <option value="auto">SYNC</option>
-              </select>
+              <span>Status</span>
+              <div className="filter-pills" role="group" aria-label="Saring status">
+                <button type="button" aria-pressed={status === 'all'} onClick={() => { setStatus('all'); resetPaging(); }}>Semua</button>
+                <button type="button" aria-pressed={status === 'tested'} onClick={() => { setStatus('tested'); resetPaging(); }}>
+                  <BadgeCheck size={15} strokeWidth={1.75} aria-hidden="true" /> DIUJI
+                </button>
+                <button type="button" aria-pressed={status === 'auto'} onClick={() => { setStatus('auto'); resetPaging(); }}>
+                  <RefreshCw size={15} strokeWidth={1.75} aria-hidden="true" /> SYNC
+                </button>
+              </div>
+            </div>
+            <div className="field">
+              <span>Platform</span>
+              <div className="filter-pills" role="group" aria-label="Saring platform">
+                <button type="button" aria-pressed={platform === 'all'} onClick={() => { setPlatform('all'); resetPaging(); }}>Semua</button>
+                <button type="button" aria-pressed={platform === 'web'} onClick={() => { setPlatform('web'); resetPaging(); }}>
+                  <Globe size={15} strokeWidth={1.75} aria-hidden="true" /> Web
+                </button>
+                <button type="button" aria-pressed={platform === 'mobile'} onClick={() => { setPlatform('mobile'); resetPaging(); }}>
+                  <Smartphone size={15} strokeWidth={1.75} aria-hidden="true" /> Mobile
+                </button>
+              </div>
             </div>
             <div className="field">
               <label htmlFor="f-collection">Koleksi</label>
@@ -582,7 +592,20 @@ export default function CatalogWorkbench({ items }: Props) {
                         <div className="item-head">
                           <a className="row-title" href={itemPath(item.id)}>{item.name}</a>
                           <span className="tag" data-kind={item.kind}>{item.kind === 'skill' ? 'skill' : 'pustaka'}</span>
-                          <span className="tag" data-status={item.status}>{item.status === 'tested' ? 'diuji' : 'sync'}</span>
+                          <span className="tag tag-icon" data-status={item.status}>
+                            {item.status === 'tested'
+                              ? <BadgeCheck size={15} strokeWidth={1.75} aria-hidden="true" />
+                              : <RefreshCw size={15} strokeWidth={1.75} aria-hidden="true" />}
+                            {item.status === 'tested' ? 'DIUJI' : 'SYNC'}
+                          </span>
+                          {(item.platforms ?? []).map((value) => (
+                            <span className="tag tag-icon" data-platform={value} key={`${item.id}-${value}`}>
+                              {value === 'web'
+                                ? <Globe size={15} strokeWidth={1.75} aria-hidden="true" />
+                                : <Smartphone size={15} strokeWidth={1.75} aria-hidden="true" />}
+                              {value === 'web' ? 'Web' : 'Mobile'}
+                            </span>
+                          ))}
                           {item.conflict_group && <span className="tag">{item.conflict_group}</span>}
                         </div>
                         <p className="row-sum">{item.summary}</p>
@@ -697,7 +720,7 @@ export default function CatalogWorkbench({ items }: Props) {
                   returnFocus.current?.focus();
                 }}
               >
-                ×
+                <X size={16} strokeWidth={1.75} aria-hidden="true" />
               </button>
               <p className="label">Pratinjau item</p>
               <h2 id="preview-title">{previewItem.name}</h2>
@@ -725,7 +748,7 @@ export default function CatalogWorkbench({ items }: Props) {
                   aria-label="Salin perintah install"
                   onClick={() => copy(previewItem.install || 'Lihat README', 'Perintah install disalin')}
                 >
-                  Salin perintah
+                  <Copy size={15} strokeWidth={1.75} aria-hidden="true" /> Salin perintah
                 </button>
               </section>
               <section>
@@ -742,7 +765,7 @@ export default function CatalogWorkbench({ items }: Props) {
                 >
                   {picked.includes(previewItem.id) ? 'Hapus dari Racikan' : 'Tambahkan ke Racikan'}
                 </motion.button>
-                <a className="btn btn-secondary" href={itemPath(previewItem.id)}>Buka Halaman Penuh →</a>
+                <a className="btn btn-secondary" href={itemPath(previewItem.id)}>Buka Halaman Penuh <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" /></a>
               </div>
             </motion.article>
           </motion.div>
@@ -751,25 +774,6 @@ export default function CatalogWorkbench({ items }: Props) {
           document.body,
         )}
 
-      {typeof document !== 'undefined' &&
-        createPortal(
-          <AnimatePresence>
-            {toast && (
-          <motion.div
-            className="catalog-toast"
-            role="status"
-            aria-live="polite"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.16 }}
-          >
-            {toast}
-          </motion.div>
-        )}
-          </AnimatePresence>,
-          document.body,
-        )}
     </MotionConfig>
   );
 }

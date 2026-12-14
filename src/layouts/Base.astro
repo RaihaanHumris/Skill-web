@@ -1,5 +1,6 @@
 ---
 import SiteNav from '../components/SiteNav.astro';
+import SiteFeedback from '../components/SiteFeedback';
 
 interface Props {
   title: string;
@@ -26,6 +27,7 @@ const {
     <title>{title}</title>
   </head>
   <body>
+    <SiteFeedback client:load />
     <div class="wrap">
       <SiteNav />
       <main>
@@ -36,11 +38,7 @@ const {
         <a href="https://github.com/topics/agent-skill">Sumber: GitHub agent-skill ↗</a>
       </footer>
     </div>
-    <p id="copy-status" class="sr-only" aria-live="polite"></p>
-
     <script>
-      const statusEl = document.getElementById('copy-status');
-
       document.addEventListener('click', async (event) => {
         const target = event.target;
         const button = target instanceof Element ? target.closest('[data-copy]') : null;
@@ -52,16 +50,15 @@ const {
 
         try {
           await navigator.clipboard.writeText((source.textContent ?? '').trim());
-          button.textContent = 'Tersalin';
-          if (statusEl) statusEl.textContent = `${label} tersalin ke clipboard.`;
-          document.dispatchEvent(new CustomEvent('catalog:toast', { detail: label.includes('Link') ? 'Link racikan disalin' : 'Prompt berhasil disalin' }));
+          button.dataset.copyState = 'success';
+          document.dispatchEvent(new CustomEvent('catalog:toast', { detail: `${label.replace(/^Salin\s*/, '')} disalin` }));
         } catch {
-          button.textContent = 'Gagal menyalin';
-          if (statusEl) statusEl.textContent = 'Browser menolak akses clipboard. Salin manual dari blok teks.';
+          button.dataset.copyState = 'error';
+          document.dispatchEvent(new CustomEvent('catalog:toast-error', { detail: 'Browser menolak akses clipboard. Salin manual dari blok teks.' }));
         }
 
         window.setTimeout(() => {
-          button.textContent = label;
+          delete button.dataset.copyState;
         }, 1500);
       });
     </script>
@@ -2216,6 +2213,28 @@ const {
         .workbench-action-row .btn,
         .workbench-download-row .btn { flex-basis: 130px; }
       }
+      .command-menu-dialog { position: fixed; z-index: 1200; inset: 0; display: grid; place-items: start center; padding: min(16vh, 8rem) 1rem 1rem; background: rgb(5 6 8 / .72); backdrop-filter: blur(8px); }
+      .command-menu-shell { width: min(680px, 100%); overflow: hidden; border: 1px solid #262a33; border-radius: 14px; background: #14161b; color: #e7e9ee; box-shadow: 0 24px 80px rgb(0 0 0 / .55); }
+      .command-menu-search { display: flex; align-items: center; gap: .75rem; padding: 1rem; border-bottom: 1px solid #262a33; }
+      .command-menu-search > span { display: inline-flex; color: #aeb4bf; }
+      .command-menu-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #f1f2f5; font: inherit; }
+      .command-menu-search kbd, .command-menu-footer { color: #969ca8; font-size: .72rem; }
+      .command-menu-search kbd { padding: .15rem .4rem; border: 1px solid #343943; border-radius: 5px; }
+      .command-menu-shell [cmdk-list] { max-height: min(60vh, 440px); overflow: auto; padding: .4rem; }
+      .command-menu-shell [cmdk-group-heading] { padding: .65rem .65rem .35rem; color: #969ca8; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      .command-menu-shell [cmdk-item] { display: flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .55rem .65rem; border-radius: 8px; cursor: pointer; }
+      .command-menu-shell [cmdk-item][data-selected="true"] { background: #1b1e25; }
+      .command-menu-icon { display: inline-flex; color: #b9c0ca; }
+      .command-menu-copy { display: grid; min-width: 0; flex: 1; }
+      .command-menu-copy strong { overflow: hidden; color: #eceef2; font-size: .84rem; text-overflow: ellipsis; white-space: nowrap; }
+      .command-menu-copy small { overflow: hidden; color: #969ca8; font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; }
+      .command-menu-category { color: #8f96a3; font-size: .65rem; }
+      .command-menu-shell [cmdk-empty] { padding: 1.5rem; color: #aeb4bf; text-align: center; }
+      .command-menu-footer { display: flex; justify-content: flex-end; gap: 1rem; padding: .7rem 1rem; border-top: 1px solid #262a33; }
+      .catalog-page .filter-pills { display: flex; flex-wrap: wrap; gap: .35rem; }
+      .catalog-page .tag-icon { display: inline-flex; align-items: center; gap: .3rem; }
+      .home-page .home-shiki pre { margin: .5rem 0 0; padding: .85rem 1rem; overflow: auto; border: 1px solid #262a33; border-radius: 9px; background: #0d0e11 !important; color: #e7e9ee; font: .79rem/1.6 var(--mono); }
+      .home-page .specimen-after .home-shiki pre { background: #14161b !important; color: #e7e9ee; }
     </style>
   </body>
 </html>
