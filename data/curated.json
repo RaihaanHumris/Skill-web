@@ -1,4 +1,4 @@
-[
+﻿[
   {
     "id": "miqdadbadjuber-anti-slop",
     "repo": "miqdadbadjuber/anti-slop",
@@ -22,6 +22,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "ui-anti-ai-slop"
     ]
   },
   {
@@ -47,6 +50,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "ui-anti-ai-slop"
     ]
   },
   {
@@ -70,6 +76,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -93,6 +102,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -117,6 +129,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -141,6 +156,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -163,6 +181,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -185,6 +206,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -207,6 +231,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -229,6 +256,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -255,6 +285,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -281,6 +314,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -307,6 +343,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "komponen-aksesibel"
     ]
   },
   {
@@ -333,6 +372,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -359,6 +401,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -384,6 +429,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -408,6 +456,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -434,6 +485,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -460,6 +514,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -486,6 +543,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -512,6 +572,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -538,6 +601,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -562,6 +628,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -588,6 +657,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -614,6 +686,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -640,6 +715,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -663,6 +741,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -690,6 +771,9 @@
     "platforms": [
       "web",
       "mobile"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -716,6 +800,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -742,6 +829,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "motion-secukupnya"
     ]
   },
   {
@@ -768,6 +858,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -794,6 +887,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -821,6 +917,9 @@
     "platforms": [
       "web",
       "mobile"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -847,6 +946,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -874,6 +976,9 @@
     "platforms": [
       "web",
       "mobile"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -899,6 +1004,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "komponen-aksesibel"
     ]
   },
   {
@@ -925,6 +1033,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "komponen-aksesibel"
     ]
   },
   {
@@ -951,6 +1062,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -977,6 +1091,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "komponen-aksesibel"
     ]
   },
   {
@@ -1002,6 +1119,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1027,6 +1147,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1053,6 +1176,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1079,6 +1205,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1106,6 +1235,9 @@
     "platforms": [
       "web",
       "mobile"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1132,6 +1264,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1158,6 +1293,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1184,6 +1322,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1210,6 +1351,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1236,6 +1380,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1262,6 +1409,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1288,6 +1438,9 @@
     "platforms": [
       "web",
       "mobile"
+    ],
+    "collections": [
+      "mobile-app-essentials"
     ]
   },
   {
@@ -1314,6 +1467,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1340,6 +1496,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1366,6 +1525,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "dashboard-data-berat"
     ]
   },
   {
@@ -1392,6 +1554,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1418,6 +1583,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "dashboard-data-berat"
     ]
   },
   {
@@ -1443,6 +1611,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1466,6 +1637,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1492,6 +1666,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1518,6 +1695,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1544,6 +1724,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "dashboard-data-berat"
     ]
   },
   {
@@ -1569,6 +1752,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1593,6 +1779,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1619,6 +1808,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "motion-secukupnya"
     ]
   },
   {
@@ -1645,6 +1837,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "motion-secukupnya"
     ]
   },
   {
@@ -1669,6 +1864,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1696,6 +1894,9 @@
     "platforms": [
       "web",
       "mobile"
+    ],
+    "collections": [
+      "mobile-app-essentials"
     ]
   },
   {
@@ -1722,6 +1923,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1748,6 +1952,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1771,6 +1978,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1797,6 +2007,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1823,6 +2036,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1847,6 +2063,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1871,6 +2090,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1897,6 +2119,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1923,6 +2148,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1949,6 +2177,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -1975,6 +2206,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "dashboard-data-berat"
     ]
   },
   {
@@ -1998,6 +2232,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2023,6 +2260,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2049,6 +2289,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2075,6 +2318,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2102,6 +2348,10 @@
     "platforms": [
       "web",
       "mobile"
+    ],
+    "collections": [
+      "mobile-app-essentials",
+      "form-validasi-aman"
     ]
   },
   {
@@ -2128,6 +2378,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2152,6 +2405,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "form-validasi-aman"
     ]
   },
   {
@@ -2178,6 +2434,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "form-validasi-aman"
     ]
   },
   {
@@ -2202,6 +2461,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "form-validasi-aman"
     ]
   },
   {
@@ -2228,6 +2490,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2254,6 +2519,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2280,6 +2548,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2306,6 +2577,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2332,6 +2606,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2356,6 +2633,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2382,6 +2662,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2407,6 +2690,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2433,6 +2719,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2459,6 +2748,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2484,6 +2776,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2510,6 +2805,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2536,6 +2834,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2562,6 +2863,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2588,6 +2892,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2614,6 +2921,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2640,6 +2950,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2666,6 +2979,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2690,6 +3006,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2713,6 +3032,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2739,6 +3061,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2765,6 +3090,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2791,6 +3119,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2816,6 +3147,9 @@
     ],
     "platforms": [
       "mobile"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2842,6 +3176,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2868,6 +3205,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2894,6 +3234,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2920,6 +3263,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2946,6 +3292,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2972,6 +3321,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -2998,6 +3350,9 @@
     ],
     "platforms": [
       "mobile"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3024,6 +3379,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3049,6 +3407,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3075,6 +3436,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3099,6 +3463,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3125,6 +3492,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3150,6 +3520,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3176,6 +3549,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "motion-secukupnya"
     ]
   },
   {
@@ -3202,6 +3578,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3228,6 +3607,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3254,6 +3636,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3280,6 +3665,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3306,6 +3694,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3332,6 +3723,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3358,6 +3752,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3384,6 +3781,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3410,6 +3810,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3435,6 +3838,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3461,6 +3867,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3487,6 +3896,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3511,6 +3923,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3537,6 +3952,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3563,6 +3981,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3589,6 +4010,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3615,6 +4039,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3640,6 +4067,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3666,6 +4096,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3691,6 +4124,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3717,6 +4153,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3743,6 +4182,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3769,6 +4211,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3795,6 +4240,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3821,6 +4269,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3847,6 +4298,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3873,6 +4327,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3899,6 +4356,9 @@
     ],
     "platforms": [
       "mobile"
+    ],
+    "collections": [
+      "mobile-app-essentials"
     ]
   },
   {
@@ -3925,6 +4385,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3950,6 +4413,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -3975,6 +4441,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -4001,6 +4470,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -4025,6 +4497,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -4051,6 +4526,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -4077,6 +4555,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -4103,6 +4584,9 @@
     ],
     "platforms": [
       "mobile"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -4129,6 +4613,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -4155,6 +4642,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -4181,6 +4671,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -4207,6 +4700,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   },
   {
@@ -4233,6 +4729,9 @@
     ],
     "platforms": [
       "web"
+    ],
+    "collections": [
+      "perlu-dicek"
     ]
   }
 ]

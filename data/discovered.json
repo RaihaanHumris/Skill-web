@@ -26,7 +26,10 @@
       "visualization"
     ],
     "has_skill_md": true,
-    "readme_excerpt": "<h1 align=\"center\" Visualize</h1 <p align=\"center\" <b Turn a one line prompt into an interactive, voice guided 3D cutaway or tactile explainer you can actually trust.</b <br Volumetric WebGL 3D CAD for physical machines "
+    "readme_excerpt": "<h1 align=\"center\" Visualize</h1 <p align=\"center\" <b Turn a one line prompt into an interactive, voice guided 3D cutaway or tactile explainer you can actually trust.</b <br Volumetric WebGL 3D CAD for physical machines ",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "0sumtx-drip",
@@ -44,7 +47,10 @@
       "solana"
     ],
     "has_skill_md": true,
-    "readme_excerpt": "0tx drip · Solana Devnet Faucet Action & Agent Skill Drop in GitHub Action and coding agent skill that funds Solana devnet wallets in CI via 0tx.io/drip — no accounts, no API keys, no captchas, no Solana CLI required . T"
+    "readme_excerpt": "0tx drip · Solana Devnet Faucet Action & Agent Skill Drop in GitHub Action and coding agent skill that funds Solana devnet wallets in CI via 0tx.io/drip — no accounts, no API keys, no captchas, no Solana CLI required . T",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "edwinbigguy-daily-secretary",
@@ -63,7 +69,10 @@
       "time-management"
     ],
     "has_skill_md": true,
-    "readme_excerpt": "<picture <source media=\"(prefers color scheme: dark)\" srcset=\"assets/banner dark.svg\" <img src=\"assets/banner.svg\" alt=\"Daily Secretary — a day by day ledger your agent keeps in Excel\" width=\"100%\" </picture Daily Secret"
+    "readme_excerpt": "<picture <source media=\"(prefers color scheme: dark)\" srcset=\"assets/banner dark.svg\" <img src=\"assets/banner.svg\" alt=\"Daily Secretary — a day by day ledger your agent keeps in Excel\" width=\"100%\" </picture Daily Secret",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "yanqing797-google-ai-benefits-audit",
@@ -80,7 +89,10 @@
       "google-ai-ultra"
     ],
     "has_skill_md": true,
-    "readme_excerpt": "google ai benefits audit 中文说明 English 中文说明 一个专为 Google AI Ultra（5x / 20x） 与 Google AI Pro 订阅打造的 AI Agent Skill + 零依赖 Python CLI 工具集，帮助你系统核验、抢领每月会过期作废的高价值权益，并在多账号分工或退订降级前避开常见陷阱。 为什么需要它 截至 2026 年底，Google AI 订阅体系经历了多轮拆分与合并（"
+    "readme_excerpt": "google ai benefits audit 中文说明 English 中文说明 一个专为 Google AI Ultra（5x / 20x） 与 Google AI Pro 订阅打造的 AI Agent Skill + 零依赖 Python CLI 工具集，帮助你系统核验、抢领每月会过期作废的高价值权益，并在多账号分工或退订降级前避开常见陷阱。 为什么需要它 截至 2026 年底，Google AI 订阅体系经历了多轮拆分与合并（",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "baboyeatami-rpo-concept-paper",
@@ -98,7 +110,10 @@
       "research"
     ],
     "has_skill_md": false,
-    "readme_excerpt": "RPO Concept Paper Skill Fill the Cor Jesu College RPO Form 16.1 Institutional Research Concept Paper from a research idea, without rebuilding the form. By Engr. Jamie Eduardo Rosal, MSCpE . Skill version: 1.0.0 . Filled "
+    "readme_excerpt": "RPO Concept Paper Skill Fill the Cor Jesu College RPO Form 16.1 Institutional Research Concept Paper from a research idea, without rebuilding the form. By Engr. Jamie Eduardo Rosal, MSCpE . Skill version: 1.0.0 . Filled ",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "siliconnomadlucas-connect-my-service",
@@ -118,7 +133,10 @@
       "workbuddy"
     ],
     "has_skill_md": false,
-    "readme_excerpt": "Connect My Service 让 Agent 用一句话接管你的阿里云 ECS —— 装插件、装 CLI、扫码登录、找到机器、体检，全程只有一次「扫一下」。 ![License: MIT](LICENSE) ![Platform]( 兼容性) ![Skill](skills/aliyun ecs onboard/SKILL.md) 这是什么 一个 Agent Skill （技能包），把「从零接上阿里云 ECS」这件事从二十几条命令"
+    "readme_excerpt": "Connect My Service 让 Agent 用一句话接管你的阿里云 ECS —— 装插件、装 CLI、扫码登录、找到机器、体检，全程只有一次「扫一下」。 ![License: MIT](LICENSE) ![Platform]( 兼容性) ![Skill](skills/aliyun ecs onboard/SKILL.md) 这是什么 一个 Agent Skill （技能包），把「从零接上阿里云 ECS」这件事从二十几条命令",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "jbarrosn-curso-moodle-matematicas",
@@ -136,7 +154,10 @@
       "moodle"
     ],
     "has_skill_md": true,
-    "readme_excerpt": "Curso Moodle de matemáticas desde un sílabo De un PDF de sílabo a un curso con 23 lecciones, cronograma y tareas. Sin abrir el editor de Moodle. Skill de agente + kit de automatización para armar un curso de matemáticas "
+    "readme_excerpt": "Curso Moodle de matemáticas desde un sílabo De un PDF de sílabo a un curso con 23 lecciones, cronograma y tareas. Sin abrir el editor de Moodle. Skill de agente + kit de automatización para armar un curso de matemáticas ",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "pangucheng-wos-cli",
@@ -154,7 +175,10 @@
       "wos"
     ],
     "has_skill_md": false,
-    "readme_excerpt": "wos cli 一个用于 Web of Science 核心合集（WoS Core Collection） 的轻量级命令行工具：基于 Playwright + Microsoft Edge 实现高级检索、命中数预查、突破单次 1,000 条限制的自动分批导出与去重合并，以及离线 .xls 合并，输出结构化 JSON，适合科研自动化工作流与 AI Agent 调用。 核心功能 命中数预查（ count only ） ：仅提交检索式并返回命"
+    "readme_excerpt": "wos cli 一个用于 Web of Science 核心合集（WoS Core Collection） 的轻量级命令行工具：基于 Playwright + Microsoft Edge 实现高级检索、命中数预查、突破单次 1,000 条限制的自动分批导出与去重合并，以及离线 .xls 合并，输出结构化 JSON，适合科研自动化工作流与 AI Agent 调用。 核心功能 命中数预查（ count only ） ：仅提交检索式并返回命",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "aspire488-kairo-email-intelligence",
@@ -181,7 +205,10 @@
       "vercel"
     ],
     "has_skill_md": false,
-    "readme_excerpt": "<! KAIRO · Paper F5F0E8 · Ink 20222B · Vermilion E65038 <div align=\"center\" <img src=\"https://readme typing svg.demolab.com?font=Georgia&weight=700&size=42&duration=3200&pause=900&color=F5F0E8&center=true&vCenter=true&wi"
+    "readme_excerpt": "<! KAIRO · Paper F5F0E8 · Ink 20222B · Vermilion E65038 <div align=\"center\" <img src=\"https://readme typing svg.demolab.com?font=Georgia&weight=700&size=42&duration=3200&pause=900&color=F5F0E8&center=true&vCenter=true&wi",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "allen642-secondhand-hunter",
@@ -202,7 +229,10 @@
       "xianyu"
     ],
     "has_skill_md": true,
-    "readme_excerpt": "secondhand hunter 一个给 AI Agent 用的 只读 二手平台情报 Skill：在闲鱼搜索、对转转商品详情链接做单条分析，按预算与容量筛选、比价，并用规则清单识别骗局信号。 它只负责\"看\"和\"算\"，不负责\"聊\"和\"买\"。 核心特性 只读采集 ：只打开搜索列表、滚动、读取公开字段（标题 / 价格 / 描述 / 链接），不点购买、不出价、不私聊。 有头 + 拟人节奏 ： patchright 驱动本机真实 Chrome，"
+    "readme_excerpt": "secondhand hunter 一个给 AI Agent 用的 只读 二手平台情报 Skill：在闲鱼搜索、对转转商品详情链接做单条分析，按预算与容量筛选、比价，并用规则清单识别骗局信号。 它只负责\"看\"和\"算\"，不负责\"聊\"和\"买\"。 核心特性 只读采集 ：只打开搜索列表、滚动、读取公开字段（标题 / 价格 / 描述 / 链接），不点购买、不出价、不私聊。 有头 + 拟人节奏 ： patchright 驱动本机真实 Chrome，",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "code-soup-mad-skills",
@@ -216,7 +246,10 @@
       "agent-skills"
     ],
     "has_skill_md": false,
-    "readme_excerpt": "Mad Skills Agent Skills for PHP and WordPress: language practices, design patterns, refactoring catalogs, WordPress OOP articles, a hub skill, and guides for authoring new skills. Skills Skill name Source creating skills"
+    "readme_excerpt": "Mad Skills Agent Skills for PHP and WordPress: language practices, design patterns, refactoring catalogs, WordPress OOP articles, a hub skill, and guides for authoring new skills. Skills Skill name Source creating skills",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "gongyu0918-debug-chinese-official-writing-skill",
@@ -233,7 +266,10 @@
       "official-document"
     ],
     "has_skill_md": false,
-    "readme_excerpt": "中文公文写作 Skill ![Version](https://github.com/gongyu0918 debug/chinese official writing skill/releases/tag/2.2.8) ![ClawHub downloads: 13,636](https://clawhub.ai/gongyu0918 debug/skills/chinese official writing) ![SkillHub "
+    "readme_excerpt": "中文公文写作 Skill ![Version](https://github.com/gongyu0918 debug/chinese official writing skill/releases/tag/2.2.8) ![ClawHub downloads: 13,636](https://clawhub.ai/gongyu0918 debug/skills/chinese official writing) ![SkillHub ",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "dbwls99706-ros2-engineering-skills",
@@ -250,7 +286,10 @@
       "ros2"
     ],
     "has_skill_md": true,
-    "readme_excerpt": "ros2 engineering skills ros2 engineering skills cover Source version: 1.11.0 . See release notes and release procedure. ![Test](https://github.com/dbwls99706/ros2 engineering skills/actions/workflows/test.yml) ![License]"
+    "readme_excerpt": "ros2 engineering skills ros2 engineering skills cover Source version: 1.11.0 . See release notes and release procedure. ![Test](https://github.com/dbwls99706/ros2 engineering skills/actions/workflows/test.yml) ![License]",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "luvio-arlan-clearpath",
@@ -278,7 +317,10 @@
       "windows"
     ],
     "has_skill_md": true,
-    "readme_excerpt": "<div align=\"center\" <img src=\"./docs/images/app icon.png\" width=\"96\" height=\"96\" alt=\"澄径 Clearpath\" / <h1 澄径 Clearpath</h1 <p <strong 一眼看清卡在哪一段：本机 Wi Fi、本机网络栈，还是远端 Linux 主机。</strong </p <p 零 Agent 的跨平台网络可观测桌面工具（macOS &am"
+    "readme_excerpt": "<div align=\"center\" <img src=\"./docs/images/app icon.png\" width=\"96\" height=\"96\" alt=\"澄径 Clearpath\" / <h1 澄径 Clearpath</h1 <p <strong 一眼看清卡在哪一段：本机 Wi Fi、本机网络栈，还是远端 Linux 主机。</strong </p <p 零 Agent 的跨平台网络可观测桌面工具（macOS &am",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "qubrics-skills",
@@ -296,7 +338,10 @@
       "qubrics"
     ],
     "has_skill_md": false,
-    "readme_excerpt": "<picture <source media=\"(prefers color scheme: dark)\" srcset=\"assets/qubrics logo horizontal dark.svg\" <source media=\"(prefers color scheme: light)\" srcset=\"assets/qubrics logo horizontal light.svg\" <img alt=\"Qubrics\" sr"
+    "readme_excerpt": "<picture <source media=\"(prefers color scheme: dark)\" srcset=\"assets/qubrics logo horizontal dark.svg\" <source media=\"(prefers color scheme: light)\" srcset=\"assets/qubrics logo horizontal light.svg\" <img alt=\"Qubrics\" sr",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "aryanpatil5-glass-everywhere",
@@ -320,7 +365,10 @@
       "wcag"
     ],
     "has_skill_md": false,
-    "readme_excerpt": "glass everywhere ![npm version](https://www.npmjs.com/package/glass everywhere) ![license](LICENSE) ![CI](https://github.com/AryanPatil5/glass everywhere/actions/workflows/ci.yml) <! Placeholder: replace with the live sk"
+    "readme_excerpt": "glass everywhere ![npm version](https://www.npmjs.com/package/glass everywhere) ![license](LICENSE) ![CI](https://github.com/AryanPatil5/glass everywhere/actions/workflows/ci.yml) <! Placeholder: replace with the live sk",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "enderzhou-china-nev-guide",
@@ -336,7 +384,10 @@
       "workbuddy"
     ],
     "has_skill_md": false,
-    "readme_excerpt": "中国新能源汽车导购专家 面向中国大陆在售新能源汽车的独立导购专家与技能。每次查询重新核对相关车企官网。跨品牌资料按销量榜推进，见车型资料建设。 下载与使用 公开迭代版 v0.7.395。车型覆盖及 WorkBuddy 实答持续验证。含选装的订单优惠须按车辆版型和当期官方条款确认。 当前版本的客户端用例、已验证结果和待核事项见全车型客户端验收。 安装目标 文件 标准 Agent Skill 下载技能 ZIP WorkBuddy 技能 下载"
+    "readme_excerpt": "中国新能源汽车导购专家 面向中国大陆在售新能源汽车的独立导购专家与技能。每次查询重新核对相关车企官网。跨品牌资料按销量榜推进，见车型资料建设。 下载与使用 公开迭代版 v0.7.395。车型覆盖及 WorkBuddy 实答持续验证。含选装的订单优惠须按车辆版型和当期官方条款确认。 当前版本的客户端用例、已验证结果和待核事项见全车型客户端验收。 安装目标 文件 标准 Agent Skill 下载技能 ZIP WorkBuddy 技能 下载",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "whitebite-stop-ai-slop",
@@ -367,7 +418,10 @@
       "static-analysis"
     ],
     "has_skill_md": false,
-    "readme_excerpt": "stop ai slop English Русский ![npm version](https://www.npmjs.com/package/stop ai slop) ![license](LICENSE) ![node](package.json) ![zero deps](package.json) <p align=\"center\" <img src=\"./assets/stop ai slop hero.png\" wid"
+    "readme_excerpt": "stop ai slop English Русский ![npm version](https://www.npmjs.com/package/stop ai slop) ![license](LICENSE) ![node](package.json) ![zero deps](package.json) <p align=\"center\" <img src=\"./assets/stop ai slop hero.png\" wid",
+    "collections": [
+      "ui-anti-ai-slop"
+    ]
   },
   {
     "id": "loopyluci-skills",
@@ -393,7 +447,10 @@
       "skills-library"
     ],
     "has_skill_md": false,
-    "readme_excerpt": "LoopyLuci Skills A curated collection of 10,107 AI agent skills built for Hermes Agent and compatible with any agent that supports the agentskills.io open standard. Skills cover every major domain — software development,"
+    "readme_excerpt": "LoopyLuci Skills A curated collection of 10,107 AI agent skills built for Hermes Agent and compatible with any agent that supports the agentskills.io open standard. Skills cover every major domain — software development,",
+    "collections": [
+      "perlu-dicek"
+    ]
   },
   {
     "id": "kesslerio-fitbit-analytics-skill",
@@ -408,6 +465,9 @@
       "health"
     ],
     "has_skill_md": true,
-    "readme_excerpt": "Fitbit Analytics Skill for OpenClaw 🦞 ![OpenClaw Community Skill](https://github.com/openclaw/openclaw) ![ClawdHub Listed](https://clawdhub.com/skills/fitbit analytics) Fitbit health and fitness data integration for Ope"
+    "readme_excerpt": "Fitbit Analytics Skill for OpenClaw 🦞 ![OpenClaw Community Skill](https://github.com/openclaw/openclaw) ![ClawdHub Listed](https://clawdhub.com/skills/fitbit analytics) Fitbit health and fitness data integration for Ope",
+    "collections": [
+      "perlu-dicek"
+    ]
   }
 ]

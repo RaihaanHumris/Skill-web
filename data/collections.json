@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "ui-anti-ai-slop",
+    "title": "UI anti AI slop",
+    "tagline": "Agen berhenti menghasilkan UI dan teks bergaya AI generik: gradasi ungu-biru, tiga kartu simetris, em dash.",
+    "when_to_use": "Mulai kerja halaman baru atau menilai ulang desain yang terasa hasil generate, supaya arah visual dikunci lebih dulu.",
+    "platform": "web"
+  },
+  {
+    "slug": "mobile-app-essentials",
+    "title": "Aplikasi mobile dari nol",
+    "tagline": "Ikon, state form, dan animasi mobile yang konsisten tanpa merakit satu per satu.",
+    "when_to_use": "Saat memulai aplikasi React Native atau Expo dan butuh set komponen dasar sebelum menulis layar pertama.",
+    "platform": "mobile"
+  },
+  {
+    "slug": "dashboard-data-berat",
+    "title": "Dashboard data berat",
+    "tagline": "Tabel, chart, dan puluhan ribu baris data yang tetap responsif tanpa memuat ulang halaman.",
+    "when_to_use": "Membangun dashboard admin, laporan penjualan, atau monitoring metrik yang harus tetap lancar di browser biasa.",
+    "platform": "web"
+  },
+  {
+    "slug": "komponen-aksesibel",
+    "title": "Komponen aksesibel",
+    "tagline": "Dialog, dropdown, dan autocomplete yang sudah memikirkan fokus, keyboard, dan pembaca layar.",
+    "when_to_use": "Membangun komponen interaktif yang harus lolos uji axe atau audit aksesibilitas klien.",
+    "platform": "web"
+  },
+  {
+    "slug": "form-validasi-aman",
+    "title": "Form validasi aman",
+    "tagline": "Satu skema validasi untuk klien dan server, pesan error konsisten, tanpa kirim data basi.",
+    "when_to_use": "Membuat form pendaftaran, checkout, atau formulir multi-langkah yang butuh validasi tepercaya di dua sisi.",
+    "platform": "web"
+  },
+  {
+    "slug": "motion-secukupnya",
+    "title": "Motion secukupnya",
+    "tagline": "Animasi yang menuntun alur, bukan menghias: durasi pendek dan tetap hormat pada reduce motion.",
+    "when_to_use": "Menambah transisi panel, dialog, dan kartu tanpa membuat halaman berat atau mengganggu pembaca layar.",
+    "platform": "all"
+  }
+]

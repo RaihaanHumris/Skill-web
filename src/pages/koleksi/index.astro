@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import { MAX_RACIKAN } from '../../lib/catalog';
+import {
+  CURATED_COLLECTIONS,
+  PLATFORM_LABEL,
+  collectionCatalogHref,
+  collectionCounts,
+  collectionItems,
+} from '../../lib/collections';
+
+const cards = CURATED_COLLECTIONS.map((meta) => {
+  const items = collectionItems(meta.slug);
+  return { meta, items, counts: collectionCounts(items), href: collectionCatalogHref(items, MAX_RACIKAN) };
+}).filter((card) => card.items.length > 0);
+
+const totalItems = new Set(cards.flatMap((card) => card.items.map((item) => item.id))).size;
+---
+
+<Base
+  title="Koleksi paket kurasi | Katalog Skill Agen"
+  description="Paket skill dan library siap pakai untuk masalah yang sering muncul: UI anti AI slop, mobile, dashboard, aksesibilitas, form, dan animasi."
+>
+  <div class="collection-header collection-dir-header">
+    <div class="collection-heading">
+      <p class="label"><a href="/katalog">Katalog</a> / koleksi</p>
+      <h1>Direktori koleksi</h1>
+      <p class="lede">
+        Paket kurasi yang sudah dirakit untuk satu masalah konkret. Setiap paket memuat skill dan library yang saling bekerja,
+        bukan daftar panjang yang harus dipilah sendiri.
+      </p>
+    </div>
+    <div class="collection-actions">
+      <p class="collection-count">{cards.length} koleksi <span>{totalItems} item unik</span></p>
+      <div class="actions">
+        <a class="btn" href="/katalog">Buka katalog lengkap</a>
+      </div>
+    </div>
+  </div>
+
+  <ul class="collection-dir">
+    {
+      cards.map((card) => (
+        <li class="collection-card" data-platform={card.meta.platform}>
+          <div class="collection-card-head">
+            <span class="tag" data-kind="skill">{PLATFORM_LABEL[card.meta.platform]}</span>
+            <span class="collection-card-count">{card.counts.skills} skill · {card.counts.libraries} library</span>
+          </div>
+          <h2><a href={`/koleksi/${card.meta.slug}/`}>{card.meta.title}</a></h2>
+          <p class="collection-card-tagline">{card.meta.tagline}</p>
+          <p class="collection-card-when"><strong>Pakai saat:</strong> {card.meta.when_to_use}</p>
+          <ul class="collection-preview">
+            {card.items.slice(0, 3).map((item) => (
+              <li><span class="collection-preview-kind">{item.kind === 'library' ? 'lib' : 'skill'}</span>{item.name}</li>
+            ))}
+            {card.items.length > 3 && <li class="collection-preview-more">+{card.items.length - 3} item lain</li>}
+          </ul>
+          <div class="collection-card-actions">
+            <a class="btn btn-solid" href={`/koleksi/${card.meta.slug}/`}>Lihat Detail Koleksi</a>
+            <a class="btn" href={card.href}>Pakai Paket di Katalog</a>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .collection-dir { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+  .collection-card { display: flex; flex-direction: column; gap: .55rem; padding: 1.15rem; border: 1px solid #262a33; border-radius: 14px; background: #14161b; }
+  .collection-card:hover { border-color: #414651; }
+  .collection-card .tag { display: inline-flex; }
+  .collection-card-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+  .collection-card-count { color: #969ca8; font-size: .72rem; }
+  .collection-card h2 { margin: .1rem 0 0; font-size: 1.05rem; line-height: 1.3; }
+  .collection-card h2 a { color: #ededf0; text-decoration: none; }
+  .collection-card h2 a:hover { text-decoration: underline; }
+  .collection-card-tagline { margin: 0; color: #c4c8d0; font-size: .84rem; line-height: 1.6; }
+  .collection-card-when { margin: 0; color: #969ca8; font-size: .78rem; line-height: 1.6; }
+  .collection-card-when strong { color: #c4c8d0; font-weight: 600; }
+  .collection-preview { display: grid; gap: .3rem; margin: .2rem 0 0; padding: 0; list-style: none; color: #c4c8d0; font-size: .78rem; }
+  .collection-preview li { display: flex; align-items: center; gap: .45rem; }
+  .collection-preview-kind { min-width: 2.6rem; padding: .04rem .34rem; border: 1px solid #262a33; border-radius: 999px; color: #969ca8; font-size: .6rem; letter-spacing: .05em; text-transform: uppercase; }
+  .collection-preview-more { color: #969ca8; }
+  .collection-card-actions { display: grid; gap: .45rem; margin-top: auto; padding-top: .5rem; }
+  .collection-card-actions .btn { min-height: 40px; padding: .5rem .55rem; font-size: .76rem; white-space: nowrap; }
+  @media (min-width: 480px) { .collection-card-actions { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); } }
+  .collection-dir-header .collection-count span { display: block; margin-top: .2rem; }
+</style>

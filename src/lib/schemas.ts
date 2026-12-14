@@ -11,6 +11,7 @@ export const catalogItemSchema = z.object({
   kind: z.enum(['skill', 'library']),
   status: z.enum(['tested', 'auto']),
   collection: z.string().min(1),
+  collections: z.array(z.string().min(1)).default([]),
   summary: z.string().min(1),
   trigger: z.string().min(1),
   before: z.string().min(1),
@@ -43,3 +44,18 @@ export const recipeSchema = z.object({
 export const recipesSchema = z.array(recipeSchema).min(5);
 
 export type RecipeBlueprint = z.infer<typeof recipeSchema>;
+
+export const collectionPlatformSchema = z.enum(['web', 'mobile', 'all']);
+
+export const collectionSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/, 'slug koleksi harus huruf kecil dan tanda hubung'),
+  title: z.string().min(1),
+  tagline: z.string().min(1),
+  when_to_use: z.string().min(1),
+  platform: collectionPlatformSchema,
+});
+
+export const collectionsSchema = z.array(collectionSchema).min(1);
+
+export type CollectionMeta = z.infer<typeof collectionSchema>;
+export type CollectionPlatform = z.infer<typeof collectionPlatformSchema>;

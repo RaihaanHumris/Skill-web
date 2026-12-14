@@ -3,42 +3,64 @@ import Base from '../../layouts/Base.astro';
 import curatedJson from '../../../data/curated.json';
 import type { CatalogItem } from '../../lib/catalog';
 import { MAX_RACIKAN, COLLECTIONS, buildCollectionShare, collectionTitle, itemPath } from '../../lib/catalog';
+import {
+  CURATED_COLLECTIONS,
+  PLATFORM_LABEL,
+  collectionCatalogHref,
+  collectionCounts,
+  collectionItems,
+  getCollection,
+} from '../../lib/collections';
 
 export function getStaticPaths() {
-  const items = curatedJson as unknown as CatalogItem[];
-  return Object.keys(COLLECTIONS)
-    .filter((slug) => items.some((item) => item.collection === slug))
-    .map((slug) => ({ params: { slug }, props: { slug } }));
+  const curatedItems = curatedJson as unknown as CatalogItem[];
+  // Koleksi paket kurasi (metadata di data/collections.json) + slug lama agar tautan lama tetap hidup.
+  const curatedSlugs = CURATED_COLLECTIONS.filter((meta) => collectionItems(meta.slug).length > 0).map((meta) => meta.slug);
+  const legacySlugs = [...new Set(curatedItems.map((item) => item.collection))].filter(
+    (slug) => Boolean(COLLECTIONS[slug]) && !curatedSlugs.includes(slug),
+  );
+  return [...curatedSlugs, ...legacySlugs].map((slug) => ({ params: { slug }, props: { slug } }));
 }
 
+const curatedItems = curatedJson as unknown as CatalogItem[];
 const { slug } = Astro.props as { slug: string };
-const items = (curatedJson as unknown as CatalogItem[])
-  .filter((item) => item.collection === slug)
-  .sort((a, b) => a.name.localeCompare(b.name, 'id'));
+const meta = getCollection(slug);
+const items = meta
+  ? collectionItems(slug)
+  : curatedItems
+      .filter((item) => item.collection === slug)
+      .sort((a, b) => a.name.localeCompare(b.name, 'id'));
 
-const skills = items.filter((item) => item.kind === 'skill');
-const builderIds = skills.slice(0, MAX_RACIKAN).map((item) => item.id);
-const share = buildCollectionShare(slug, items, `/koleksi/${slug}/`);
+const title = meta?.title ?? collectionTitle(slug);
+const counts = collectionCounts(items);
+const catalogHref = collectionCatalogHref(items, MAX_RACIKAN);
+const share = buildCollectionShare(slug, items, `/koleksi/${slug}/`, '', title);
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<Base title={`${collectionTitle(slug)} | Katalog Skill Agen`} description={COLLECTIONS[slug]?.note}>
+<Base title={`${title} | Katalog Skill Agen`} description={meta?.tagline ?? COLLECTIONS[slug]?.note}>
   <div class="collection-header">
     <div class="collection-heading">
-      <p class="label"><a href="/">Katalog</a> / koleksi</p>
-      <h1>{collectionTitle(slug)}</h1>
-      <p class="lede">{COLLECTIONS[slug]?.note}</p>
+      <p class="label"><a href="/koleksi">← Semua Koleksi</a> / {meta ? 'paket' : 'koleksi'}</p>
+      <h1>{title}</h1>
+      <p class="lede">{meta?.tagline ?? COLLECTIONS[slug]?.note}</p>
+      {
+        meta && (
+          <p class="collection-when"><strong>Pakai saat:</strong> {meta.when_to_use}</p>
+        )
+      }
     </div>
     <div class="collection-actions">
-      <p class="collection-count">{items.length} item <span>{skills.length} skill · {items.length - skills.length} pustaka</span></p>
+      <p class="collection-count">
+        <span class="tag" data-kind="skill">{PLATFORM_LABEL[meta?.platform ?? 'web']}</span>
+        {counts.total} item <span>{counts.skills} skill · {counts.libraries} pustaka</span>
+      </p>
       <div class="actions">
-        {
-          builderIds.length > 0 && (
-            <a class="btn btn-solid" href={`/katalog?items=${builderIds.join(',')}#racikan`}>
-              Buka racikan di katalog
-            </a>
-          )
-        }
+        {items.length > 0 && (
+          <a class="btn btn-solid" href={catalogHref}>
+            Pakai Paket di Katalog
+          </a>
+        )}
         <button class="btn" type="button" data-copy="#collection-share" data-label="Salin teks share">
           Salin teks share
         </button>
@@ -49,25 +71,31 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   <section class="collection-content" aria-labelledby="isi-title">
     <h2 id="isi-title">Isi koleksi</h2>
-    <ul class="rows collection-rows">
-      {
-        items.map((item, index) => (
-          <li class="row" data-kind={item.kind}>
-            <a class="row-link collection-row-link" href={itemPath(item.id)}>
-              <span class="row-num">{pad(index + 1)}</span>
-              <span class="row-main">
-                <span class="row-title">{item.name}</span>
-                <span class="row-sum">{item.summary}</span>
-              </span>
-              <span class="tag" data-kind={item.kind}>{item.kind === 'skill' ? 'skill' : 'pustaka'}</span>
-              <span class="tag" data-status={item.status}>{item.status === 'tested' ? 'diuji' : 'sync'}</span>
-              <span class="row-side collection-repo">{item.repo}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      items.length === 0 ? (
+        <p class="lede">Belum ada item di koleksi ini.</p>
+      ) : (
+        <ul class="rows collection-rows">
+          {items.map((item, index) => (
+            <li class="row" data-kind={item.kind}>
+              <a class="row-link collection-row-link" href={itemPath(item.id)}>
+                <span class="row-num">{pad(index + 1)}</span>
+                <span class="row-main">
+                  <span class="row-title">{item.name}</span>
+                  <span class="row-sum">{item.summary}</span>
+                </span>
+                <span class="tag" data-kind={item.kind}>{item.kind === 'skill' ? 'skill' : 'pustaka'}</span>
+                <span class="tag" data-status={item.status}>{item.status === 'tested' ? 'diuji' : 'sync'}</span>
+                <span class="row-side collection-repo">{item.repo}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </section>
+
+  <p class="collection-back"><a href="/koleksi">← Semua Koleksi</a></p>
 
   <script define:vars={{ slug }}>
     const share = document.querySelector('#collection-share');
@@ -80,3 +108,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
   </script>
 </Base>
+
+<style>
+  .collection-header .collection-count span { display: block; margin-top: .2rem; }
+  .collection-header .collection-count .tag { display: inline-flex; width: fit-content; margin-bottom: .45rem; }
+  .collection-when { margin: .55rem 0 0; max-width: 46ch; color: #969ca8; font-size: .84rem; line-height: 1.65; }
+  .collection-when strong { color: #c4c8d0; font-weight: 600; }
+  .collection-back { margin: 1.2rem 0 0; font-size: .82rem; }
+  .collection-back a { color: #c4c8d0; text-decoration: none; }
+  .collection-back a:hover { text-decoration: underline; }
+</style>
