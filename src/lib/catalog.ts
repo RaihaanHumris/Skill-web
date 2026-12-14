@@ -176,12 +176,20 @@ export function buildCombinedPrompt(items: PromptItem[], opts: PromptOptions = {
 
 /* ---------- Ekspor ke editor / agen ---------- */
 
-export type AgentTarget = 'hermes' | 'claude' | 'cursor';
+export type AgentTarget = 'antigravity-ide' | 'codex' | 'hermes' | 'claude' | 'cursor';
+export type AgentInstallScope = 'project' | 'global';
 
 export const AGENT_TARGETS: { id: AgentTarget; label: string }[] = [
-  { id: 'hermes', label: 'Hermes Agent' },
+  { id: 'antigravity-ide', label: 'Antigravity IDE' },
+  { id: 'codex', label: 'Codex' },
+  { id: 'hermes', label: 'Hermes' },
   { id: 'claude', label: 'Claude Code' },
   { id: 'cursor', label: 'Cursor' },
+];
+
+export const AGENT_SCOPES: { id: AgentInstallScope; label: string }[] = [
+  { id: 'project', label: 'Workspace (Project)' },
+  { id: 'global', label: 'Global (~)' },
 ];
 
 export interface ExportContext {
@@ -198,6 +206,9 @@ const autoWarning = (items: ExportItem[]): string => {
     ? `PERINGATAN: item berstatus SYNC (belum diaudit manual): ${names.join(', ')}. Tinjau isinya sebelum dipakai.`
     : '';
 };
+
+// Item labels come from catalog data; keep warning comments on one line and safe for HTML comments.
+const safeWarningComment = (warning: string): string => warning.replace(/[\r\n]+/g, ' ').replace(/--/g, '—');
 
 const contextLines = (ctx: ExportContext): string[] => {
   const lines: string[] = [];
@@ -226,7 +237,7 @@ export function buildCursorRules(items: ExportItem[], ctx: ExportContext = {}): 
   if (items.length === 0) return '';
   const warning = autoWarning(items);
   const out: string[] = ['# Aturan project, dibuat dari Skill Catalog', '# https://github.com/RaihaanHumris'];
-  if (warning) out.push(`# ${warning}`);
+  if (warning) out.push(`# ${safeWarningComment(warning)}`);
 
   out.push('', '## Konteks project');
   const context = contextLines(ctx);
@@ -264,7 +275,7 @@ export function buildSkillMarkdown(items: ExportItem[], ctx: ExportContext = {})
   const warning = autoWarning(items);
   const goal = ctx.goal?.trim();
   const slug = slugify(goal || 'racikan-skill-catalog') || 'racikan-skill-catalog';
-  const description = `${items.length} skill racikan Skill Catalog${goal ? `: ${goal}` : ''}`.replace(/\s+/g, ' ').slice(0, 160);
+  const description = `${items.length} item racikan Skill Catalog${goal ? `: ${goal}` : ''}`.replace(/\s+/g, ' ').slice(0, 160);
 
   const out: string[] = [
     '---',
@@ -273,7 +284,8 @@ export function buildSkillMarkdown(items: ExportItem[], ctx: ExportContext = {})
     '---',
     '',
   ];
-  if (warning) out.push(`> ${warning}`, '');
+  // Keep YAML frontmatter as the first block; place the audit warning directly after it.
+  if (warning) out.push(`<!-- ${safeWarningComment(warning)} -->`, '');
 
   out.push('# Tujuan');
   const context = contextLines(ctx);
@@ -294,16 +306,68 @@ export function buildSkillMarkdown(items: ExportItem[], ctx: ExportContext = {})
   return out.join('\n');
 }
 
-const agentPath = (id: string, target: AgentTarget): string => {
-  if (target === 'cursor') return `.cursor/rules/${id}.mdc`;
-  if (target === 'claude') return `.claude/skills/${id}/SKILL.md`;
-  return `~/.hermes/skills/${id}/SKILL.md`;
+export type WorkspaceRulesFormat = 'GEMINI.md' | 'AGENTS.md';
+
+/** Workspace instruction file for Antigravity IDE (`GEMINI.md`) or Codex (`AGENTS.md`). */
+export function buildWorkspaceRulesMarkdown(
+  items: ExportItem[],
+  ctx: ExportContext = {},
+  format: WorkspaceRulesFormat = 'AGENTS.md',
+): string {
+  if (items.length === 0) return '';
+  const label = format === 'GEMINI.md' ? 'Antigravity IDE' : 'Codex';
+  const warning = autoWarning(items);
+  const out: string[] = [`# Instruksi Workspace untuk ${label}`, '', `Dibuat dari [Skill Catalog](https://github.com/RaihaanHumris).`];
+  if (warning) out.push('', `<!-- ${safeWarningComment(warning)} -->`);
+
+  out.push('', '## Konteks Project');
+  const context = contextLines(ctx);
+  out.push(...(context.length > 0 ? context : ['Tujuan: (belum diisi)', 'Target: (belum diisi)', 'Stack: (belum diisi)']));
+
+  out.push('', '## Aturan Kerja');
+  for (const item of items) {
+    out.push('', `### ${item.name} (${item.kind})`, `Repo: ${repoUrl(item.repo)}`);
+    out.push(...rulesOf(item).map((rule) => `- ${rule}`));
+  }
+
+  out.push('', '## Hindari');
+  const avoids = items.flatMap((item) => avoidOf(item).map((rule) => `- ${rule} (${item.name})`));
+  out.push(...(avoids.length > 0 ? avoids : ['- (belum ada larangan eksplisit di item terpilih)']));
+
+  out.push('', '## Panduan Pustaka');
+  const libraries = items.filter((item) => item.kind === 'library');
+  out.push(...(libraries.length > 0
+    ? libraries.map((item) => `- ${item.name} (${item.repo}): ${hintOf(item)}`)
+    : ['- (tidak ada pustaka di racikan ini)']));
+
+  out.push('', '## Referensi Repo');
+  out.push(...items.map((item) => `- ${item.name}: ${repoUrl(item.repo)}`));
+  return out.join('\n');
+}
+
+const agentPath = (id: string, target: AgentTarget, scope: AgentInstallScope): string => {
+  if (target === 'antigravity-ide') {
+    return scope === 'project' ? `.agents/skills/${id}/SKILL.md` : `~/.gemini/config/skills/${id}/SKILL.md`;
+  }
+  if (target === 'codex') return scope === 'project' ? `.agents/skills/${id}/SKILL.md` : `~/.agents/skills/${id}/SKILL.md`;
+  if (target === 'hermes') return `~/.hermes/skills/${id}/SKILL.md`;
+  if (target === 'claude') return `${scope === 'project' ? '.claude' : '~/.claude'}/skills/${id}/SKILL.md`;
+  if (scope === 'project') return `.cursor/rules/${id}.mdc`;
+  return `~/.cursor/skills/${id}/SKILL.md`;
 };
 
-const agentDir = (target: AgentTarget): string => {
-  if (target === 'cursor') return '.cursor/rules';
-  if (target === 'claude') return '.claude/skills';
-  return '~/.hermes/skills';
+const agentDir = (target: AgentTarget, scope: AgentInstallScope): string => {
+  if (target === 'antigravity-ide') return scope === 'project' ? '.agents/skills' : '~/.gemini/config/skills';
+  if (target === 'codex') return scope === 'project' ? '.agents/skills' : '~/.agents/skills';
+  if (target === 'hermes') return '~/.hermes/skills';
+  if (target === 'claude') return `${scope === 'project' ? '.claude' : '~/.claude'}/skills`;
+  return scope === 'project' ? '.cursor/rules' : '~/.cursor/skills';
+};
+
+const agentGuide = (target: AgentTarget): string => {
+  if (target === 'antigravity-ide') return '# Buka Customizations -> Skills di Antigravity IDE atau panggil /<id>';
+  if (target === 'codex') return '# Otomatis terbaca oleh Codex CLI / Codex App di workspace ini';
+  return '';
 };
 
 /**
@@ -311,7 +375,11 @@ const agentDir = (target: AgentTarget): string => {
  * Path file di repo diasumsikan di akar repo (`SKILL.md`); tidak ada subfolder
  * yang dikarang karena data katalog tidak menyimpannya.
  */
-export function buildAgentCliCommand(items: ExportItem[], target: AgentTarget = 'hermes'): string {
+export function buildAgentCliCommand(
+  items: ExportItem[],
+  target: AgentTarget = 'hermes',
+  scope: AgentInstallScope = 'project',
+): string {
   const skills = items.filter((item) => item.kind === 'skill');
   if (skills.length === 0) {
     return 'Belum ada item bertipe skill di racikan ini. Tambahkan satu skill untuk mengunduh SKILL.md.';
@@ -320,13 +388,15 @@ export function buildAgentCliCommand(items: ExportItem[], target: AgentTarget = 
     `# Target: ${AGENT_TARGETS.find((entry) => entry.id === target)?.label ?? target}`,
     '# Cabang repo diasumsikan "main". Kalau repo memakai "master", ganti main dengan master atau lihat repo aslinya.',
   ];
-  const warning = autoWarning(skills);
-  if (warning) out.push(`# ${warning}`);
-  out.push(`mkdir -p ${agentDir(target)}`);
+  const guide = agentGuide(target);
+  if (guide) out.push(guide);
+  const warning = autoWarning(items);
+  if (warning) out.push(`# ${safeWarningComment(warning)}`);
+  out.push(`mkdir -p ${agentDir(target, scope)}`);
   for (const item of skills) {
-    const dest = agentPath(item.id, target);
+    const dest = agentPath(item.id, target, scope);
     const dir = dest.replace(/\/[^/]+$/, '');
-    if (dir !== agentDir(target)) out.push(`mkdir -p ${dir}`);
+    if (dir !== agentDir(target, scope)) out.push(`mkdir -p ${dir}`);
     out.push(`curl -fsSL ${repoUrl(item.repo).replace('github.com', 'raw.githubusercontent.com')}/main/SKILL.md -o ${dest}`);
   }
   return out.join('\n');

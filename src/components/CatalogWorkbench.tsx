@@ -2,23 +2,28 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  AGENT_SCOPES,
+  AGENT_TARGETS,
   MAX_RACIKAN,
+  buildAgentCliCommand,
   buildCombinedPrompt,
+  buildCursorRules,
   buildSkillBlock,
+  buildSkillMarkdown,
+  buildWorkspaceRulesMarkdown,
   collectionPath,
   collectionTitle,
   conflictGroups,
   itemPath,
   repoUrl,
 } from '../lib/catalog';
-import type { CatalogItem, PromptItem } from '../lib/catalog';
+import type { AgentInstallScope, AgentTarget, CatalogItem, PromptItem } from '../lib/catalog';
 
-export type WorkbenchItem = CatalogItem & { prompt_rules?: string[]; avoid_rules?: string[] };
+export type WorkbenchItem = CatalogItem;
 
 interface Props {
   items: WorkbenchItem[];
 }
-
 const PAGE = 24;
 const spring = { type: 'spring' as const, stiffness: 420, damping: 42, mass: 0.7 };
 const quick = { duration: 0.2, ease: [0.22, 1, 0.36, 1] as const };
@@ -28,6 +33,7 @@ const TABS = [
   { id: 'chat', label: 'Prompt Chat' },
   { id: 'rules', label: 'Rules / SKILL.md' },
   { id: 'install', label: 'Perintah Install' },
+  { id: 'agent', label: 'Setup Agent' },
 ] as const;
 type Mode = (typeof TABS)[number]['id'];
 
@@ -65,6 +71,8 @@ export default function CatalogWorkbench({ items }: Props) {
   const [target, setTarget] = useState('');
   const [stack, setStack] = useState('');
   const [mode, setMode] = useState<Mode>('chat');
+  const [agent, setAgent] = useState<AgentTarget>('hermes');
+  const [agentScope, setAgentScope] = useState<AgentInstallScope>('project');
   const [preview, setPreview] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
@@ -195,6 +203,9 @@ export default function CatalogWorkbench({ items }: Props) {
       }
       return { text: lines.join('\n'), empty: false };
     }
+    if (mode === 'agent') {
+      return { text: buildAgentCliCommand(pickedItems, agent, agentScope), empty: pickedItems.every((item) => item.kind !== 'skill') };
+    }
     const installs = pickedItems
       .map((item) => item.install?.trim())
       .filter((value): value is string => Boolean(value) && value !== 'Lihat README');
@@ -204,7 +215,7 @@ export default function CatalogWorkbench({ items }: Props) {
         : 'Item terpilih tidak menyediakan perintah install eksplisit. Buka README repositori untuk petunjuk setup.',
       empty: installs.length === 0,
     };
-  }, [promptItems, pickedItems, mode, goal, target, stack]);
+  }, [promptItems, pickedItems, mode, goal, target, stack, agent, agentScope]);
 
   const shareLink = pickedItems.length > 0 && typeof window !== 'undefined'
     ? `${window.location.origin}${window.location.pathname}?items=${picked.join(',')}#racikan`
@@ -229,11 +240,233 @@ export default function CatalogWorkbench({ items }: Props) {
     }
   };
 
+  const download = (text: string, filename: string, message: string) => {
+    if (!text.trim()) return;
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }));
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setToast(message);
+  };
+
   const previewItem = preview ? byId.get(preview) : undefined;
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="workspace catalog-page">
+        <aside id="racikan" className="panel-sticky" aria-labelledby="racikan-title">
+          <div className="workbench-left">
+            <div className="workbench-titleline">
+              <h2 id="racikan-title">Prompt Gabungan</h2>
+              <span className="count" aria-live="polite">{pickedItems.length} / {MAX_RACIKAN}</span>
+            </div>
+
+          <div className="workbench-chips" aria-label="Item terpilih">
+            <AnimatePresence initial={false}>
+              {pickedItems.map((item) => (
+                <motion.span
+                  key={item.id}
+                  layout
+                  className="workbench-chip"
+                  initial={{ opacity: 0, x: 16, scale: 0.96 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: -16, scale: 0.96 }}
+                  transition={quick}
+                >
+                  <span>{item.name}</span>
+                  <button type="button" aria-label={`Hapus ${item.name} dari racikan`} onClick={() => togglePick(item.id)}>×</button>
+                </motion.span>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          <div className="panel-fields">
+            <div className="field">
+              <label htmlFor="p-goal">Tujuan</label>
+              <input id="p-goal" type="text" value={goal} placeholder="mis. rapikan komponen form checkout" onChange={(event) => setGoal(event.target.value)} />
+            </div>
+            <div className="field">
+              <label htmlFor="p-target">Target</label>
+              <input id="p-target" type="text" value={target} placeholder="mis. pemilik warung, tim ops" onChange={(event) => setTarget(event.target.value)} />
+            </div>
+            <div className="field">
+              <label htmlFor="p-stack">Stack</label>
+              <input id="p-stack" type="text" value={stack} placeholder="mis. Astro, TypeScript" onChange={(event) => setStack(event.target.value)} />
+            </div>
+          </div>
+
+          <AnimatePresence initial={false}>
+            {conflictNote && (
+              <motion.p
+                layout
+                className="warn"
+                role="status"
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+              >
+                {conflictNote}
+              </motion.p>
+            )}
+          </AnimatePresence>
+          <button className="btn-text workbench-clear" type="button" disabled={pickedItems.length === 0} onClick={() => setPicked([])}>Kosongkan</button>
+          </div>
+
+          <div className="workbench-right">
+          <div className="terminal-box">
+            <div className="terminal-head">OUTPUT WORKBENCH</div>
+            <div className="output-tabs" role="tablist" aria-label="Format output">
+              {TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === tab.id}
+                  onClick={() => setMode(tab.id)}
+                  style={{ position: 'relative' }}
+                >
+                  {mode === tab.id && (
+                    <motion.span layoutId="output-tab" className="tab-indicator" transition={spring} aria-hidden="true" />
+                  )}
+                  <span style={{ position: 'relative' }}>{tab.label}</span>
+                </button>
+              ))}
+            </div>
+            {mode === 'agent' && (
+              <div className="agent-setup-options">
+                <div className="project-options agent-picker" role="group" aria-label="Pilih agent">
+                  {AGENT_TARGETS.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      aria-pressed={agent === option.id}
+                      className="btn project-choice"
+                      style={{ position: 'relative' }}
+                      onClick={() => setAgent(option.id)}
+                    >
+                      {agent === option.id && (
+                        <motion.span layoutId="agent-target" className="tab-indicator" transition={spring} aria-hidden="true" />
+                      )}
+                      <span style={{ position: 'relative' }}>{option.label}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="project-options agent-scope-picker" role="group" aria-label="Cakupan instalasi">
+                  {AGENT_SCOPES.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      aria-pressed={agentScope === option.id}
+                      className="btn project-choice"
+                      style={{ position: 'relative' }}
+                      onClick={() => setAgentScope(option.id)}
+                    >
+                      {agentScope === option.id && (
+                        <motion.span layoutId="agent-scope" className="tab-indicator" transition={spring} aria-hidden="true" />
+                      )}
+                      <span style={{ position: 'relative' }}>{option.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div style={{ position: 'relative' }}>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.pre
+                  id="prompt-out"
+                  key={mode}
+                  className={output.empty ? 'prompt-empty' : undefined}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.15 }}
+                >
+                  {output.text}
+                </motion.pre>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          <pre className="sr-only" id="block-out">{block}</pre>
+          <p className="sr-only" id="link-out">{shareLink}</p>
+
+          <div className="workbench-actions">
+            <div className="workbench-action-row" aria-label="Aksi prompt dan ekspor">
+              <motion.button
+                className="btn btn-primary"
+                type="button"
+                whileTap={{ scale: 0.97 }}
+                transition={quick}
+                disabled={pickedItems.length === 0}
+                onClick={() => copy(output.text, 'Prompt berhasil disalin')}
+              >
+                Salin Prompt
+              </motion.button>
+              <motion.button
+                className="btn btn-secondary"
+                type="button"
+                whileTap={{ scale: 0.97 }}
+                transition={quick}
+                disabled={pickedItems.length === 0}
+                onClick={() => copy(shareLink, 'Link racikan disalin')}
+              >
+                Salin Link Racikan
+              </motion.button>
+            </div>
+            <div className="workbench-download-row" aria-label="Unduh file aturan">
+              <motion.button
+                className="btn btn-secondary"
+                type="button"
+                whileTap={{ scale: 0.97 }}
+                transition={quick}
+                disabled={pickedItems.length === 0}
+                onClick={() => download(buildSkillMarkdown(pickedItems, { goal, audience: target, stack }), 'SKILL.md', 'File SKILL.md diunduh')}
+              >
+                Unduh SKILL.md
+              </motion.button>
+              {agent === 'antigravity-ide' && (
+                <motion.button
+                  className="btn btn-secondary"
+                  type="button"
+                  whileTap={{ scale: 0.97 }}
+                  transition={quick}
+                  disabled={pickedItems.length === 0}
+                  onClick={() => download(buildWorkspaceRulesMarkdown(pickedItems, { goal, audience: target, stack }, 'GEMINI.md'), 'GEMINI.md', 'File GEMINI.md diunduh')}
+                >
+                  Unduh GEMINI.md
+                </motion.button>
+              )}
+              {agent === 'codex' && (
+                <motion.button
+                  className="btn btn-secondary"
+                  type="button"
+                  whileTap={{ scale: 0.97 }}
+                  transition={quick}
+                  disabled={pickedItems.length === 0}
+                  onClick={() => download(buildWorkspaceRulesMarkdown(pickedItems, { goal, audience: target, stack }, 'AGENTS.md'), 'AGENTS.md', 'File AGENTS.md diunduh')}
+                >
+                  Unduh AGENTS.md
+                </motion.button>
+              )}
+              {agent === 'cursor' && (
+                <motion.button
+                  className="btn btn-secondary"
+                  type="button"
+                  whileTap={{ scale: 0.97 }}
+                  transition={quick}
+                  disabled={pickedItems.length === 0}
+                  onClick={() => download(buildCursorRules(pickedItems, { goal, audience: target, stack }), '.cursorrules', 'File .cursorrules diunduh')}
+                >
+                  Unduh .cursorrules
+                </motion.button>
+              )}
+            </div>
+          </div>
+          </div>
+        </aside>
+
         <section id="daftar" aria-labelledby="daftar-title">
           <h2 id="daftar-title" className="sr-only">Daftar item</h2>
 
@@ -427,187 +660,7 @@ export default function CatalogWorkbench({ items }: Props) {
           </div>
         </section>
 
-        <aside id="racikan" className="panel-sticky" aria-labelledby="racikan-title">
-          <h2 id="racikan-title" style={{ marginTop: 0 }}>Prompt Gabungan</h2>
-          <p className="row-sum" style={{ marginTop: '0.3rem' }}>
-            Pilih maksimal {MAX_RACIKAN} item dari daftar. Skill dengan grup bentrok yang sama akan diberi peringatan.
-          </p>
 
-          <div className="workbench-chips" aria-label="Item terpilih">
-            <AnimatePresence initial={false}>
-              {pickedItems.map((item) => (
-                <motion.span
-                  key={item.id}
-                  layout
-                  className="workbench-chip"
-                  initial={{ opacity: 0, x: 16, scale: 0.96 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: -16, scale: 0.96 }}
-                  transition={quick}
-                >
-                  <span>{item.name}</span>
-                  <button type="button" aria-label={`Hapus ${item.name} dari racikan`} onClick={() => togglePick(item.id)}>×</button>
-                </motion.span>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          <div className="panel-fields">
-            <div className="field">
-              <label htmlFor="p-goal">Tujuan</label>
-              <input id="p-goal" type="text" value={goal} placeholder="mis. rapikan komponen form checkout" onChange={(event) => setGoal(event.target.value)} />
-            </div>
-            <div className="field">
-              <label htmlFor="p-target">Target</label>
-              <input id="p-target" type="text" value={target} placeholder="mis. pemilik warung, tim ops" onChange={(event) => setTarget(event.target.value)} />
-            </div>
-            <div className="field">
-              <label htmlFor="p-stack">Stack</label>
-              <input id="p-stack" type="text" value={stack} placeholder="mis. Astro, TypeScript" onChange={(event) => setStack(event.target.value)} />
-            </div>
-          </div>
-
-          <div className="builder-bar">
-            <div className="slots-grid" aria-label="Slot skill terpilih">
-              {Array.from({ length: MAX_RACIKAN }, (_, index) => {
-                const item = pickedItems[index];
-                return item ? (
-                  <motion.div
-                    key={item.id}
-                    layout
-                    className="slot slot-filled"
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={quick}
-                  >
-                    <span className="slot-name">{item.name}</span>
-                    <button className="slot-remove" type="button" aria-label={`Hapus ${item.name}`} onClick={() => togglePick(item.id)}>×</button>
-                  </motion.div>
-                ) : (
-                  <div key={`slot-${index}`} className="slot slot-empty">Slot {index + 1}</div>
-                );
-              })}
-            </div>
-            <span className="count" aria-live="polite">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={pickedItems.length}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.16 }}
-                >
-                  {pickedItems.length} / {MAX_RACIKAN}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-            <div id="quick-pick-wrap">
-              {pickedItems.length === 0 && (
-                <button
-                  className="btn-text quick-pick-link"
-                  type="button"
-                  onClick={() => {
-                    const first = items.find((item) => item.status === 'tested') ?? items[0];
-                    if (first) togglePick(first.id);
-                  }}
-                >
-                  Pilih 1 item diuji
-                </button>
-              )}
-            </div>
-            <button className="btn-text" type="button" disabled={pickedItems.length === 0} onClick={() => setPicked([])}>Kosongkan</button>
-          </div>
-
-          <AnimatePresence initial={false}>
-            {conflictNote && (
-              <motion.p
-                layout
-                className="warn"
-                role="status"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-              >
-                {conflictNote}
-              </motion.p>
-            )}
-          </AnimatePresence>
-
-          <div className="terminal-box">
-            <div className="terminal-head">OUTPUT WORKBENCH</div>
-            <div className="output-tabs" role="tablist" aria-label="Format output">
-              {TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === tab.id}
-                  onClick={() => setMode(tab.id)}
-                  style={{ position: 'relative' }}
-                >
-                  {mode === tab.id && (
-                    <motion.span layoutId="output-tab" className="tab-indicator" transition={spring} aria-hidden="true" />
-                  )}
-                  <span style={{ position: 'relative' }}>{tab.label}</span>
-                </button>
-              ))}
-            </div>
-            <div style={{ position: 'relative' }}>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.pre
-                  id="prompt-out"
-                  key={mode}
-                  className={output.empty ? 'prompt-empty' : undefined}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  {output.text}
-                </motion.pre>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          <pre className="sr-only" id="block-out">{block}</pre>
-          <p className="sr-only" id="link-out">{shareLink}</p>
-
-          <div style={{ marginTop: '0.85rem' }}>
-            <motion.button
-              className="btn btn-primary"
-              type="button"
-              whileTap={{ scale: 0.97 }}
-              transition={quick}
-              disabled={pickedItems.length === 0}
-              onClick={() => copy(output.text, 'Prompt berhasil disalin')}
-            >
-              Salin Prompt
-            </motion.button>
-            <div className="actions-grid">
-              <motion.button
-                className="btn btn-secondary"
-                type="button"
-                whileTap={{ scale: 0.97 }}
-                transition={quick}
-                disabled={pickedItems.length === 0}
-                onClick={() => copy(block, 'Blok instruksi disalin')}
-              >
-                Salin Blok Instruksi Skill
-              </motion.button>
-              <motion.button
-                className="btn btn-secondary"
-                type="button"
-                whileTap={{ scale: 0.97 }}
-                transition={quick}
-                disabled={pickedItems.length === 0}
-                onClick={() => copy(shareLink, 'Link racikan disalin')}
-              >
-                Salin Link Racikan
-              </motion.button>
-            </div>
-          </div>
-        </aside>
       </div>
 
       {typeof document !== 'undefined' &&
