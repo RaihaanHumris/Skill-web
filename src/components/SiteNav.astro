@@ -63,7 +63,10 @@ const entries = [
 <CommandMenu client:load entries={entries} />
 
 <script>
-  document.querySelector('[data-command-menu-open]')?.addEventListener('click', () => {
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    const trigger = target instanceof Element ? target.closest('[data-command-menu-open]') : null;
+    if (!trigger) return;
     document.dispatchEvent(new Event('command-menu:open'));
   });
 </script>

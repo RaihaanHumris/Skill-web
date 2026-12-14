@@ -1,6 +1,8 @@
 ---
 import SiteNav from '../components/SiteNav.astro';
 import SiteFeedback from '../components/SiteFeedback';
+import PageSkeletonLoader from '../components/PageSkeletonLoader.astro';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title: string;
@@ -21,6 +23,7 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    <ClientRouter />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,6 +31,7 @@ const {
   </head>
   <body>
     <SiteFeedback client:load />
+    <PageSkeletonLoader />
     <div class="wrap">
       <SiteNav />
       <main>
@@ -2235,6 +2239,44 @@ const {
       .catalog-page .tag-icon { display: inline-flex; align-items: center; gap: .3rem; }
       .home-page .home-shiki pre { margin: .5rem 0 0; padding: .85rem 1rem; overflow: auto; border: 1px solid #262a33; border-radius: 9px; background: #0d0e11 !important; color: #e7e9ee; font: .79rem/1.6 var(--mono); }
       .home-page .specimen-after .home-shiki pre { background: #14161b !important; color: #e7e9ee; }
+      .catalog-page #daftar > .filters:not(#tag-filter) { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
+      .catalog-page #daftar > .filters:not(#tag-filter) > .field { flex: 1 1 150px; min-width: 135px; }
+      .catalog-page #daftar > .filters:not(#tag-filter) > .field:first-child { flex: 2 1 250px; }
+      .catalog-page #daftar > .filters:not(#tag-filter) > .field:has(.filter-pills) { flex: 1.25 1 205px; }
+      .catalog-page #daftar > .filters:not(#tag-filter) .field > label,
+      .catalog-page #daftar > .filters:not(#tag-filter) .field > span { display: block; margin: 0 0 6px; color: #969ca8; font-size: 12px; font-weight: 500; }
+      .catalog-page .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+      .catalog-page .filter-pills > button,
+      .catalog-page #tag-filter > button.tag {
+        appearance: none;
+        min-height: 34px;
+        padding: 6px 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid #262a33;
+        border-radius: 8px;
+        background: #1b1e25;
+        color: #969ca8;
+        font: inherit;
+        font-size: .76rem;
+        line-height: 1;
+        cursor: pointer;
+        transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+      }
+      .catalog-page .filter-pills > button:hover:not([aria-pressed="true"]),
+      .catalog-page #tag-filter > button.tag:hover:not([aria-current="true"]) { border-color: #363b47; background: #222630; color: #ededf0; }
+      .catalog-page .filter-pills > button[aria-pressed="true"],
+      .catalog-page #tag-filter > button.tag[aria-current="true"] { border-color: transparent; background: #ededf0; color: #0d0e11; font-weight: 600; }
+      .catalog-page #tag-filter > button.tag .muted { color: currentColor; opacity: .68; }
+      .catalog-page .filter-pills > button:focus-visible,
+      .catalog-page #tag-filter > button.tag:focus-visible { outline: 2px solid #d97745; outline-offset: 2px; }
+      @media (max-width: 679px) {
+        .catalog-page #daftar > .filters:not(#tag-filter) { gap: 12px; }
+        .catalog-page #daftar > .filters:not(#tag-filter) > .field,
+        .catalog-page #daftar > .filters:not(#tag-filter) > .field:first-child,
+        .catalog-page #daftar > .filters:not(#tag-filter) > .field:has(.filter-pills) { flex: 1 1 100%; }
+      }
     </style>
   </body>
 </html>

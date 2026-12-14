@@ -1,0 +1,168 @@
+<div id="page-skeleton" class="page-skeleton" data-visible="false" aria-hidden="true" transition:persist="page-skeleton">
+  <div class="page-skeleton-progress" aria-hidden="true"><span></span></div>
+  <div class="page-skeleton-content" aria-hidden="true">
+    <div class="page-skeleton-inner">
+      <div class="skeleton-heading">
+        <span class="skeleton-block skeleton-eyebrow"></span>
+        <span class="skeleton-block skeleton-title"></span>
+        <span class="skeleton-block skeleton-summary"></span>
+      </div>
+      <div class="skeleton-filters" aria-hidden="true">
+        <span class="skeleton-block skeleton-filter search"></span>
+        <span class="skeleton-block skeleton-filter"></span>
+        <span class="skeleton-block skeleton-filter"></span>
+        <span class="skeleton-block skeleton-filter"></span>
+      </div>
+      <div class="skeleton-cards">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <article class="skeleton-card" aria-hidden="true">
+            <span class="skeleton-block skeleton-card-label"></span>
+            <span class="skeleton-block skeleton-card-title"></span>
+            <span class="skeleton-block skeleton-card-line"></span>
+            <span class="skeleton-block skeleton-card-line short"></span>
+            <span class="skeleton-block skeleton-card-footer"></span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let navigationStartedAt = 0;
+  let finishTimer = 0;
+  let fadeTimer = 0;
+  let fallbackTimer = 0;
+
+  function getLoader() {
+    return document.querySelector<HTMLElement>('#page-skeleton');
+  }
+
+  function restoreMain() {
+    document.querySelectorAll<HTMLElement>('main').forEach((main) => {
+      main.style.opacity = '';
+      main.style.transition = '';
+    });
+  }
+
+  function fadeOutLoader() {
+    const loader = getLoader();
+    if (!loader) return;
+    window.clearTimeout(finishTimer);
+    window.clearTimeout(fallbackTimer);
+    restoreMain();
+    loader.dataset.visible = 'false';
+    fadeTimer = window.setTimeout(() => {
+      loader.setAttribute('aria-hidden', 'true');
+      navigationStartedAt = 0;
+    }, 180);
+  }
+
+  function showLoader() {
+    window.clearTimeout(finishTimer);
+    window.clearTimeout(fadeTimer);
+    window.clearTimeout(fallbackTimer);
+    navigationStartedAt = performance.now();
+    const loader = getLoader();
+    if (!loader) return;
+    loader.dataset.visible = 'true';
+    loader.setAttribute('aria-hidden', 'false');
+    document.querySelectorAll<HTMLElement>('main').forEach((main) => {
+      main.style.transition = 'opacity 120ms ease';
+      main.style.opacity = '0.15';
+    });
+    fallbackTimer = window.setTimeout(fadeOutLoader, 2500);
+  }
+
+  function scheduleLoaderFade() {
+    if (!navigationStartedAt) return;
+    window.clearTimeout(fallbackTimer);
+    window.clearTimeout(finishTimer);
+    const remaining = Math.max(0, 220 - (performance.now() - navigationStartedAt));
+    finishTimer = window.setTimeout(fadeOutLoader, remaining);
+  }
+
+  document.addEventListener('astro:before-preparation', showLoader);
+  document.addEventListener('astro:after-swap', scheduleLoaderFade);
+  document.addEventListener('astro:page-load', scheduleLoaderFade);
+</script>
+
+<style is:global>
+  .page-skeleton {
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease, visibility 0s linear 180ms;
+  }
+  .page-skeleton[data-visible="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .page-skeleton-progress {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    height: 3px;
+    overflow: hidden;
+    background: #1b1e25;
+  }
+  .page-skeleton-progress span {
+    display: block;
+    width: 38%;
+    height: 100%;
+    background: #d97745;
+    animation: page-skeleton-progress 1.1s ease-in-out infinite;
+  }
+  .page-skeleton-content {
+    position: absolute;
+    inset: 64px 0 0;
+    overflow: auto;
+    background: #0d0e11;
+  }
+  .page-skeleton-inner {
+    width: min(1180px, calc(100% - 2.5rem));
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4rem) 0;
+  }
+  .skeleton-heading { display: grid; gap: .8rem; margin-bottom: 2rem; }
+  .skeleton-block {
+    display: block;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #161922 25%, #252a37 50%, #161922 75%);
+    background-size: 200% 100%;
+    animation: page-skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+  .skeleton-eyebrow { width: 8rem; height: .7rem; }
+  .skeleton-title { width: min(32rem, 75%); height: clamp(1.6rem, 4vw, 2.4rem); border-radius: 9px; }
+  .skeleton-summary { width: min(42rem, 90%); height: .9rem; }
+  .skeleton-filters { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem; }
+  .skeleton-filter { width: 6.2rem; height: 2.1rem; border: 1px solid #2b303d; border-radius: 8px; background-color: #161922; }
+  .skeleton-filter.search { width: min(18rem, 100%); }
+  .skeleton-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .skeleton-card { display: grid; align-content: start; gap: .8rem; min-height: 13rem; padding: 1.2rem; border: 1px solid #2b303d; border-radius: 14px; background: #161922; }
+  .skeleton-card-label { width: 5rem; height: .6rem; }
+  .skeleton-card-title { width: 75%; height: 1.2rem; margin: .2rem 0; }
+  .skeleton-card-line { width: 100%; height: .7rem; }
+  .skeleton-card-line.short { width: 68%; }
+  .skeleton-card-footer { width: 6rem; height: 1.7rem; margin-top: 1rem; border-radius: 6px; }
+  @keyframes page-skeleton-shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -120% 0; }
+  }
+  @keyframes page-skeleton-progress {
+    from { transform: translateX(-110%); }
+    to { transform: translateX(290%); }
+  }
+  @media (max-width: 760px) {
+    .skeleton-cards { grid-template-columns: minmax(0, 1fr); }
+    .skeleton-card { min-height: 9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .page-skeleton, .page-skeleton-progress span, .skeleton-block { animation: none; transition-duration: 0ms; }
+    .skeleton-block { background: #161922; }
+  }
+</style>
