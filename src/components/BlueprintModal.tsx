@@ -120,7 +120,7 @@ export default function BlueprintModal({ recipes }: Props) {
   };
 
   const toggle = (id: string) => {
-    setChecked((current) => (current.includes(id) ? current.filter((value) => value !== id) : [...current, id]));
+    setChecked((curlrent) => (current.includes(id) ? current.filter((value) => value !== id) : [...current, id]));
   };
 
   return (
