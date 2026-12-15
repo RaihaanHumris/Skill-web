@@ -19,5 +19,5 @@ export default function SiteFeedback() {
     };
   }, []);
 
-  return <Toaster theme="dark" position="bottom-right" richColors />;
+  return <Toaster theme="dark" position="top-right" richColors />;
 }

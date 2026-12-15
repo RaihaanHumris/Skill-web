@@ -2,6 +2,7 @@
 import SiteNav from '../components/SiteNav.astro';
 import SiteFeedback from '../components/SiteFeedback';
 import PageSkeletonLoader from '../components/PageSkeletonLoader.astro';
+import ConsultantChat from '../components/ConsultantChat';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
@@ -31,6 +32,7 @@ const {
   </head>
   <body>
     <SiteFeedback client:load />
+    <ConsultantChat client:load transition:persist="consultant-chat" />
     <PageSkeletonLoader />
     <div class="wrap">
       <SiteNav />
