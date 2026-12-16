@@ -2,10 +2,12 @@ import { getAllItems, type CatalogItem } from './catalog';
 import recipesJson from '../../data/recipes.json';
 
 export type Recipe = { id: string; name: string; description: string; why_this_stack: string; item_ids: string[]; default_goal: string; default_audience: string; default_stack: string };
-export type ConsultantResult = { explanation: string; skills: CatalogItem[]; libraries: CatalogItem[]; suggestedGoal: string; suggestedAudience: string; suggestedStack: string; recipe?: Recipe };
+export type ConsultantResult = { explanation: string; skills: CatalogItem[]; libraries: CatalogItem[]; suggestedGoal: string; suggestedAudience: string; suggestedStack: string; recipe?: Recipe; notice?: string };
 const recipes = recipesJson as Recipe[];
 const normalize = (s: string) => String(s ?? '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9+#.\s-]/g, ' ');
 const words = (s: string) => normalize(s).split(/\s+/).filter((w) => w.length > 2);
+// ponytail: hard 20s ceiling so a hung provider falls back instead of freezing the panel.
+const post = (url: string, init: RequestInit) => fetch(url, { ...init, signal: AbortSignal.timeout(20000) });
 
 export function recommendLocal(message: string): ConsultantResult {
   const items = getAllItems();
@@ -28,20 +30,27 @@ export function recommendLocal(message: string): ConsultantResult {
 
 export async function recommend(message: string, settings?: { apiKey: string; endpoint: string; model: string; provider: 'free' | 'openai' | 'gemini' }): Promise<ConsultantResult> {
   const local = recommendLocal(message);
-  if (settings?.provider !== 'free' && !settings?.apiKey.trim()) return local;
+  // ponytail: Pollinations free tier now demands a Cloudflare Turnstile token (403 MISSING_TURNSTILE) and 1 reply/45s, so free mode answers locally instead of hanging on a doomed request.
+  if (!settings || settings.provider === 'free' || !settings.apiKey.trim()) return local;
   try {
     const candidates = getAllItems();
-    // ponytail: free tier caps prompts at 16k chars; shortlist 30 by keyword + 120-char summary fits. Swap for full catalog once a keyed/Pollinations-auth route exists.
+    // ponytail: prompts stay small; shortlist 30 by keyword + 120-char summary fits. Swap for full catalog once a keyed/Pollinations-auth route exists.
     const terms = new Set(words(message));
     const catalog = JSON.stringify(candidates.map((item) => ({ item, score: words(`${item.name} ${item.summary} ${(item.tags ?? []).join(' ')}`).filter((w) => terms.has(w)).length })).sort((a, b) => b.score - a.score).slice(0, 30).map(({ item: { id, name, kind, summary } }) => ({ id, name, kind, summary: String(summary ?? '').slice(0, 120) })));
     const endpoint = settings.provider === 'gemini' ? `${settings.endpoint.replace(/\/$/, '')}/models/${settings.model}:generateContent?key=${encodeURIComponent(settings.apiKey)}` : settings.endpoint;
-    const response = await fetch(endpoint, { method: 'POST', headers: settings.provider === 'openai' ? { 'Content-Type': 'application/json', Authorization: `Bearer ${settings.apiKey}` } : { 'Content-Type': 'application/json' }, body: JSON.stringify(settings.provider === 'gemini' ? { contents: [{ parts: [{ text: `Hanya pilih ID dari katalog berikut. Jangan membuat ID. Balas JSON {ids:[...], explanation:"..."}. Maksimal 3 skill dan 2 library.\nKatalog: ${catalog}\nPertanyaan: ${message}` }] }] } : { model: settings.model, temperature: 0.2, messages: [{ role: 'system', content: `Rekomendasikan hanya ID yang tersedia. Balas JSON {ids:[...], explanation:"..."}; maksimal 3 skill dan 2 library. Katalog: ${catalog}` }, { role: 'user', content: message }] }) });
-    if (!response.ok) return local;
+    const response = await post(endpoint, { method: 'POST', headers: settings.provider === 'openai' ? { 'Content-Type': 'application/json', Authorization: `Bearer ${settings.apiKey}` } : { 'Content-Type': 'application/json' }, body: JSON.stringify(settings.provider === 'gemini' ? { contents: [{ parts: [{ text: `Hanya pilih ID dari katalog berikut. Jangan membuat ID. Balas JSON {ids:[...], explanation:"..."}. Maksimal 3 skill dan 2 library.\nKatalog: ${catalog}\nPertanyaan: ${message}` }] }] } : { model: settings.model, temperature: 0.2, messages: [{ role: 'system', content: `Rekomendasikan hanya ID yang tersedia. Balas JSON {ids:[...], explanation:"..."}; maksimal 3 skill dan 2 library. Katalog: ${catalog}` }, { role: 'user', content: message }] }) });
+    if (!response.ok) {
+      const body = await response.text().catch(() => '');
+      return { ...local, notice: /free_limit|free limit/i.test(body) ? 'Kuota AI gratis sedang habis (batasnya 1 balasan per 45 detik). Ini hasil mesin katalog lokal — coba lagi sebentar lagi, atau isi API key sendiri lewat tombol pengaturan.' : `AI sedang tidak tersedia (HTTP ${response.status}). Ini hasil mesin katalog lokal.` };
+    }
     const json = await response.json();
     const raw = settings.provider === 'gemini' ? json.candidates?.[0]?.content?.parts?.[0]?.text : json.choices?.[0]?.message?.content;
     const parsed = JSON.parse(String(raw).replace(/```json|```/g, '').trim());
     const valid = new Set(candidates.map((item) => item.id));
     const selected = [...new Set((parsed.ids as string[]).filter((id) => valid.has(id)))].map((id) => candidates.find((item) => item.id === id)!);
     return { ...local, explanation: typeof parsed.explanation === 'string' ? parsed.explanation : local.explanation, skills: selected.filter((x) => x.kind === 'skill').slice(0, 3), libraries: selected.filter((x) => x.kind === 'library').slice(0, 2) };
-  } catch { return local; }
+  } catch (error) {
+    const name = (error as Error)?.name;
+    return { ...local, notice: name === 'TimeoutError' || name === 'AbortError' ? 'AI tidak merespons dalam 20 detik. Ini hasil mesin katalog lokal.' : 'Gagal menghubungi AI atau balasannya tidak bisa dibaca. Ini hasil mesin katalog lokal.' };
+  }
 }
