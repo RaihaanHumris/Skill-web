@@ -288,7 +288,8 @@
     ],
     "collections": [
       "perlu-dicek"
-    ]
+    ],
+    "library_hint": "Gunakan utility class Tailwind untuk menyusun layout responsif, jarak, warna, dan state interaksi langsung di markup komponen."
   },
   {
     "id": "tailwindlabs-headlessui",
@@ -346,7 +347,8 @@
     ],
     "collections": [
       "komponen-aksesibel"
-    ]
+    ],
+    "library_hint": "Gunakan primitive Radix untuk dialog, menu, dan kontrol yang membutuhkan perilaku keyboard serta aksesibilitas bawaan."
   },
   {
     "id": "shadcn-ui-ui",
@@ -375,7 +377,8 @@
     ],
     "collections": [
       "perlu-dicek"
-    ]
+    ],
+    "library_hint": "Ambil komponen shadcn/ui yang dibutuhkan lalu sesuaikan source dan token gayanya di dalam project."
   },
   {
     "id": "chakra-ui-chakra-ui",
@@ -1267,7 +1270,8 @@
     ],
     "collections": [
       "perlu-dicek"
-    ]
+    ],
+    "library_hint": "Pilih ikon SVG Lucide yang sesuai dan gunakan ukuran serta stroke konsisten di antarmuka."
   },
   {
     "id": "tabler-tabler-icons",
@@ -1441,7 +1445,8 @@
     ],
     "collections": [
       "mobile-app-essentials"
-    ]
+    ],
+    "library_hint": "Gunakan ikon Ionicons untuk aksi dan navigasi, pilih varian yang terbaca pada ukuran target aplikasi."
   },
   {
     "id": "phosphor-icons-web",
@@ -1528,7 +1533,8 @@
     ],
     "collections": [
       "dashboard-data-berat"
-    ]
+    ],
+    "library_hint": "Gunakan komponen Recharts untuk memvisualisasikan metrik dashboard sebagai grafik React yang terhubung ke data aplikasi."
   },
   {
     "id": "d3-d3",
@@ -1897,7 +1903,8 @@
     ],
     "collections": [
       "mobile-app-essentials"
-    ]
+    ],
+    "library_hint": "Putar animasi Lottie sebagai feedback singkat dan hentikan atau kurangi gerak sesuai lifecycle serta preferensi pengguna."
   },
   {
     "id": "mojs-mojs",
@@ -2039,7 +2046,8 @@
     ],
     "collections": [
       "perlu-dicek"
-    ]
+    ],
+    "library_hint": "Simpan state bersama seperti keranjang atau transaksi dalam store Zustand kecil dengan selector per komponen."
   },
   {
     "id": "reduxjs-redux-toolkit",
@@ -2209,7 +2217,8 @@
     ],
     "collections": [
       "dashboard-data-berat"
-    ]
+    ],
+    "library_hint": "Gunakan TanStack Table untuk sorting, filter, pagination, dan pengelolaan baris tabel; render kontrol serta sel sesuai desain aplikasi."
   },
   {
     "id": "immerjs-immer",
@@ -2352,7 +2361,8 @@
     "collections": [
       "mobile-app-essentials",
       "form-validasi-aman"
-    ]
+    ],
+    "library_hint": "Kelola nilai, validasi, dan submit form React dengan hook agar alur checkout tetap responsif."
   },
   {
     "id": "jaredpalmer-formik",

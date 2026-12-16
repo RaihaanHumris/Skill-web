@@ -24,6 +24,9 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     <ClientRouter />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1081,26 +1084,31 @@ const {
       }
 
       .preview-items {
-        display: grid;
-        gap: 0.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
         overflow: auto;
         margin: 0.6rem 0 0;
         padding: 0.55rem 0 0;
         border-top: 1px solid #49463f;
-        list-style: none;
         font-size: 0.78rem;
         line-height: 1.45;
       }
 
-      .preview-items li {
+      .preview-item-chip {
+        display: inline-flex;
+        max-width: 100%;
         overflow-wrap: anywhere;
+        padding: 0.2rem 0.55rem;
+        border: 1px solid #49463f;
+        border-radius: 999px;
+        color: #d7deea;
+        text-decoration: none;
       }
 
-      .preview-items span {
-        margin-left: 0.25rem;
-        color: #c9c1b3;
-        font-family: var(--mono);
-        font-size: 0.68rem;
+      .preview-item-chip:hover {
+        border-color: #c9c1b3;
+        color: #fff;
       }
 
       .preview-actions {

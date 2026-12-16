@@ -26,13 +26,9 @@ const discoveredItems = discoveredJson as unknown as CatalogItem[];
 const items = [...curatedJson, ...discoveredItems.filter((item) => item.kind === 'skill' || item.kind === 'library')] as unknown as CatalogItem[];
 const example = items.find((item) => item.status === 'tested' && item.before && item.after);
 const examplePromptRules = ((example as (CatalogItem & { prompt_rules?: string[] }) | undefined)?.prompt_rules ?? [])
-  .filter((rule) => rule.trim())
+  .map((rule) => rule.trim())
+  .filter((rule, index, rules) => Boolean(rule) && rules.indexOf(rule) === index)
   .slice(0, 3);
-// Catalog data currently has no prompt_rules field; reuse the tested item's
-// own after text as one concrete rule rather than inventing extra instructions.
-const visibleExampleRules = examplePromptRules.length > 0
-  ? examplePromptRules
-  : example?.after ? [example.after] : [];
 
 const choices = recipes.length > 0
   ? recipes.slice(0, 4).map((recipe) => ({ title: recipe.name, ids: recipe.item_ids.slice(0, MAX_RACIKAN) }))
@@ -66,7 +62,6 @@ const previews = choices
 const initialPreview = previews[0];
 for (const preview of previews) preview.promptHtml = await codeToHtml(preview.prompt || 'Belum ada racikan untuk ditampilkan.', { lang: 'markdown', theme: 'github-dark-default' });
 const exampleBeforeHtml = example?.before ? await codeToHtml(example.before, { lang: 'plaintext', theme: 'github-dark-default' }) : '';
-const exampleAfterHtml = example?.after ? await codeToHtml(example.after, { lang: 'markdown', theme: 'github-dark-default' }) : '';
 
 const allItems = getAllItems();
 const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
@@ -128,9 +123,9 @@ const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
             <span class="tag">{initialPreview?.items.length ?? 0} item</span>
           </div>
           <div class="home-shiki" id="hero-prompt" set:html={initialPreview?.promptHtml ?? ''} />
-          <ul class="preview-items" id="preview-items" aria-label="Item dalam racikan">
-            {initialPreview?.items.map((item) => <li>{item.name} <span>{item.repo}</span></li>)}
-          </ul>
+          <div class="preview-items" id="preview-items" aria-label="Item dalam racikan">
+            {initialPreview?.items.map((item) => <a class="preview-item-chip" href={itemPath(item.id)}>{item.name}</a>)}
+          </div>
           <div class="preview-actions">
             <button class="btn btn-copy-preview" type="button" data-copy="#hero-prompt" data-label="Salin"><Copy size={16} strokeWidth={1.75} aria-hidden="true" /> Salin</button>
             <a id="preview-edit-link" href={initialPreview?.href ?? '/katalog'}>Edit di Katalog <span aria-hidden="true">→</span></a>
@@ -168,9 +163,9 @@ const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
       <div class="comparison-columns">
         <div class="specimen-before"><span class="label">Tanpa skill</span><div class="home-shiki" set:html={exampleBeforeHtml} /></div>
         <div class="specimen-after">
-          <span class="label">Pakai racikan</span><p>{example.summary}</p><div class="home-shiki" set:html={exampleAfterHtml} />
-          {visibleExampleRules.length > 0 && <ul class="specimen-rules" aria-label="Aturan konkret dari item diuji">
-            {visibleExampleRules.map((rule) => <li>{rule}</li>)}
+          <span class="label">Pakai racikan</span><p>{example.summary}</p>
+          {examplePromptRules.length > 0 && <ul class="specimen-rules" aria-label="Aturan konkret dari item diuji">
+            {examplePromptRules.map((rule) => <li>{rule}</li>)}
           </ul>}
         </div>
       </div>
@@ -191,12 +186,11 @@ const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
       if (!preview || !prompt || !itemList || !editLink) return;
       prompt.innerHTML = preview.promptHtml;
       itemList.replaceChildren(...preview.items.map((item) => {
-        const line = document.createElement('li');
-        line.textContent = item.name;
-        const repo = document.createElement('span');
-        repo.textContent = item.repo;
-        line.append(' ', repo);
-        return line;
+        const chip = document.createElement('a');
+        chip.className = 'preview-item-chip';
+        chip.href = `/item/${encodeURIComponent(item.id)}/`;
+        chip.textContent = item.name;
+        return chip;
       }));
       editLink.href = preview.href;
       panel?.classList.remove('is-swap');

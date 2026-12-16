@@ -4,10 +4,9 @@
     "name": "Web Dashboard & Admin",
     "platform": "web",
     "description": "Fokus hierarki tabel, filter data yang cepat, dan penanganan state kosong maupun error yang jelas.",
-    "why_this_stack": "Kombinasi anti-slop dan stop-ai-slop menjaga UI tabel tetap bersih tanpa kartu simetris atau komentar naratif, sementara TanStack Table dan Recharts menangani tabel data kompleks serta grafik metrik.",
+    "why_this_stack": "TanStack Table mengelola tabel data dan Recharts menyajikan grafik metrik; satu panduan anti-slop menjaga antarmuka tetap ringkas dan mudah dipindai.",
     "item_ids": [
       "miqdadbadjuber-anti-slop",
-      "whitebite-stop-ai-slop",
       "tanstack-table",
       "recharts-recharts"
     ],
