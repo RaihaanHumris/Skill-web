@@ -9,17 +9,12 @@ import {
   collectionCatalogHref,
   collectionCounts,
   collectionItems,
+  collectionSlugs,
   getCollection,
 } from '../../lib/collections';
 
 export function getStaticPaths() {
-  const curatedItems = curatedJson as unknown as CatalogItem[];
-  // Koleksi paket kurasi (metadata di data/collections.json) + slug lama agar tautan lama tetap hidup.
-  const curatedSlugs = CURATED_COLLECTIONS.filter((meta) => collectionItems(meta.slug).length > 0).map((meta) => meta.slug);
-  const legacySlugs = [...new Set(curatedItems.map((item) => item.collection))].filter(
-    (slug) => Boolean(COLLECTIONS[slug]) && !curatedSlugs.includes(slug),
-  );
-  return [...curatedSlugs, ...legacySlugs].map((slug) => ({ params: { slug }, props: { slug } }));
+  return collectionSlugs().map((slug) => ({ params: { slug }, props: { slug } }));
 }
 
 const curatedItems = curatedJson as unknown as CatalogItem[];
@@ -34,11 +29,33 @@ const items = meta
 const title = meta?.title ?? collectionTitle(slug);
 const counts = collectionCounts(items);
 const catalogHref = collectionCatalogHref(items, MAX_RACIKAN);
+
+const origin = new URL('/', Astro.site ?? Astro.url.origin).href;
+const curatedIds = new Set((curatedJson as unknown as CatalogItem[]).map((entry) => entry.id));
+const collectionLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: meta?.tagline ?? COLLECTIONS[slug]?.note,
+    url: `${origin}/koleksi/${slug}`,
+    inLanguage: 'id-ID',
+    isPartOf: { '@id': `${origin}#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    numberOfItems: items.filter((item) => curatedIds.has(item.id)).length,
+    itemListElement: items
+      .filter((item) => curatedIds.has(item.id))
+      .map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, url: `${origin}/item/${item.id}` })),
+  },
+];
 const share = buildCollectionShare(slug, items, `/koleksi/${slug}/`, '', title);
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<Base title={`${title} | Katalog Skill Agen`} description={meta?.tagline ?? COLLECTIONS[slug]?.note}>
+<Base title={`${title} | Katalog Skill Agen`} description={meta?.tagline ?? COLLECTIONS[slug]?.note} jsonLd={collectionLd}>
   <div class="collection-header">
     <div class="collection-heading">
       <p class="label"><a href="/koleksi">← Semua Koleksi</a> / {meta ? 'paket' : 'koleksi'}</p>

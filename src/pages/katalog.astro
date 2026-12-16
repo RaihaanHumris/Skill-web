@@ -7,7 +7,7 @@ import type { BlueprintRecipe } from '../components/BlueprintModal';
 import curatedJson from '../../data/curated.json';
 import discoveredJson from '../../data/discovered.json';
 import type { CatalogItem } from '../lib/catalog';
-import { COLLECTIONS, getAllItems, TAG_VOCAB } from '../lib/catalog';
+import { COLLECTIONS, getAllItems, TAG_VOCAB, itemPath } from '../lib/catalog';
 
 interface Recipe {
   id: string;
@@ -40,6 +40,9 @@ const tags = [...counts]
   .map(([tag, count]) => ({ tag, count }));
 
 const catalogItems = items as unknown as WorkbenchItem[];
+// Hanya item kurasi yang punya rute /item/; temuan sync belum punya halaman.
+const curatedIds = new Set((curatedJson as unknown as CatalogItem[]).map((item) => item.id));
+const indexItems = items.filter((item) => curatedIds.has(item.id));
 const allItems = getAllItems();
 const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
   id: recipe.id,
@@ -63,7 +66,10 @@ const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
 }));
 ---
 
-<Base title="Katalog Skill Agen">
+<Base
+  title="Katalog skill & pustaka untuk AI coding agent | Katalog Skill Agen"
+  description={`Jelajahi ${items.length} skill dan pustaka GitHub berkurasi: ${skills.length} skill, ${items.length - skills.length} pustaka, ${collections.length} koleksi. Filter per tag, lalu rakit prompt siap tempel.`}
+>
   <BlueprintModal client:load recipes={blueprintRecipes} />
   <h1 class="catalog-title">Skill dan pustaka untuk agen coding</h1>
   <div class="meta">
@@ -88,4 +94,68 @@ const blueprintRecipes: BlueprintRecipe[] = recipes.map((recipe) => ({
 
   <CatalogWorkbench client:load items={catalogItems} />
 
+  <section class="item-index" aria-labelledby="indeks-item">
+    <h2 id="indeks-item">Indeks semua skill dan pustaka</h2>
+    <p class="lede">
+      Daftar lengkap {indexItems.length} item berkurasi. Tiap item punya halaman sendiri berisi pemicu pemakaian, contoh
+      sebelum dan sesudah, serta perintah pasang.
+    </p>
+    <ul class="index-list">
+      {
+        indexItems.map((item) => (
+          <li>
+            <a href={itemPath(item.id)}>{item.name}</a>
+            <span class="tag">{item.kind === 'skill' ? 'skill' : 'pustaka'}</span>
+            <span class="index-collection">{COLLECTIONS[item.collection]?.title ?? item.collection}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
 </Base>
+
+<style>
+  .item-index {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .index-list {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    columns: 3;
+    column-gap: 2rem;
+  }
+  .index-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.45rem;
+    break-inside: avoid;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .index-list a {
+    text-decoration: none;
+  }
+  .index-list a:hover {
+    text-decoration: underline;
+  }
+  .index-collection {
+    margin-left: auto;
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+  }
+  @media (max-width: 900px) {
+    .index-list {
+      columns: 2;
+    }
+  }
+  @media (max-width: 600px) {
+    .index-list {
+      columns: 1;
+    }
+  }
+</style>

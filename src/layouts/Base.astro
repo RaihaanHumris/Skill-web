@@ -8,12 +8,45 @@ import { ClientRouter } from 'astro:transitions';
 interface Props {
   title: string;
   description?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const {
   title,
   description = 'Katalog skill agen: skill dan pustaka yang sudah diuji, lengkap dengan contoh sebelum dan sesudah.',
+  type = 'website',
+  jsonLd = [],
+  noindex = false,
 } = Astro.props;
+
+const SITE_NAME = 'Katalog Skill Agen';
+// Dipangkas di batas kata supaya SERP tidak memotong kalimat di tengah kata.
+const metaDescription = (() => {
+  const flat = description.replace(/\s+/g, ' ').trim();
+  if (flat.length <= 160) return flat;
+  const cut = flat.slice(0, 159);
+  const space = cut.lastIndexOf(' ');
+  return `${cut.slice(0, space > 100 ? space : 159)}…`;
+})();
+const origin = new URL('/', Astro.site ?? Astro.url.origin).href;
+// Tanpa garis miring akhir supaya canonical sama persis dengan tautan internal dan sitemap.
+const canonical = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', Astro.site ?? Astro.url.origin).href;
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${origin}#website`,
+    name: SITE_NAME,
+    alternateName: 'Katalog Skill Agen',
+    url: origin,
+    inLanguage: 'id-ID',
+    description: metaDescription,
+    publisher: { '@type': 'Person', name: 'Muhammad Raihaan Humris', url: 'https://github.com/RaihaanHumris' },
+  },
+  ...jsonLd,
+];
 ---
 
 <!doctype html>
@@ -23,15 +56,26 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <ClientRouter />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>{title}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
+    <meta name="author" content="Muhammad Raihaan Humris" />
+    <meta name="theme-color" content="#0d0e11" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDescription} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <ClientRouter />
   </head>
   <body>
     <SiteFeedback client:load />

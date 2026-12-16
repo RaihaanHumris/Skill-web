@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dev2.raihaanhumris.my.id/sitemap.xml

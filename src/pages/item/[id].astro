@@ -22,12 +22,41 @@ const shareHtml = await highlight(share, 'markdown');
 const triggerHtml = await highlight(item.trigger, 'plaintext');
 const beforeHtml = await highlight(item.before, 'plaintext');
 const afterHtml = await highlight(item.after, 'markdown');
+const origin = new URL('/', Astro.site ?? Astro.url.origin).href;
+const collectionHref = new URL(collectionPath(item.collection).replace(/^\//, ''), origin).href;
+const itemLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Katalog Skill Agen', item: origin },
+      { '@type': 'ListItem', position: 2, name: collectionTitle(item.collection), item: collectionHref },
+      { '@type': 'ListItem', position: 3, name: item.name },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: item.name,
+    description: item.summary,
+    codeRepository: repoUrl(item.repo),
+    keywords: (item.tags ?? []).join(', '),
+    inLanguage: 'id-ID',
+    dateModified: item.updated_at,
+    isPartOf: { '@id': `${origin}#website` },
+  },
+];
 const updated = item.updated_at
   ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium' }).format(new Date(item.updated_at))
   : null;
 ---
 
-<Base title={`${item.name} | Katalog Skill Agen`} description={item.summary}>
+<Base
+  title={`${item.name} — ${item.kind === 'skill' ? 'skill' : 'pustaka'} ${collectionTitle(item.collection)} | Katalog Skill Agen`}
+  description={item.summary}
+  type="article"
+  jsonLd={itemLd}
+>
   <p class="label">
     <a href="/">Katalog</a> / <a href={collectionPath(item.collection)}>{collectionTitle(item.collection)}</a>
   </p>
